@@ -1,0 +1,22 @@
+// Login no visual do site da GA: fundo marinho com brilho dourado, nos dois temas.
+// A marca vem primeiro; o card do formulário segue o tema ativo.
+.login-fundo {
+    min-height: 100vh;
+    min-height: 100dvh;
+    padding: 1.5rem;
+    background:
+        radial-gradient(60rem 30rem at 85% -10%, rgba(201, 162, 74, 0.18), transparent 60%),
+        radial-gradient(50rem 30rem at -10% 110%, rgba(201, 162, 74, 0.1), transparent 60%),
+        linear-gradient(160deg, #13254a 0%, #0d1a36 55%, #08112a 100%);
+}
+
+.login-card {
+    width: 100%;
+    max-width: 28rem;
+    border-top: 3px solid var(--ga-dourado);
+}
+
+.login-titulo {
+    color: #ffffff;
+    letter-spacing: 0.04em;
+}

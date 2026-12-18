@@ -2,6 +2,7 @@ import React, { ReactElement, Dispatch, SetStateAction, HTMLAttributeAnchorTarge
 import { NextPage } from 'next';
 import { Demo } from './demo';
 import { Toast } from 'primereact/toast';
+import { Modo, Tema } from '@/utils/temaUtil';
 
 /* Breadcrumb Types */
 export interface AppBreadcrumbProps {
@@ -24,7 +25,6 @@ export type LayoutState = {
     staticMenuDesktopInactive: boolean;
     overlayMenuActive: boolean;
     profileSidebarVisible: boolean;
-    configSidebarVisible: boolean;
     staticMenuMobileActive: boolean;
     menuHoverActive: boolean;
 };
@@ -33,8 +33,8 @@ export type LayoutConfig = {
     ripple: boolean;
     inputStyle: string;
     menuMode: string;
-    colorScheme: string;
-    theme: string;
+    colorScheme: Modo;
+    theme: Tema;
     scale: number;
 };
 
@@ -45,6 +45,7 @@ export interface LayoutContextProps {
     setLayoutState: Dispatch<SetStateAction<LayoutState>>;
     onMenuToggle: () => void;
     showProfileSidebar: () => void;
+    alternarTema: () => void;
 }
 
 export interface MenuContextProps {

@@ -111,7 +111,6 @@ export default function PainelCoberturaDocumental({
                 severity="secondary"
                 type="button"
                 onClick={copyAsPlain}
-                style={{ background: "#f0f0f0" }}
               />
               {options.togglerElement}
             </div>
@@ -136,15 +135,11 @@ export default function PainelCoberturaDocumental({
         </div>
         <div className="col-6">
           <span className="font-bold text-sm">
-            Faltandos ({tiposDisponiveis.length})
+            Faltantes ({tiposDisponiveis.length})
           </span>
           <div className="flex flex-wrap gap-1 mt-2">
             {faltandoVisiveis.map((t) => (
-              <Tag
-                key={t.id}
-                value={t.descricao}
-                style={{ background: "#808080" }}
-              />
+              <Tag key={t.id} value={t.descricao} severity="secondary" />
             ))}
             {tiposDisponiveis.length === 0 && (
               <span className="text-color-secondary text-sm">Nenhum</span>

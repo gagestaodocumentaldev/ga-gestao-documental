@@ -1,0 +1,75 @@
+// Importado por último em ga-light.scss.
+//
+// O rodapé de _engine/lara-light/_variables.scss emite um :root com valores fixos
+// (--surface-*, --gray-*, --surface-ground/card/border/hover, fonte) que não derivam das
+// nossas shades. Este bloco vem depois e vence por ordem — é aqui que as CSS variables
+// consumidas por styles/layout/**, pelo PrimeFlex e pelos componentes viram cor de marca.
+
+:root {
+	font-family: var(--font-montserrat), sans-serif;
+	font-feature-settings: normal; // limpa "cv02","cv03"… — são features do Inter
+	font-variation-settings: normal;
+	--font-family: var(--font-montserrat), sans-serif;
+	--font-feature-settings: normal;
+
+	--surface-a: #{$ga-neutro-000};
+	--surface-b: #{$ga-neutro-50};
+	--surface-c: #{$ga-neutro-100};
+	--surface-d: #{$ga-neutro-200};
+	--surface-e: #{$ga-neutro-000};
+	--surface-f: #{$ga-neutro-000};
+
+	--text-color: #{$ga-neutro-600};
+	--text-color-secondary: #{$ga-neutro-500};
+
+	// Como no Sakai: fundo levemente cinza e superfícies brancas com sombra. Com o
+	// fundo branco, topbar, menu e cards se fundiam e as bordas sumiam.
+	--surface-ground: #{$ga-neutro-50};
+	--surface-section: #{$ga-neutro-000};
+	--surface-card: #{$ga-neutro-000};
+	--surface-overlay: #{$ga-neutro-000};
+	--surface-border: #{$ga-neutro-200};
+	--surface-hover: #{$ga-neutro-100};
+	// Sombra em camadas (contato + difusa), como os cards do Cloudflare; a borda do .card faz o anel.
+	--card-shadow:
+		0 1px 2px 0 #{rgba($ga-neutro-900, 0.04)}, 0 2px 6px -1px #{rgba($ga-neutro-900, 0.05)},
+		0 8px 16px -8px #{rgba($ga-neutro-900, 0.08)};
+
+	// escala de superfícies: do branco ao preto dos cabeçalhos
+	--surface-0: #{$ga-neutro-000};
+	--surface-50: #{$ga-neutro-50};
+	--surface-100: #{$ga-neutro-100};
+	--surface-200: #{$ga-neutro-200};
+	--surface-300: #{$ga-neutro-300};
+	--surface-400: #{$ga-neutro-400};
+	--surface-500: #{$ga-neutro-500};
+	--surface-600: #{$ga-neutro-600};
+	--surface-700: #{$ga-neutro-700};
+	--surface-800: #{$ga-neutro-800};
+	--surface-900: #{$ga-neutro-900};
+
+	--gray-50: #{$ga-neutro-50};
+	--gray-100: #{$ga-neutro-100};
+	--gray-200: #{$ga-neutro-200};
+	--gray-300: #{$ga-neutro-300};
+	--gray-400: #{$ga-neutro-400};
+	--gray-500: #{$ga-neutro-500};
+	--gray-600: #{$ga-neutro-600};
+	--gray-700: #{$ga-neutro-700};
+	--gray-800: #{$ga-neutro-800};
+	--gray-900: #{$ga-neutro-900};
+
+	@include ga-utility-palettes($ga-neutro);
+	@include ga-primeflex-tokens($ga-neutro);
+	--p-text-color: #{$ga-neutro-600};
+	--p-text-muted-color: #{$ga-neutro-500};
+
+	// as classes light-dark() do PrimeFlex leem daqui
+	color-scheme: light;
+	// O bundler (lightningcss) reescreve o light-dark() do PrimeFlex como
+	// `var(--lightningcss-light, A) var(--lightningcss-dark, B)` e só declara estas
+	// variáveis onde vê color-scheme. O tema é servido fora do bundle, então elas
+	// vêm daqui; sem elas, border-color vira "A B" e os fundos ficam inválidos.
+	--lightningcss-light: initial;
+	--lightningcss-dark: ;
+}

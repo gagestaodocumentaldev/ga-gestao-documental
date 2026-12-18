@@ -1,0 +1,113 @@
+// Severities do tema escuro.
+// Sobre o fundo escuro as cores sobem um degrau de luminosidade (tints 300/400) e mantêm
+// texto escuro.
+
+// secondary — neutro claro
+$secondaryButtonBg: $escuro-300;
+$secondaryButtonTextColor: $escuro-900;
+$secondaryButtonBorder: 1px solid $escuro-300;
+$secondaryButtonHoverBg: $escuro-200;
+$secondaryButtonTextHoverColor: $secondaryButtonTextColor;
+$secondaryButtonHoverBorderColor: $escuro-200;
+$secondaryButtonActiveBg: $escuro-100;
+$secondaryButtonTextActiveColor: $secondaryButtonTextColor;
+$secondaryButtonActiveBorderColor: $escuro-100;
+$secondaryButtonFocusShadow: 0 0 0 0.2rem rgba($escuro-300, 0.32);
+
+// info — azul céu (vence em até 90 dias)
+$infoButtonBg: $ga-azul-300;
+$infoButtonTextColor: $escuro-900;
+$infoButtonBorder: 1px solid $ga-azul-300;
+$infoButtonHoverBg: $ga-azul-200;
+$infoButtonTextHoverColor: $infoButtonTextColor;
+$infoButtonHoverBorderColor: $ga-azul-200;
+$infoButtonActiveBg: $ga-azul-100;
+$infoButtonTextActiveColor: $infoButtonTextColor;
+$infoButtonActiveBorderColor: $ga-azul-100;
+$infoButtonFocusShadow: 0 0 0 0.2rem rgba($ga-azul-500, 0.32);
+
+// success — verde (documento válido)
+$successButtonBg: $ga-verde-300;
+$successButtonTextColor: $escuro-900;
+$successButtonBorder: 1px solid $ga-verde-300;
+$successButtonHoverBg: $ga-verde-200;
+$successButtonTextHoverColor: $successButtonTextColor;
+$successButtonHoverBorderColor: $ga-verde-200;
+$successButtonActiveBg: $ga-verde-100;
+$successButtonTextActiveColor: $successButtonTextColor;
+$successButtonActiveBorderColor: $ga-verde-100;
+$successButtonFocusShadow: 0 0 0 0.2rem rgba($ga-verde-500, 0.32);
+
+// warning — laranja (vence em até 30 dias), longe do dourado da marca
+$warningButtonBg: $ga-laranja-300;
+$warningButtonTextColor: $escuro-900;
+$warningButtonBorder: 1px solid $ga-laranja-300;
+$warningButtonHoverBg: $ga-laranja-200;
+$warningButtonTextHoverColor: $warningButtonTextColor;
+$warningButtonHoverBorderColor: $ga-laranja-200;
+$warningButtonActiveBg: $ga-laranja-100;
+$warningButtonTextActiveColor: $warningButtonTextColor;
+$warningButtonActiveBorderColor: $ga-laranja-100;
+$warningButtonFocusShadow: 0 0 0 0.2rem rgba($ga-laranja-500, 0.32);
+
+// help — violeta
+$helpButtonBg: $ga-violeta-300;
+$helpButtonTextColor: $escuro-900;
+$helpButtonBorder: 1px solid $ga-violeta-300;
+$helpButtonHoverBg: $ga-violeta-200;
+$helpButtonTextHoverColor: $helpButtonTextColor;
+$helpButtonHoverBorderColor: $ga-violeta-200;
+$helpButtonActiveBg: $ga-violeta-100;
+$helpButtonTextActiveColor: $helpButtonTextColor;
+$helpButtonActiveBorderColor: $ga-violeta-100;
+$helpButtonFocusShadow: 0 0 0 0.2rem rgba($ga-violeta-500, 0.32);
+
+// danger — vermelho (documento vencido)
+$dangerButtonBg: $ga-vermelho-300;
+$dangerButtonTextColor: $escuro-900;
+$dangerButtonBorder: 1px solid $ga-vermelho-300;
+$dangerButtonHoverBg: $ga-vermelho-200;
+$dangerButtonTextHoverColor: $dangerButtonTextColor;
+$dangerButtonHoverBorderColor: $ga-vermelho-200;
+$dangerButtonActiveBg: $ga-vermelho-100;
+$dangerButtonTextActiveColor: $dangerButtonTextColor;
+$dangerButtonActiveBorderColor: $ga-vermelho-100;
+$dangerButtonFocusShadow: 0 0 0 0.2rem rgba($ga-vermelho-500, 0.32);
+
+// contrast — Off White puro sobre o grafite
+$contrastButtonBg: $escuro-50;
+$contrastButtonTextColor: $escuro-900;
+$contrastButtonBorder: 1px solid $escuro-50;
+$contrastButtonHoverBg: $escuro-000;
+$contrastButtonTextHoverColor: $contrastButtonTextColor;
+$contrastButtonHoverBorderColor: $escuro-000;
+$contrastButtonActiveBg: $escuro-100;
+$contrastButtonTextActiveColor: $contrastButtonTextColor;
+$contrastButtonActiveBorderColor: $escuro-100;
+$contrastButtonFocusShadow: 0 0 0 0.2rem rgba($escuro-50, 0.32);
+
+// Message / Toast
+$infoMessageBg: rgba($ga-azul-500, 0.18);
+$infoMessageBorder: solid $ga-azul-500;
+$infoMessageTextColor: $ga-azul-200;
+$infoMessageIconColor: $ga-azul-200;
+
+$successMessageBg: rgba($ga-verde-500, 0.18);
+$successMessageBorder: solid $ga-verde-500;
+$successMessageTextColor: $ga-verde-200;
+$successMessageIconColor: $ga-verde-200;
+
+$warningMessageBg: rgba($ga-laranja-500, 0.18);
+$warningMessageBorder: solid $ga-laranja-500;
+$warningMessageTextColor: $ga-laranja-200;
+$warningMessageIconColor: $ga-laranja-200;
+
+$errorMessageBg: rgba($ga-vermelho-500, 0.18);
+$errorMessageBorder: solid $ga-vermelho-500;
+$errorMessageTextColor: $ga-vermelho-200;
+$errorMessageIconColor: $ga-vermelho-200;
+
+// Medidor de força de senha
+$passwordWeakBg: $ga-vermelho-400;
+$passwordMediumBg: $ga-ambar-400;
+$passwordStrongBg: $ga-verde-400;

@@ -39,30 +39,35 @@ const LoginPage = () => {
   };
 
   return (
-    <div className="flex align-items-center justify-content-center min-h-screen min-w-screen overflow-hidden filled">
-      <div className="flex flex-column align-items-center justify-content-center p-5 gap-3 card w-11 md:w-auto">
-        <div className="text-center">
-          <Image
-            src="/assets/image_login.jpg"
-            alt="Logo"
-            width={120}
-            height={120}
-            priority
-            unoptimized
-          />
-          <div className="text-900 text-3xl font-medium mb-3">
-            Bem vindo(a)!
-          </div>
+    <div className="login-fundo flex flex-column align-items-center justify-content-center gap-4">
+      <div className="flex align-items-center gap-3">
+        <Image
+          src="/assets/image_login.jpg"
+          alt="GA Soluções"
+          width={56}
+          height={56}
+          priority
+          unoptimized
+          className="logo-ga"
+        />
+        <span className="login-titulo text-3xl font-bold">
+          GA <span className="texto-destaque">SOLUÇÕES</span>
+        </span>
+      </div>
+
+      <div className="login-card card flex flex-column gap-3 p-5 mb-0">
+        <div>
+          <h1 className="text-2xl font-bold m-0 mb-1">Bem-vindo(a)!</h1>
+          <p className="text-color-secondary m-0">
+            Entre para acompanhar a validade dos documentos.
+          </p>
         </div>
 
         <form
           onSubmit={handleSubmit(onSubmit)}
           className="flex flex-column gap-2 w-full p-fluid"
         >
-          <label
-            htmlFor="email"
-            className="block text-900 text-xl font-medium mb-2"
-          >
+          <label htmlFor="email" className="block font-medium">
             Email
           </label>
           <Controller
@@ -82,7 +87,7 @@ const LoginPage = () => {
                   id="email"
                   type="email"
                   placeholder="seu@email.com"
-                  className={`w-full md:w-30rem mb-2 p-3 ${errors.email ? "p-invalid" : ""}`}
+                  className={`w-full p-3 ${errors.email ? "p-invalid" : ""}`}
                   aria-describedby="email-help"
                 />
                 {errors.email && (
@@ -94,10 +99,7 @@ const LoginPage = () => {
             )}
           />
 
-          <label
-            htmlFor="password"
-            className="block text-900 font-medium text-xl mb-2"
-          >
+          <label htmlFor="password" className="block font-medium mt-2">
             Senha
           </label>
           <Controller
@@ -118,8 +120,8 @@ const LoginPage = () => {
                   placeholder="••••••••"
                   feedback={false}
                   toggleMask
-                  className={`w-full mb-2 ${errors.password ? "p-invalid" : ""}`}
-                  inputClassName="w-full p-3 md:w-30rem"
+                  className={`w-full ${errors.password ? "p-invalid" : ""}`}
+                  inputClassName="w-full p-3"
                   aria-describedby="password-help"
                 />
                 {errors.password && (
@@ -134,7 +136,7 @@ const LoginPage = () => {
           {loginError && (
             <Message severity="error" text={loginError} className="w-full" />
           )}
-          <Button label="Entrar" className="w-full p-3 text-xl" type="submit" loading={isSubmitting} />
+          <Button label="Entrar" className="w-full p-3 mt-2" type="submit" loading={isSubmitting} />
         </form>
       </div>
     </div>

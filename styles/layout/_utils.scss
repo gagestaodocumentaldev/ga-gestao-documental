@@ -7,12 +7,26 @@
     clear: both;
 }
 
+/* Dourado da marca como texto: um tom mais escuro no claro, para passar no contraste. */
+/* A logo tem fundo branco: no tema escuro ela fica sobre uma peça branca arredondada. */
+.logo-ga {
+    display: block;
+    flex-shrink: 0;
+    background: #ffffff;
+    border-radius: 8px;
+    padding: 2px;
+}
+
+.texto-destaque {
+    color: var(--ga-dourado-texto);
+}
+
 .card {
     background: var(--surface-card);
     border: 1px solid var(--surface-border);
     padding: 2rem;
     margin-bottom: 2rem;
-    box-shadow: var(--card-shadow);
+    box-shadow: variables.$cardShadow;
     border-radius: variables.$borderRadius;
 
     &:last-child {

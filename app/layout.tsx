@@ -1,27 +1,37 @@
-"use client";
-import { LayoutProvider } from "@/layout/context/layoutcontext";
+import { Montserrat } from "next/font/google";
+import { cookies } from "next/headers";
 import "primeflex/primeflex.css";
 import "primeicons/primeicons.css";
-import { PrimeReactProvider, addLocale } from "primereact/api";
 import "primereact/resources/primereact.css";
-import "primereact/resources/themes/lara-light-indigo/theme.css";
-import "../styles/demo/Demos.scss";
 import "../styles/layout/layout.scss";
-import ptBR from "primelocale/pt-BR.json";
+import { COOKIE_TEMA, ID_LINK_TEMA, lerTema, outroModo, urlTema } from "@/utils/temaUtil";
+import Providers from "./providers";
 
-addLocale("pt-BR", ptBR["pt-BR"]);
+const montserrat = Montserrat({
+  subsets: ["latin"],
+  weight: ["400", "500", "600", "700", "800"],
+  variable: "--font-montserrat",
+  display: "swap",
+});
 
 interface RootLayoutProps {
   children: React.ReactNode;
 }
 
-export default function RootLayout({ children }: RootLayoutProps) {
+export default async function RootLayout({ children }: RootLayoutProps) {
+  // Lido no servidor para o HTML já sair com o tema certo, sem flash do outro.
+  const tema = lerTema((await cookies()).get(COOKIE_TEMA)?.value);
+
   return (
-    <html lang="pt-BR" suppressHydrationWarning>
+    <html lang="pt-BR" className={montserrat.variable} suppressHydrationWarning>
+      <head>
+        <link id={ID_LINK_TEMA} rel="stylesheet" href={urlTema(tema)} />
+        {/* O changeTheme remove o link atual antes do novo carregar; com o outro
+            tema já em cache, a troca não mostra a página sem estilo. */}
+        <link rel="prefetch" as="style" href={urlTema(outroModo(tema))} />
+      </head>
       <body>
-        <PrimeReactProvider value={{ locale: "pt-BR" }}>
-          <LayoutProvider>{children}</LayoutProvider>
-        </PrimeReactProvider>
+        <Providers tema={tema}>{children}</Providers>
       </body>
     </html>
   );

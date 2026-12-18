@@ -1,0 +1,33 @@
+// Tema claro: ação em marinho, com texto branco. O dourado fica para os destaques
+// (indicador do menu, ícones), via --ga-dourado.
+// Importado antes de _tema-claro.scss, que só lê estas variáveis.
+
+$marca-50: $ga-marinho-50;
+$marca-100: $ga-marinho-100;
+$marca-200: $ga-marinho-200;
+$marca-300: $ga-marinho-300;
+$marca-400: $ga-marinho-500;
+$marca-500: $ga-marinho-700;
+$marca-600: $ga-marinho-800;
+$marca-700: $ga-marinho-900;
+$marca-800: $ga-marinho-950;
+$marca-900: $ga-marinho-950;
+$marca-texto: $ga-branco-acao;
+// Cor de destaque legível sobre o cabeçalho marinho da tabela.
+$destaque-sobre-escuro: $ga-dourado-300;
+$destaque: $ga-dourado-500;
+$destaque-texto: $ga-dourado-700; // dourado como texto sobre branco (5:1)
+
+$escuro-000: $ga-noite-000;
+$escuro-50: $ga-noite-50;
+$escuro-100: $ga-noite-100;
+$escuro-200: $ga-noite-200;
+$escuro-300: $ga-noite-300;
+$escuro-400: $ga-noite-400;
+$escuro-500: $ga-noite-500;
+$escuro-600: $ga-noite-600;
+$escuro-700: $ga-noite-700;
+$escuro-800: $ga-noite-800;
+$escuro-900: $ga-noite-900;
+$escuro-950: $ga-noite-950;
+$escuro: $ga-noite;

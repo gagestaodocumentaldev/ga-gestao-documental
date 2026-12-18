@@ -1,0 +1,86 @@
+// ============================================================================
+// Corpo do tema escuro, comum às tonalidades. Quem importa já declarou a escala de
+// ação ($marca-*, $marca-texto) e a neutra escura ($escuro-*): ver _marca-*.scss.
+//
+// Segue a receita oficial de tema custom do PrimeReact 10: definir as variáveis
+// de marca antes de importar _variables (onde tudo é !default), o theme-base e as
+// extensions. Ver styles/themes/_engine/VENDOR.md.
+// ============================================================================
+
+// --- cor de ação -----------------------------------------------------------
+// A cor da marca é mantida pura sobre o fundo escuro em vez de clareada, porque é
+// ela que carrega o reconhecimento visual.
+$primaryColor: $marca-500;
+$primaryLightColor: $marca-400;
+$primaryLighterColor: $marca-300;
+$primaryLightestColor: rgba($marca-500, 0.24);
+// Texto claro sobre a cor de ação, igual ao tema claro: o botão da marca é o mesmo nos dois.
+$primaryTextColor: $marca-texto;
+
+$highlightBg: rgba($marca-500, 0.16);
+$highlightTextColor: $escuro-50;
+$highlightFocusBg: rgba($marca-500, 0.24);
+
+// --- superfícies e texto ---------------------------------------------------
+// No lara-dark a escala é invertida: shade000 é o texto e shade900 é o fundo.
+$shade000: $escuro-50; // texto
+$shade100: rgba($escuro-50, 0.62); // texto secundário
+$shade500: $escuro-400;
+$shade600: $escuro-600; // fundo de input, borda, divisor
+$shade700: $escuro-700; // fundo de menu
+$shade800: $escuro-800; // superfície elevada (card, overlay)
+$shade900: $escuro-900; // ground
+
+// Hover com um véu da cor da marca em vez de branco: assina a marca em cada interação.
+$hoverBg: rgba($marca-500, 0.1);
+
+// --- tabela ----------------------------------------------------------------
+// A zebra do lara-dark (#1c2532) destoa do marinho das superfícies.
+$tableBodyRowEvenBg: $escuro-700;
+
+// --- globais ---------------------------------------------------------------
+$borderRadius: 8px; // controles; os containers (.card) ficam em 12px
+$errorColor: $ga-vermelho-300; // o 500 fica pesado sobre o marinho
+$maskBg: rgba($escuro-950, 0.72);
+
+// --- relevo (_brand/_relevo.scss) --------------------------------------------
+// No escuro a sombra quase não aparece: o que está acima fica mais claro e ganha um
+// brilho de 1px no topo; o que está afundado fica mais escuro que a superfície.
+$relevo-superficie: linear-gradient(180deg, $escuro-600 0%, $escuro-700 100%);
+$relevo-sombra-neutra:
+	inset 0 1px 0 0 rgba($escuro-50, 0.06),
+	0 1px 2px 0 rgba(#000, 0.4);
+$relevo-sombra-neutra-elevada:
+	inset 0 1px 0 0 rgba($escuro-50, 0.08),
+	0 1px 2px 0 rgba(#000, 0.4),
+	0 4px 8px -3px rgba(#000, 0.5);
+$relevo-sombra-neutra-pressionada: inset 0 1px 3px 0 rgba(#000, 0.45);
+$relevo-superficie-hover: mix($escuro-500, $escuro-600, 50%);
+$relevo-borda-neutra-hover: rgba($escuro-50, 0.28);
+$relevo-superficie-pressionada: linear-gradient(180deg, $escuro-800 0%, $escuro-700 100%);
+$relevo-borda-neutra: rgba($escuro-50, 0.08);
+$relevo-sombra-campo: inset 0 1px 2px 0 rgba(#000, 0.35);
+$relevo-sombra-contato: 0 1px 2px 0 rgba(#000, 0.4);
+$relevo-sombra-flutuante:
+	0 0 0 1px rgba($escuro-50, 0.08),
+	0 4px 8px -2px rgba(#000, 0.4),
+	0 12px 24px -6px rgba(#000, 0.5);
+$relevo-sombra-dialog:
+	0 0 0 1px rgba($escuro-50, 0.08),
+	0 8px 16px -4px rgba(#000, 0.45),
+	0 24px 48px -12px rgba(#000, 0.6);
+$relevo-trilho: $escuro-900;
+$relevo-aba-hover: rgba($escuro-50, 0.04);
+$relevo-texto-forte: $escuro-50;
+$relevo-brilho-cabecalho: 0.04;
+$relevo-anel-sutil: rgba($escuro-50, 0.12);
+$relevo-modo-escuro: true;
+
+@import "severities-dark";
+
+@import "../_engine/lara-dark/variables";
+@import "../_engine/theme-base/components";
+@import "../_engine/lara-dark/extensions";
+@import "overrides";
+@import "relevo";
+@import "root-dark"; // por último: vence o :root fixo do lara

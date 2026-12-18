@@ -1,17 +1,27 @@
 "use client";
-import { ChildContainerProps } from "@/types";
 import { LayoutConfig, LayoutContextProps, LayoutState } from "@/types/layout";
-import React, { useState, createContext } from "react";
+import { COOKIE_TEMA, ID_LINK_TEMA, Tema, modoDoTema, outroModo } from "@/utils/temaUtil";
+import { PrimeReactContext } from "primereact/api";
+import React, { useState, createContext, useContext } from "react";
 
 export const LayoutContext = createContext({} as LayoutContextProps);
 
-export const LayoutProvider = ({ children }: ChildContainerProps) => {
+const UM_ANO_EM_SEGUNDOS = 60 * 60 * 24 * 365;
+
+interface LayoutProviderProps {
+  tema: Tema;
+  children: React.ReactNode;
+}
+
+export const LayoutProvider = ({ tema, children }: LayoutProviderProps) => {
+  const { changeTheme } = useContext(PrimeReactContext);
+
   const [layoutConfig, setLayoutConfig] = useState<LayoutConfig>({
     ripple: false,
     inputStyle: "outlined",
     menuMode: "static",
-    colorScheme: "light",
-    theme: "lara-light-indigo",
+    colorScheme: modoDoTema(tema),
+    theme: tema,
     scale: 14,
   });
 
@@ -19,7 +29,6 @@ export const LayoutProvider = ({ children }: ChildContainerProps) => {
     staticMenuDesktopInactive: false,
     overlayMenuActive: false,
     profileSidebarVisible: false,
-    configSidebarVisible: false,
     staticMenuMobileActive: false,
     menuHoverActive: false,
   });
@@ -52,6 +61,20 @@ export const LayoutProvider = ({ children }: ChildContainerProps) => {
     }));
   };
 
+  // O estado só muda quando o CSS novo termina de carregar: quem lê as CSS variables
+  // (gráficos) reage a ele e precisa encontrar os valores novos.
+  const alternarTema = () => {
+    const novoTema = outroModo(layoutConfig.theme);
+    changeTheme?.(layoutConfig.theme, novoTema, ID_LINK_TEMA, () =>
+      setLayoutConfig((prevLayoutConfig) => ({
+        ...prevLayoutConfig,
+        theme: novoTema,
+        colorScheme: modoDoTema(novoTema),
+      })),
+    );
+    document.cookie = `${COOKIE_TEMA}=${novoTema}; path=/; max-age=${UM_ANO_EM_SEGUNDOS}; samesite=lax`;
+  };
+
   const isOverlay = () => {
     return layoutConfig.menuMode === "overlay";
   };
@@ -67,6 +90,7 @@ export const LayoutProvider = ({ children }: ChildContainerProps) => {
     setLayoutState,
     onMenuToggle,
     showProfileSidebar,
+    alternarTema,
   };
 
   return (

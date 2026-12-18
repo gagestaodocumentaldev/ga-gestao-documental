@@ -1,0 +1,181 @@
+// Paleta da GA Soluções — fonte única de verdade, tirada do site da Hanny:
+// fundo marinho profundo, cards um tom acima e chamadas em dourado.
+// Cada modo escolhe as suas em _marca-ga-claro.scss / _marca-ga-escuro.scss.
+//
+//   Marinho #13254A — institucional: confiança, autoridade técnica
+//   Dourado #C9A24A — destaque e ação no escuro: excelência, cuidado
+//
+// As cores de status (vermelho, laranja, azul, verde) são semânticas e ficam longe do
+// dourado e do marinho, para "crítico" não parecer destaque de marca nem "a vencer"
+// parecer botão.
+
+// ---------------------------------------------------------------------------
+// Marinho — ação no tema claro, base das superfícies no escuro
+// ---------------------------------------------------------------------------
+$ga-marinho-50: #eef2f9;
+$ga-marinho-100: #d6dfee;
+$ga-marinho-200: #b0c0dd;
+$ga-marinho-300: #8299c6;
+$ga-marinho-400: #5573aa;
+$ga-marinho-500: #33538c;
+$ga-marinho-600: #233f73;
+$ga-marinho-700: #1a315c; // ação no claro
+$ga-marinho-800: #13254a; // marca (cards do site)
+$ga-marinho-900: #0d1a36; // fundo do site
+$ga-marinho-950: #08112a;
+
+// ---------------------------------------------------------------------------
+// Dourado — ação no escuro e destaque no claro. Sobre branco não serve como texto
+// (fica abaixo de 4.5:1): no claro só aparece em indicador, borda e ícone.
+// ---------------------------------------------------------------------------
+$ga-dourado-50: #fbf6ea;
+$ga-dourado-100: #f4e8c8;
+$ga-dourado-200: #ead398;
+$ga-dourado-300: #dfbd6b;
+$ga-dourado-400: #d4ad55;
+$ga-dourado-500: #c9a24a; // marca
+$ga-dourado-600: #ad8636;
+$ga-dourado-700: #8a6a2a; // dourado legível sobre branco (texto)
+$ga-dourado-800: #664e20;
+$ga-dourado-900: #453516;
+
+// ---------------------------------------------------------------------------
+// Neutra escura com o matiz do marinho — superfícies do tema escuro
+// ---------------------------------------------------------------------------
+$ga-noite-000: #ffffff;
+$ga-noite-50: #eef1f7; // texto
+$ga-noite-100: #d8deea;
+$ga-noite-200: #b5bfd3;
+$ga-noite-300: #8c98b3;
+$ga-noite-400: #66738f;
+$ga-noite-500: #46536f;
+$ga-noite-600: #2c3a58; // bordas e campos
+$ga-noite-700: #1c2a47; // menu, zebra
+$ga-noite-800: #15213b; // cards
+$ga-noite-900: #0c162c; // fundo
+$ga-noite-950: #070e1f;
+
+$ga-noite: (
+	0: $ga-noite-000,
+	50: $ga-noite-50,
+	100: $ga-noite-100,
+	200: $ga-noite-200,
+	300: $ga-noite-300,
+	400: $ga-noite-400,
+	500: $ga-noite-500,
+	600: $ga-noite-600,
+	700: $ga-noite-700,
+	800: $ga-noite-800,
+	900: $ga-noite-900,
+	950: $ga-noite-950,
+);
+
+// ---------------------------------------------------------------------------
+// Neutra fria do tema claro (a do Sakai), com títulos e cabeçalhos no marinho
+// ---------------------------------------------------------------------------
+$ga-neutro-000: #ffffff; // superfície (card, topbar, menu)
+$ga-neutro-50: #f8f9fb; // fundo da página
+$ga-neutro-100: #f1f3f7;
+$ga-neutro-200: #e3e7ee; // bordas e divisórias
+$ga-neutro-300: #cdd3de;
+$ga-neutro-400: #98a1b3;
+$ga-neutro-500: #646e82; // texto de apoio
+$ga-neutro-600: #3d4659; // texto do corpo
+$ga-neutro-700: #263046;
+$ga-neutro-800: $ga-marinho-900; // títulos
+$ga-neutro-900: $ga-marinho-800; // cabeçalho da tabela
+$ga-neutro-950: $ga-marinho-950;
+
+$ga-neutro: (
+	0: $ga-neutro-000,
+	50: $ga-neutro-50,
+	100: $ga-neutro-100,
+	200: $ga-neutro-200,
+	300: $ga-neutro-300,
+	400: $ga-neutro-400,
+	500: $ga-neutro-500,
+	600: $ga-neutro-600,
+	700: $ga-neutro-700,
+	800: $ga-neutro-800,
+	900: $ga-neutro-900,
+	950: $ga-neutro-950,
+);
+
+// Texto sobre a ação marinho (claro): branco levemente quente, que casa com o dourado.
+$ga-branco-acao: #fffdf8;
+
+// ---------------------------------------------------------------------------
+// Status
+// ---------------------------------------------------------------------------
+
+// Vermelho — danger (documento vencido)
+$ga-vermelho-50: #fef2f2;
+$ga-vermelho-100: #fde0e0;
+$ga-vermelho-200: #fbc5c5;
+$ga-vermelho-300: #f69b9b;
+$ga-vermelho-400: #ee6a6a;
+$ga-vermelho-500: #dc3c3c;
+$ga-vermelho-600: #c02a2a;
+$ga-vermelho-700: #9e2020;
+$ga-vermelho-800: #7d1b1b;
+$ga-vermelho-900: #5c1414;
+
+// Laranja — warning (vence em até 30 dias). Puxado para o vermelho, longe do dourado.
+$ga-laranja-50: #fff4ed;
+$ga-laranja-100: #ffe2cc;
+$ga-laranja-200: #fec39a;
+$ga-laranja-300: #fd9f63;
+$ga-laranja-400: #f97c33;
+$ga-laranja-500: #ea5f12;
+$ga-laranja-600: #c94c0c;
+$ga-laranja-700: #a33c0d;
+$ga-laranja-800: #7f300f;
+$ga-laranja-900: #5c230c;
+
+// Âmbar — escala yellow do PrimeFlex e força média de senha
+$ga-ambar-50: #fffbeb;
+$ga-ambar-100: #fef3c7;
+$ga-ambar-200: #fde68a;
+$ga-ambar-300: #fcd34d;
+$ga-ambar-400: #fbbf24;
+$ga-ambar-500: #f59e0b;
+$ga-ambar-600: #d97706;
+$ga-ambar-700: #b45309;
+$ga-ambar-800: #92400e;
+$ga-ambar-900: #78350f;
+
+// Verde — success (documento válido)
+$ga-verde-50: #edfaf3;
+$ga-verde-100: #d2f2e0;
+$ga-verde-200: #a6e4c2;
+$ga-verde-300: #6fd09d;
+$ga-verde-400: #3fb87a;
+$ga-verde-500: #22a062;
+$ga-verde-600: #188450;
+$ga-verde-700: #156942;
+$ga-verde-800: #125336;
+$ga-verde-900: #0e3d28;
+
+// Azul — info (vence em até 90 dias). Céu, para não se confundir com o marinho.
+$ga-azul-50: #eef6ff;
+$ga-azul-100: #d9eaff;
+$ga-azul-200: #b5d6ff;
+$ga-azul-300: #84bbfb;
+$ga-azul-400: #4f9bf5;
+$ga-azul-500: #2a7fe6;
+$ga-azul-600: #1d66c4;
+$ga-azul-700: #19529e;
+$ga-azul-800: #18427d;
+$ga-azul-900: #14345f;
+
+// Violeta — help
+$ga-violeta-50: #f5f3ff;
+$ga-violeta-100: #ede9fe;
+$ga-violeta-200: #ddd6fe;
+$ga-violeta-300: #c4b5fd;
+$ga-violeta-400: #a78bfa;
+$ga-violeta-500: #8b5cf6;
+$ga-violeta-600: #7c3aed;
+$ga-violeta-700: #6d28d9;
+$ga-violeta-800: #5b21b6;
+$ga-violeta-900: #4c1d95;

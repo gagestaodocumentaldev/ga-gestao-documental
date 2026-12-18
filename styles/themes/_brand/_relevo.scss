@@ -1,0 +1,387 @@
+// Acabamento em relevo dos dois temas, inspirado nos controles do Cloudflare (Kumo).
+// Superfícies de ação ganham volume com gradiente vertical curto, brilho de 1px no
+// topo, anel um tom abaixo da cor e sombra curta na própria cor. Campos ficam
+// levemente afundados, e containers flutuantes, com sombra em camadas.
+// Ações terciárias (botões text e link) seguem planas, para manter a hierarquia.
+//
+// O que muda entre claro e escuro vem das variáveis $relevo-*, declaradas no arquivo
+// de entrada de cada tema antes deste import.
+
+$ga-raio-container: 12px; // o mesmo do .card do layout
+$ga-halo-foco: 0 0 0 3px rgba($primaryColor, 0.24);
+
+@function ga-cor-escura($cor) {
+	@return lightness($cor) < 35%;
+}
+
+// Texto branco sobre cor viva (laranja, coral, azure, teal) fica no limite do contraste.
+@function ga-texto-claro-em-cor-viva($cor, $texto) {
+	@return lightness($texto) > 60% and not ga-cor-escura($cor);
+}
+
+// Sombra de 1px sob o texto claro: destaca a letra do fundo, como um entalhe no metal.
+@mixin ga-gravado($cor, $texto) {
+	@if ga-texto-claro-em-cor-viva($cor, $texto) {
+		text-shadow: 0 1px 0 rgba(mix(#000, $cor, 45%), 0.35);
+	}
+}
+
+// Brilho no topo, sombra interna na base, contorno de contato e sombra projetada na
+// própria cor. $altura afasta (> 1) ou aproxima (< 1) a peça do fundo.
+@function ga-sombra-relevo($cor, $altura) {
+	$anel: mix(#000, $cor, 12%);
+	// Em cor escura, o brilho forte do topo vira uma linha cinza em vez de reflexo.
+	$brilho: 0.38;
+	@if ga-cor-escura($cor) {
+		$brilho: 0.14;
+	}
+	@return inset 0 1px 0 0 rgba(#fff, $brilho),
+		inset 0 -1px 2px 0 rgba($anel, 0.2),
+		0 1px 2px -0.5px rgba($anel, 0.3),
+		0 (4px * $altura) (8px * $altura) (-4px * $altura) rgba($cor, 0.45);
+}
+
+@mixin ga-relevo($cor, $texto) {
+	$anel: mix(#000, $cor, 12%);
+	// Com texto claro, a base escurece um pouco: o meio do botão, onde fica o texto,
+	// mantém a cor da marca em vez de clarear.
+	$base: $cor;
+	@if ga-texto-claro-em-cor-viva($cor, $texto) {
+		$base: mix(#000, $cor, 6%);
+	}
+
+	background: linear-gradient(180deg, mix(#fff, $cor, 14%) 0%, $base 100%);
+	border-color: $anel;
+	color: $texto;
+	box-shadow: ga-sombra-relevo($cor, 1);
+	@include ga-gravado($cor, $texto);
+}
+
+@mixin ga-botao-relevo($cor, $texto) {
+	@include ga-relevo($cor, $texto);
+	transition:
+		background-color 0.2s,
+		border-color 0.2s,
+		box-shadow 0.15s ease-out,
+		transform 0.15s ease-out;
+
+	// Hover e clique em cor sólida, como nos outlined: gradiente atrás do texto atrapalha a
+	// leitura. Andam no sentido que preserva o contraste: escurecem sob texto claro e
+	// clareiam sob texto escuro.
+	$hover: mix(#fff, $cor, 12%);
+	$ativo: mix(#000, $cor, 6%);
+	@if ga-texto-claro-em-cor-viva($cor, $texto) {
+		$hover: mix(#000, $cor, 10%);
+		$ativo: mix(#000, $cor, 18%);
+	}
+	// Borda do hover contrasta com o fundo da página: clara no escuro, escura no claro.
+	$borda-hover: mix(#000, $cor, 28%);
+	@if $relevo-modo-escuro {
+		$borda-hover: mix(#fff, $cor, 28%);
+	}
+
+	// Hover levanta a peça e o clique a assenta no fundo: o relevo continua, só muda a altura.
+	&:not(:disabled):hover {
+		background: $hover;
+		border-color: $borda-hover;
+		color: $texto;
+		box-shadow: ga-sombra-relevo($cor, 1.5);
+		transform: translateY(-1px);
+	}
+
+	&:not(:disabled):active {
+		background: $ativo;
+		box-shadow:
+			inset 0 2px 3px 0 rgba(mix(#000, $cor, 30%), 0.3),
+			inset 0 -1px 0 0 rgba(#fff, 0.12),
+			0 1px 1px 0 rgba(mix(#000, $cor, 12%), 0.25);
+		color: $texto;
+		transform: translateY(1px);
+		transition-duration: 0.05s;
+	}
+
+	@media (prefers-reduced-motion: reduce) {
+		transition: none;
+
+		&:not(:disabled):hover,
+		&:not(:disabled):active {
+			transform: none;
+		}
+	}
+
+	// Anel afastado do botão, só no teclado: não disputa com as sombras do relevo.
+	&:focus-visible {
+		outline: 2px solid mix(#000, $cor, 12%);
+		outline-offset: 2px;
+	}
+
+	&:disabled {
+		box-shadow: none;
+	}
+}
+
+// Fundo translúcido da própria cor e texto no mesmo tom, mais claro no escuro e mais
+// escuro no claro. Bloco sólido com texto escuro grita na tabela; com texto branco
+// fica abaixo de 4.5:1 nas cores vivas.
+@mixin ga-tag-suave($cor) {
+	@if $relevo-modo-escuro {
+		background: rgba($cor, 0.14);
+		border: 1px solid rgba($cor, 0.3);
+		color: mix(#fff, $cor, 30%);
+	} @else {
+		background: mix(#fff, $cor, 90%);
+		border: 1px solid mix(#fff, $cor, 65%);
+		color: mix(#000, $cor, 45%);
+	}
+}
+
+$ga-severidades: (
+	secondary: ($secondaryButtonBg, $secondaryButtonTextColor),
+	info: ($infoButtonBg, $infoButtonTextColor),
+	success: ($successButtonBg, $successButtonTextColor),
+	warning: ($warningButtonBg, $warningButtonTextColor),
+	help: ($helpButtonBg, $helpButtonTextColor),
+	danger: ($dangerButtonBg, $dangerButtonTextColor),
+	contrast: ($contrastButtonBg, $contrastButtonTextColor),
+);
+
+// O mesmo filtro nas severities mantém a especificidade delas acima da do primário.
+$ga-botao-solido: ":not(.p-button-outlined, .p-button-text, .p-button-link):not(.p-togglebutton .p-button, .p-selectbutton .p-button)";
+
+@layer primereact {
+	// --- botões -------------------------------------------------------------
+	.p-button#{$ga-botao-solido} {
+		@include ga-botao-relevo($buttonBg, $buttonTextColor);
+	}
+
+	@each $nome, $cores in $ga-severidades {
+		.p-button.p-button-#{$nome}#{$ga-botao-solido} {
+			@include ga-botao-relevo(nth($cores, 1), nth($cores, 2));
+		}
+	}
+
+	// Outlined vira o "secundário" neutro: superfície branca em relevo, sem perder a cor do texto.
+	// O hover e o active das severities do theme-base trocam o `background` inteiro e apagariam o
+	// gradiente. O :not(.p-button-link) só iguala a especificidade deles; vence por vir depois.
+	.p-button.p-button-outlined {
+		background-image: $relevo-superficie;
+		box-shadow: $relevo-sombra-neutra;
+	}
+
+	.p-button.p-button-outlined:not(:disabled):not(.p-button-link) {
+		transition:
+			color 0.2s,
+			border-color 0.2s,
+			box-shadow 0.15s ease-out,
+			transform 0.15s ease-out;
+
+		&:focus {
+			box-shadow: $relevo-sombra-neutra;
+		}
+
+		// Fundo sólido no hover: gradiente claro atrás do texto derrubava o contraste.
+		&:hover {
+			background: $relevo-superficie-hover;
+			box-shadow: $relevo-sombra-neutra-elevada;
+			transform: translateY(-1px);
+		}
+
+		&:active {
+			background-image: $relevo-superficie-pressionada;
+			box-shadow: $relevo-sombra-neutra-pressionada;
+			transform: translateY(1px);
+			transition-duration: 0.05s;
+		}
+
+		&:focus-visible {
+			outline: 2px solid $primaryColor;
+			outline-offset: 2px;
+		}
+
+		@media (prefers-reduced-motion: reduce) {
+			transition: none;
+
+			&:hover,
+			&:active {
+				transform: none;
+			}
+		}
+	}
+
+	.p-togglebutton .p-button {
+		background: $relevo-superficie;
+		box-shadow: $relevo-sombra-neutra;
+	}
+
+	.p-togglebutton.p-highlight .p-button {
+		@include ga-relevo($toggleButtonActiveBg, $toggleButtonTextActiveColor);
+	}
+
+	// --- campos -------------------------------------------------------------
+	.p-inputtext,
+	.p-dropdown,
+	.p-multiselect,
+	.p-treeselect,
+	.p-cascadeselect,
+	.p-autocomplete-multiple-container,
+	.p-chips-multiple-container,
+	.p-checkbox .p-checkbox-box {
+		box-shadow: $relevo-sombra-campo;
+	}
+
+	// O rótulo do dropdown é um .p-inputtext sem borda dentro do campo.
+	.p-dropdown .p-dropdown-label {
+		box-shadow: none;
+	}
+
+	.p-inputtext:enabled:focus,
+	.p-dropdown:not(.p-disabled).p-focus,
+	.p-multiselect:not(.p-disabled).p-focus,
+	.p-treeselect:not(.p-disabled).p-focus,
+	.p-cascadeselect:not(.p-disabled).p-focus,
+	.p-autocomplete-multiple-container:not(.p-disabled).p-focus,
+	.p-chips-multiple-container:not(.p-disabled).p-focus {
+		box-shadow: $relevo-sombra-campo, $ga-halo-foco;
+	}
+
+	.p-checkbox.p-highlight .p-checkbox-box {
+		background-image: linear-gradient(180deg, rgba(#fff, 0.2) 0%, rgba(#fff, 0) 100%);
+		box-shadow:
+			inset 0 1px 0 0 rgba(#fff, 0.35),
+			0 1px 2px 0 rgba(mix(#000, $primaryColor, 12%), 0.3);
+	}
+
+	.p-inputswitch .p-inputswitch-slider {
+		box-shadow: $relevo-sombra-campo;
+
+		&:before {
+			box-shadow:
+				0 1px 2px 0 rgba(#000, 0.2),
+				0 0 0 0.5px rgba(#000, 0.06);
+		}
+	}
+
+	// --- navegação ----------------------------------------------------------
+	// Abas como controle segmentado: trilho afundado e a aba ativa como peça branca em relevo.
+	.p-tabview .p-tabview-nav {
+		display: inline-flex;
+		max-width: 100%;
+		gap: 0.25rem;
+		padding: 0.25rem;
+		background: $relevo-trilho;
+		border: 0 none;
+		border-radius: $borderRadius + 2px;
+		box-shadow: $relevo-sombra-campo;
+
+		li .p-tabview-nav-link {
+			margin: 0;
+			padding: 0.625rem 1rem;
+			border: 1px solid transparent;
+			border-radius: $borderRadius;
+			background: transparent;
+			color: var(--text-color-secondary);
+			font-weight: 600;
+		}
+
+		li:not(.p-highlight):not(.p-disabled):hover .p-tabview-nav-link {
+			background: $relevo-aba-hover;
+			border-color: transparent;
+			color: $relevo-texto-forte;
+		}
+
+		li.p-highlight .p-tabview-nav-link {
+			background: $relevo-superficie;
+			border-color: $relevo-borda-neutra;
+			color: $relevo-texto-forte;
+			box-shadow: $relevo-sombra-neutra;
+		}
+	}
+
+	.p-paginator .p-paginator-pages .p-paginator-page.p-highlight:not(:focus-visible) {
+		box-shadow:
+			inset 0 0 0 1px rgba($primaryColor, 0.3),
+			0 1px 2px 0 rgba($primaryColor, 0.16);
+	}
+
+	// --- exibição -----------------------------------------------------------
+	// Tag é rótulo, não ação: fica plana e em pílula, para não ser confundida com botão.
+	.p-tag {
+		border-radius: 9999px;
+		padding: 0.25rem 0.625rem;
+		font-weight: 600;
+		line-height: 1.25;
+		white-space: nowrap;
+		@include ga-tag-suave($badgeBg);
+	}
+
+	@each $nome, $cores in $ga-severidades {
+		.p-tag.p-tag-#{$nome} {
+			@include ga-tag-suave(nth($cores, 1));
+		}
+	}
+
+	// Reflexo no cabeçalho da tabela. Hover segue plano, como resposta ao cursor.
+	.p-datatable .p-datatable-thead > tr > th,
+	.p-datatable .p-datatable-thead > tr > th.p-sortable-column.p-highlight {
+		background-image: linear-gradient(180deg, rgba(#fff, $relevo-brilho-cabecalho) 0%, rgba(#fff, 0) 100%);
+	}
+
+	.p-progressbar {
+		box-shadow: $relevo-sombra-campo;
+
+		.p-progressbar-value {
+			background: linear-gradient(180deg, mix(#fff, $primaryColor, 14%) 0%, mix(#000, $primaryColor, 6%) 100%);
+			box-shadow: inset 0 1px 0 0 rgba(#fff, 0.38);
+		}
+	}
+
+	.p-avatar {
+		box-shadow:
+			inset 0 1px 0 0 rgba(#fff, 0.3),
+			0 0 0 1px $relevo-anel-sutil;
+	}
+
+	// --- containers ---------------------------------------------------------
+	.p-card {
+		border-radius: $ga-raio-container;
+		box-shadow: 0 0 0 1px var(--surface-border), var(--card-shadow);
+	}
+
+	.p-panel {
+		border-radius: $borderRadius;
+		box-shadow: $relevo-sombra-contato;
+	}
+
+	// --- flutuantes ---------------------------------------------------------
+	.p-dropdown-panel,
+	.p-multiselect-panel,
+	.p-autocomplete-panel,
+	.p-treeselect-panel,
+	.p-cascadeselect-panel,
+	.p-datepicker:not(.p-datepicker-inline),
+	.p-overlaypanel,
+	.p-menu.p-menu-overlay,
+	.p-tieredmenu.p-tieredmenu-overlay,
+	.p-contextmenu,
+	.p-confirm-popup,
+	.p-toast .p-toast-message,
+	.p-tooltip .p-tooltip-text {
+		box-shadow: $relevo-sombra-flutuante;
+	}
+
+	.p-dialog {
+		border-radius: $ga-raio-container;
+		box-shadow: $relevo-sombra-dialog;
+
+		.p-dialog-header {
+			border-top-left-radius: $ga-raio-container;
+			border-top-right-radius: $ga-raio-container;
+		}
+
+		.p-dialog-content:last-of-type,
+		.p-dialog-footer {
+			border-bottom-left-radius: $ga-raio-container;
+			border-bottom-right-radius: $ga-raio-container;
+		}
+	}
+}

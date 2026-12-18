@@ -62,6 +62,21 @@ export default function EntidadePage() {
 
 Nunca importar `lib/supabase/server` dentro de `services/` nem de componentes client — causa erro de SSR silencioso.
 
+## Estilização e temas
+
+- **PrimeFlex é o padrão** para layout, espaçamento, responsividade e alinhamento. Tailwind **não** está instalado: classes dele (`items-center`, `rounded-lg`, `bg-gray-50`…) não têm efeito.
+- Evitar CSS inline e cor fixa em componente: cor fixa não acompanha a troca de tema. Usar as CSS variables do tema (`var(--surface-card)`, `--text-color`, `--primary-color`, `--red-500`…) e as classes do PrimeFlex. Exceções: o login (sempre no visual da marca) e o fundo branco da logo.
+- Dois temas, claro e escuro, com a marca da GA (marinho + dourado do site): `ga-light` (padrão) e `ga-dark`.
+  - Os SCSS de entrada `styles/themes/ga-<modo>.scss` juntam `_brand/_tokens.scss` (todas as paletas), `_brand/_marca-ga-<claro|escuro>.scss` (escala de ação `$marca-*`, neutra escura `$escuro-*`, destaques) e o corpo comum `_brand/_tema-<claro|escuro>.scss`. O corpo nunca cita uma paleta direto.
+  - **Claro:** ação em marinho com texto branco; dourado só como destaque (indicador do menu, `--ga-dourado`). Dourado como texto usa `.texto-destaque` (`--ga-dourado-texto`, tom mais escuro no claro, para passar no contraste).
+  - **Escuro:** superfícies em marinho e ação em dourado com texto marinho.
+  - Status semânticos (vencido = danger/vermelho, crítico = warning/laranja, a vencer = info/azul, válido = success/verde) ficam longe do dourado e do marinho.
+- Os temas não entram no bundle: `npm run temas` compila para `public/themes/<tema>/theme.css` (no `.gitignore`). Roda no início de `dev` e `build`; quem alterar SCSS de tema com o dev rodando executa `npm run temas` de novo.
+- A troca usa o `changeTheme` do PrimeReact (`alternarTema` em `layout/context/layoutcontext.tsx`, botão sol/lua da topbar). A escolha fica no cookie `tema_aparencia`, lido no servidor pelo `app/layout.tsx`, para o HTML já sair com o tema certo. Helpers em `utils/temaUtil.ts`.
+- Botões em relevo, tags suaves (fundo translúcido + texto no tom da cor) e acabamento dos campos e flutuantes vêm de `_brand/_relevo.scss` e `_brand/_overrides.scss`, que valem para todo o PrimeReact: não estilizar botão ou tag por componente.
+- O bundler reescreve o `light-dark()` das classes do PrimeFlex; como o tema fica fora do bundle, os `_root-*.scss` declaram `--lightningcss-light`/`--lightningcss-dark`. Sem elas, bordas e fundos do PrimeFlex quebram.
+- Motor SASS do PrimeReact vendorizado em `styles/themes/_engine` (ver `VENDOR.md`): não editar.
+
 ## Banco de dados (Drizzle)
 
 - **O schema é declarado em `lib/db/schema/`** (Drizzle): tabelas, colunas, constraints, índices e RLS (`pgPolicy` + `.enableRLS()`). Um arquivo por módulo (`documental.ts`, `financeiro.ts`), reexportados pelo `index.ts`; helpers comuns (`fk`, `politicasCrud`, `dataHora`) em `comum.ts`.

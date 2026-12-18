@@ -1,0 +1,45 @@
+// Ajustes de marca aplicados depois do theme-base, dentro da mesma cascade layer
+// (`primereact`) para não passar por cima dos utilitários do PrimeFlex.
+
+@layer primereact {
+	// Montserrat é geométrica e pesada: rótulos de botão pedem um respiro entre letras.
+	.p-button-label {
+		letter-spacing: 0.01em;
+	}
+
+	// Cor de marca só no estado ativo e na ação primária. O outlined sem severity é ação
+	// secundária ou atalho não selecionado (período, filtrar por): neutro também no hover,
+	// que só reforça borda e texto. Texto na cor da marca sobre o fundo do hover perdia leitura.
+	.p-button.p-button-outlined:not(.p-button-secondary):not(.p-button-success):not(.p-button-info):not(.p-button-warning):not(.p-button-help):not(.p-button-danger):not(.p-button-contrast) {
+		color: var(--text-color);
+		border-color: var(--surface-border);
+
+		&:not(:disabled):hover {
+			color: $relevo-texto-forte;
+			border-color: $relevo-borda-neutra-hover;
+		}
+	}
+
+	// Botão sólido desabilitado em tom neutro: o laranja com opacidade parecia um
+	// botão de contraste ruim, não um botão inativo.
+	.p-button:disabled:not(.p-button-outlined):not(.p-button-text):not(.p-button-link) {
+		background: var(--surface-border);
+		border-color: var(--surface-border);
+		color: var(--text-color-secondary);
+		opacity: 1;
+	}
+
+	// Área de toque mínima de ~42px nos campos do mobile (mesmo corte do layout).
+	@media (max-width: 991px) {
+		.p-inputtext:not(.p-dropdown-label):not(.p-multiselect-label),
+		.p-dropdown,
+		.p-multiselect {
+			min-height: 3rem;
+		}
+
+		.p-dropdown,
+		.p-multiselect {
+			align-items: center;
+		}
+	}
+}

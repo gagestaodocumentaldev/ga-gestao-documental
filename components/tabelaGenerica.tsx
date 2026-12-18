@@ -125,7 +125,7 @@ const TabelaGenerica = forwardRef(
     return (
       <div className="card p-4">
         {(toolbarEsquerda || toolbarDireita) && (
-          <div className="flex justify-between items-center mb-4 bg-gray-50 p-3 rounded-lg border border-gray-200">
+          <div className="flex justify-content-between align-items-center mb-4 surface-ground p-3 border-round-lg border-1 surface-border">
             <div>{toolbarEsquerda}</div>
             <div>{toolbarDireita}</div>
           </div>
