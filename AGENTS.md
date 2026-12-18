@@ -62,6 +62,17 @@ export default function EntidadePage() {
 
 Nunca importar `lib/supabase/server` dentro de `services/` nem de componentes client — causa erro de SSR silencioso.
 
+## Banco de dados (Drizzle)
+
+- **O schema é declarado em `lib/db/schema/`** (Drizzle): tabelas, colunas, constraints, índices e RLS (`pgPolicy` + `.enableRLS()`). Um arquivo por módulo (`documental.ts`, `financeiro.ts`), reexportados pelo `index.ts`; helpers comuns (`fk`, `politicasCrud`, `dataHora`) em `comum.ts`.
+- **As queries continuam no `supabase-js`.** O RLS depende da sessão do usuário (`auth.uid()`); o cliente `drizzle()` conecta como `postgres` e ignoraria o RLS.
+- Migrations em `drizzle/`, geradas pelo drizzle-kit (`drizzle.config.ts`, `DATABASE_URL` no pooler em modo sessão, porta 5432).
+  - `0000_funcoes`, `0001_base_ga`, `0002_gatilhos` e `0003_dados_iniciais` reproduzem o banco do momento da adoção do Drizzle (estrutura + cadastros de domínio).
+- **Mudança de banco:** alterar o schema e rodar `npm run db:generate`. Function, trigger ou dado que o schema não expressa vai em `npm run db:generate -- --custom --name <nome>`. Nunca editar migration já aplicada: o drizzle-kit confere o sha256 do arquivo.
+- **Quem aplica em produção é o Lucas** (`npm run db:migrate`). O Claude não roda `db:migrate` nem `db:push` em produção; entrega o arquivo.
+- Dados de cliente nunca vão para migration (LGPD). Troca de host ou de conta: `docs/implantacao.md` (`db:baseline`, `db:migrate`, `db:transferir`).
+- A criação de usuário (credencial + profile) fica em `lib/usuarios.ts` (`criarUsuario`), usada pela API e pelo `scripts/garantir-admin.ts`.
+
 ## Padrões de estado e loading
 
 ### Estado inicial `undefined` = carregando

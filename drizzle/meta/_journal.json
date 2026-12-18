@@ -1,0 +1,34 @@
+{
+  "version": "7",
+  "dialect": "postgresql",
+  "entries": [
+    {
+      "idx": 0,
+      "version": "7",
+      "when": 1797559427875,
+      "tag": "0000_funcoes",
+      "breakpoints": true
+    },
+    {
+      "idx": 1,
+      "version": "7",
+      "when": 1797559448445,
+      "tag": "0001_base_ga",
+      "breakpoints": true
+    },
+    {
+      "idx": 2,
+      "version": "7",
+      "when": 1797559448946,
+      "tag": "0002_gatilhos",
+      "breakpoints": true
+    },
+    {
+      "idx": 3,
+      "version": "7",
+      "when": 1797559449543,
+      "tag": "0003_dados_iniciais",
+      "breakpoints": true
+    }
+  ]
+}

@@ -3,6 +3,7 @@ import { createClient } from "@/lib/supabase/server";
 import { NextRequest, NextResponse } from "next/server";
 import { revalidatePath } from "next/cache";
 import { UsuarioForm } from "@/types/entidades-banco/usuario";
+import { criarUsuario } from "@/lib/usuarios";
 
 export async function GET() {
   const admin = createAdminClient();
@@ -36,27 +37,17 @@ export async function GET() {
 
 export async function POST(request: NextRequest) {
   const body = (await request.json()) as UsuarioForm;
-  const admin = createAdminClient();
-  const supabase = await createClient();
 
-  const { data: authData, error: authError } = await admin.auth.admin.createUser({
+  const resultado = await criarUsuario(await createClient(), {
     email: body.email,
-    password: body.senha,
-    email_confirm: true,
+    senha: body.senha ?? "",
+    nome: body.nome,
+    perfil: body.perfil,
   });
 
-  if (authError) return NextResponse.json({ error: authError.message }, { status: 500 });
-
-  const { error: profileError } = await supabase
-    .from("profiles")
-    .insert({ id: authData.user.id, nome: body.nome, perfil: body.perfil });
-
-  if (profileError) {
-    await admin.auth.admin.deleteUser(authData.user.id);
-    return NextResponse.json({ error: profileError.message }, { status: 500 });
-  }
+  if (resultado.erro) return NextResponse.json({ error: resultado.erro }, { status: 500 });
 
   revalidatePath("/usuarios");
 
-  return NextResponse.json({ id: authData.user.id }, { status: 201 });
+  return NextResponse.json({ id: resultado.id }, { status: 201 });
 }
