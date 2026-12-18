@@ -8,7 +8,7 @@ import { statusBodyTemplate } from "@/app/(main)/_components/dashboard/tabela-da
 import { Documento } from "@/types/entidades-banco/documento";
 
 interface TabelaDashboardProps {
-  documentos: Documento[];
+  documentos: Documento[] | undefined;
   titulo: string;
 }
 

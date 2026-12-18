@@ -1,8 +1,9 @@
 "use client";
 
+import { Skeleton } from "primereact/skeleton";
 import { StatusType } from "@/types/entidades-banco/documento-status";
 
-interface Summary {
+export interface Summary {
   expired: number;
   critical: number;
   warning: number;
@@ -10,7 +11,7 @@ interface Summary {
 }
 
 interface SummaryCardsProps {
-  summary: Summary;
+  summary: Summary | undefined;
   activeStatus: StatusType | null;
   onStatusClick: (status: StatusType | null) => void;
 }
@@ -67,7 +68,6 @@ export default function SummaryCards({
     <div className="grid mb-3">
       {cards.map((card) => {
         const isActive = activeStatus === card.key;
-        const count = summary[card.key as keyof Summary];
 
         return (
           <div key={card.key} className="col-12 lg:col-6 xl:col-3">
@@ -90,11 +90,15 @@ export default function SummaryCards({
                     className="font-medium text-2xl"
                     style={{ color: card.hexColor }}
                   >
-                    {count}
+                    {summary ? (
+                      summary[card.key as keyof Summary]
+                    ) : (
+                      <Skeleton width="3rem" height="2rem" />
+                    )}
                   </div>
                 </div>
                 <div
-                  className={`p-tag p-tag-${card.severity} rounded-2xl flex items-center justify-center`}
+                  className={`p-tag p-tag-${card.severity} p-0 border-round-xl flex align-items-center justify-content-center flex-shrink-0`}
                   style={{ width: "2.5rem", height: "2.5rem" }}
                 >
                   <i className={`${card.icon} text-xl`} />
