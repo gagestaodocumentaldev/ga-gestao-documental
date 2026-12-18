@@ -1,3 +1,4 @@
+import { respostaErroBanco } from "@/lib/erro-banco";
 import { createClient } from "@/lib/supabase/server";
 import { getDriveClient, isFolderEmpty, nameToKey } from "@/lib/google-drive";
 import { NextRequest, NextResponse } from "next/server";
@@ -40,7 +41,7 @@ export async function PUT(
     .single();
 
   if (error) {
-    return NextResponse.json({ error: error.message }, { status: 500 });
+    return respostaErroBanco(error);
   }
 
   revalidatePath("/tabelas");
@@ -91,7 +92,7 @@ export async function DELETE(
   const { error } = await supabase.from("documents").delete().eq("id", id);
 
   if (error) {
-    return NextResponse.json({ error: error.message }, { status: 500 });
+    return respostaErroBanco(error);
   }
 
   revalidatePath("/tabelas");

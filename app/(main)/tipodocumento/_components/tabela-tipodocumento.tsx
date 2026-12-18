@@ -21,6 +21,7 @@ import {
   deletarTipoDocumento as deletarTipoDocumentoService,
 } from "@/services/tipodocumento-service";
 import { pesquisarFamilias } from "@/services/familia-service";
+import ValorOuTraco from "@/components/valorOuTraco";
 
 interface TabelaTipoDocumentoProps {
   titulo: string;
@@ -83,10 +84,9 @@ export default function TabelaTipoDocumento({
             sortable: true,
             filterValue: (row: TipoDocumento) =>
               row.familias_documentos?.descricao ?? "",
-            body: (rowData: TipoDocumento) =>
-              rowData.familias_documentos?.descricao ?? (
-                <span className="text-color-secondary">—</span>
-              ),
+            body: (rowData: TipoDocumento) => (
+              <ValorOuTraco valor={rowData.familias_documentos?.descricao} />
+            ),
           },
           {
             header: "Ações",

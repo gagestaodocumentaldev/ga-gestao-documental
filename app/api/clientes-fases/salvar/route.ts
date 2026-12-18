@@ -1,3 +1,4 @@
+import { respostaErroBanco } from "@/lib/erro-banco";
 import { createClient } from "@/lib/supabase/server";
 import { NextRequest, NextResponse } from "next/server";
 import { revalidatePath } from "next/cache";
@@ -28,7 +29,7 @@ export async function POST(request: NextRequest) {
     .eq("client_id", body.client_id);
 
   if (deleteError) {
-    return NextResponse.json({ error: deleteError.message }, { status: 500 });
+    return respostaErroBanco(deleteError);
   }
 
   const vinculos = body.fases
@@ -48,10 +49,7 @@ export async function POST(request: NextRequest) {
       .insert(vinculos);
 
     if (insertError) {
-      return NextResponse.json(
-        { error: insertError.message },
-        { status: 500 },
-      );
+      return respostaErroBanco(insertError);
     }
   }
 

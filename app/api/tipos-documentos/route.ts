@@ -1,3 +1,4 @@
+import { respostaErroBanco } from "@/lib/erro-banco";
 import { createClient } from "@/lib/supabase/server";
 import { NextRequest, NextResponse } from "next/server";
 import { revalidatePath } from "next/cache";
@@ -12,7 +13,7 @@ export async function GET() {
     .order("descricao");
 
   if (error) {
-    return NextResponse.json({ error: error.message }, { status: 500 });
+    return respostaErroBanco(error);
   }
 
   return NextResponse.json({ tiposDocumentos: data, totalRecords: count ?? 0 });
@@ -30,7 +31,7 @@ export async function POST(request: NextRequest) {
     .single();
 
   if (error) {
-    return NextResponse.json({ error: error.message }, { status: 500 });
+    return respostaErroBanco(error);
   }
 
   revalidatePath("/tipodocumento");

@@ -1,3 +1,5 @@
+import { respostaErroBanco } from "@/lib/erro-banco";
+import { MENSAGENS_ERRO_CLIENTE } from "../mensagens-erro";
 import { createClient } from "@/lib/supabase/server";
 import { getDriveClient } from "@/lib/google-drive";
 import { NextRequest, NextResponse } from "next/server";
@@ -18,7 +20,7 @@ export async function GET(
     .single();
 
   if (error) {
-    return NextResponse.json({ error: error.message }, { status: 500 });
+    return respostaErroBanco(error);
   }
 
   return NextResponse.json(data);
@@ -54,7 +56,7 @@ export async function PUT(
     .single();
 
   if (error) {
-    return NextResponse.json({ error: error.message }, { status: 500 });
+    return respostaErroBanco(error, MENSAGENS_ERRO_CLIENTE);
   }
 
   const { error: deleteError } = await supabase
@@ -63,7 +65,7 @@ export async function PUT(
     .eq("client_id", id);
 
   if (deleteError) {
-    return NextResponse.json({ error: deleteError.message }, { status: 500 });
+    return respostaErroBanco(deleteError);
   }
 
   if (body.tiposDocumentosIds?.length) {
@@ -77,7 +79,7 @@ export async function PUT(
       .insert(junctions);
 
     if (insertError) {
-      return NextResponse.json({ error: insertError.message }, { status: 500 });
+      return respostaErroBanco(insertError);
     }
   }
 
@@ -112,7 +114,7 @@ export async function DELETE(
   const { error } = await supabase.from("clients").delete().eq("id", id);
 
   if (error) {
-    return NextResponse.json({ error: error.message }, { status: 500 });
+    return respostaErroBanco(error);
   }
 
   revalidatePath("/clientes");

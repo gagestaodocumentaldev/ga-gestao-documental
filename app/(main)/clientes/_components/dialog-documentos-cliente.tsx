@@ -21,6 +21,7 @@ import CrudDialog from "../../../../components/crudDialog";
 import TabelaGenerica from "../../../../components/tabelaGenerica";
 import { statusBodyTemplate } from "../../_components/dashboard/tabela-dashboard/document-status-template";
 import PainelCoberturaDocumental from "./painel-cobertura-documental";
+import ValorOuTraco from "@/components/valorOuTraco";
 
 interface Props {
   clienteId: string;
@@ -91,7 +92,7 @@ export default function DialogDocumentosCliente({
   );
 
   const colunaArquivo = (doc: Documento) => {
-    if (!doc.file_url) return <span className="text-color-secondary">—</span>;
+    if (!doc.file_url) return <ValorOuTraco />;
     return (
       <a
         href={doc.file_url}
@@ -140,21 +141,21 @@ export default function DialogDocumentosCliente({
             {
               header: "Número do Documento",
               sortable: true,
-              body: (row: Documento) =>
-                row.numero || <span className="text-color-secondary">—</span>,
+              body: (row: Documento) => <ValorOuTraco valor={row.numero} />,
             },
             {
               header: "Tipo do Documento",
               sortable: false,
-              body: (row: Documento) => row.tipo?.descricao ?? "—",
+              body: (row: Documento) => (
+                <ValorOuTraco valor={row.tipo?.descricao} />
+              ),
             },
             {
               header: "Data Emissão",
               sortable: false,
-              body: (row: Documento) =>
-                formatDate(row.data_emissao) || (
-                  <span className="text-color-secondary">—</span>
-                ),
+              body: (row: Documento) => (
+                <ValorOuTraco valor={formatDate(row.data_emissao)} />
+              ),
             },
             {
               header: "Data de Validade",

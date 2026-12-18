@@ -1,11 +1,10 @@
-/* eslint-disable @next/next/no-img-element */
 "use client";
 
-import Link from "next/link";
 import AppMenuitem from "./AppMenuitem";
 import { MenuProvider } from "./context/menucontext";
 import { AppMenuItem } from "@/types/layout";
 import { useUser } from "@/layout/context/usercontext";
+import { ehAdmin } from "@/utils/permissoes";
 
 const AppMenu = () => {
   const { perfil } = useUser();
@@ -58,7 +57,7 @@ const AppMenu = () => {
     {
       label: "Administrativo",
       items: [
-        ...(perfil !== "viewer"
+        ...(ehAdmin(perfil)
           ? [{ label: "Usuários", icon: "pi pi-fw pi-users", to: "/usuarios" }]
           : []),
       ],
@@ -76,11 +75,6 @@ const AppMenu = () => {
           );
         })}
 
-        <Link
-          href="https://blocks.primereact.org"
-          target="_blank"
-          style={{ cursor: "pointer" }}
-        ></Link>
       </ul>
     </MenuProvider>
   );

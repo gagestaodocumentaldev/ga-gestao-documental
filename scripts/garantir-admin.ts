@@ -55,7 +55,7 @@ async function main() {
     nome,
     perfil: PERFIL_SUPORTE,
   });
-  if (criado.erro) falhar(`erro ao criar ${email}: ${criado.erro}`);
+  if (criado.erro) falhar(`erro ao criar ${email}: ${criado.erro.message}`);
   console.log(`[admin] ${email} criado com perfil ${PERFIL_SUPORTE}.`);
 }
 

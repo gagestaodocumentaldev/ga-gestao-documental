@@ -1,3 +1,5 @@
+import { respostaErroBanco } from "@/lib/erro-banco";
+import { MENSAGENS_ERRO_CLIENTE } from "./mensagens-erro";
 import { createClient } from "@/lib/supabase/server";
 import { NextRequest, NextResponse } from "next/server";
 import { revalidatePath } from "next/cache";
@@ -18,7 +20,7 @@ export async function GET() {
   ]);
 
   if (clientsRes.error) {
-    return NextResponse.json({ error: clientsRes.error.message }, { status: 500 });
+    return respostaErroBanco(clientsRes.error);
   }
 
   const tiposPorCliente = new Map<string, Set<string>>();
@@ -74,7 +76,7 @@ export async function POST(request: NextRequest) {
     .single();
 
   if (error) {
-    return NextResponse.json({ error: error.message }, { status: 500 });
+    return respostaErroBanco(error, MENSAGENS_ERRO_CLIENTE);
   }
 
   const { data: fases, error: fasesError } = await supabase
@@ -83,7 +85,7 @@ export async function POST(request: NextRequest) {
 
   if (fasesError) {
     await supabase.from("clients").delete().eq("id", data.id);
-    return NextResponse.json({ error: fasesError.message }, { status: 500 });
+    return respostaErroBanco(fasesError);
   }
 
   if (fases && fases.length > 0) {
@@ -99,10 +101,7 @@ export async function POST(request: NextRequest) {
 
     if (vinculosError) {
       await supabase.from("clients").delete().eq("id", data.id);
-      return NextResponse.json(
-        { error: vinculosError.message },
-        { status: 500 },
-      );
+      return respostaErroBanco(vinculosError);
     }
   }
 
@@ -117,7 +116,7 @@ export async function POST(request: NextRequest) {
       .insert(junctions);
 
     if (junctionError) {
-      return NextResponse.json({ error: junctionError.message }, { status: 500 });
+      return respostaErroBanco(junctionError);
     }
   }
 

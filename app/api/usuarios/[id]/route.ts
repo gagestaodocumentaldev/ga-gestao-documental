@@ -1,3 +1,6 @@
+import { exigirPerfil } from "@/lib/permissoes-api";
+import { ehAdmin } from "@/utils/permissoes";
+import { respostaErroBanco } from "@/lib/erro-banco";
 import { createAdminClient } from "@/lib/supabase/admin";
 import { createClient } from "@/lib/supabase/server";
 import { NextRequest, NextResponse } from "next/server";
@@ -8,6 +11,8 @@ export async function PUT(
   request: NextRequest,
   { params }: { params: Promise<{ id: string }> },
 ) {
+  const negado = await exigirPerfil(ehAdmin);
+  if (negado) return negado;
   const { id } = await params;
   const body = (await request.json()) as UsuarioForm;
 
@@ -20,7 +25,7 @@ export async function PUT(
 
   if (Object.keys(adminUpdates).length > 0) {
     const { error } = await admin.auth.admin.updateUserById(id, adminUpdates);
-    if (error) return NextResponse.json({ error: error.message }, { status: 500 });
+    if (error) return respostaErroBanco(error);
   }
 
   const { error: profileError } = await supabase
@@ -28,7 +33,7 @@ export async function PUT(
     .update({ nome: body.nome, perfil: body.perfil })
     .eq("id", id);
 
-  if (profileError) return NextResponse.json({ error: profileError.message }, { status: 500 });
+  if (profileError) return respostaErroBanco(profileError);
 
   revalidatePath("/usuarios");
 
@@ -39,12 +44,14 @@ export async function DELETE(
   _request: NextRequest,
   { params }: { params: Promise<{ id: string }> },
 ) {
+  const negado = await exigirPerfil(ehAdmin);
+  if (negado) return negado;
   const { id } = await params;
   const admin = createAdminClient();
 
   const { error } = await admin.auth.admin.deleteUser(id);
 
-  if (error) return NextResponse.json({ error: error.message }, { status: 500 });
+  if (error) return respostaErroBanco(error);
 
   revalidatePath("/usuarios");
 

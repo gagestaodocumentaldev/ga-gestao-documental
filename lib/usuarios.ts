@@ -9,7 +9,13 @@ interface NovoUsuario {
   perfil: PerfilAcesso;
 }
 
-type Resultado = { id: string; erro?: never } | { id?: never; erro: string };
+/** Erro do Auth ou do banco, com o `code` que o `respostaErroBanco` traduz. */
+interface ErroCriacao {
+  code?: string;
+  message: string;
+}
+
+type Resultado = { id: string; erro?: never } | { id?: never; erro: ErroCriacao };
 
 /**
  * Cria a credencial no Supabase Auth e o profile. `clientePerfis` grava o profile:
@@ -27,7 +33,7 @@ export async function criarUsuario(
     password: senha,
     email_confirm: true,
   });
-  if (error) return { erro: error.message };
+  if (error) return { erro: error };
 
   const { error: erroPerfil } = await clientePerfis
     .from("profiles")
@@ -35,7 +41,7 @@ export async function criarUsuario(
 
   if (erroPerfil) {
     await admin.auth.admin.deleteUser(data.user.id);
-    return { erro: erroPerfil.message };
+    return { erro: erroPerfil };
   }
 
   return { id: data.user.id };

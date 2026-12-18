@@ -1,3 +1,4 @@
+import { respostaErroBanco } from "@/lib/erro-banco";
 import { createClient } from "@/lib/supabase/server";
 import { NextResponse } from "next/server";
 
@@ -12,7 +13,7 @@ export async function GET() {
     .order("nome");
 
   if (error) {
-    return NextResponse.json({ error: error.message }, { status: 500 });
+    return respostaErroBanco(error);
   }
 
   const resumo = (clientes ?? []).map((cliente) => {

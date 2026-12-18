@@ -94,7 +94,7 @@ Nunca importar `lib/supabase/server` dentro de `services/` nem de componentes cl
 `useCrud` inicia `items` como `undefined`. `TabelaGenerica` usa `value === undefined` para ativar o spinner nativo do DataTable. **Nunca inicializar como `[]`** — quebra o loading state sem erro visível.
 
 ### Campos opcionais na tabela
-- Valor ausente simples → `<span className="text-color-secondary">—</span>`
+- Valor ausente simples → `<ValorOuTraco valor={...} />` (`components/valorOuTraco.tsx`)
 - Data de validade ausente (sem prazo definido) → `<Tag severity="secondary" icon="pi pi-question-circle" value="Indefinida" />`
 
 ## Hooks para dialogs complexos

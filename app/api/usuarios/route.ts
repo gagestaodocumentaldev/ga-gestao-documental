@@ -1,3 +1,6 @@
+import { exigirPerfil } from "@/lib/permissoes-api";
+import { ehAdmin } from "@/utils/permissoes";
+import { respostaErroBanco } from "@/lib/erro-banco";
 import { createAdminClient } from "@/lib/supabase/admin";
 import { createClient } from "@/lib/supabase/server";
 import { NextRequest, NextResponse } from "next/server";
@@ -6,6 +9,8 @@ import { UsuarioForm } from "@/types/entidades-banco/usuario";
 import { criarUsuario } from "@/lib/usuarios";
 
 export async function GET() {
+  const negado = await exigirPerfil(ehAdmin);
+  if (negado) return negado;
   const admin = createAdminClient();
   const supabase = await createClient();
 
@@ -15,8 +20,8 @@ export async function GET() {
       supabase.from("profiles").select("id, nome, perfil, created_at"),
     ]);
 
-  if (authError) return NextResponse.json({ error: authError.message }, { status: 500 });
-  if (profilesError) return NextResponse.json({ error: profilesError.message }, { status: 500 });
+  if (authError) return respostaErroBanco(authError);
+  if (profilesError) return respostaErroBanco(profilesError);
 
   const profilesMap = new Map(profiles?.map((p) => [p.id, p]));
 
@@ -36,6 +41,8 @@ export async function GET() {
 }
 
 export async function POST(request: NextRequest) {
+  const negado = await exigirPerfil(ehAdmin);
+  if (negado) return negado;
   const body = (await request.json()) as UsuarioForm;
 
   const resultado = await criarUsuario(await createClient(), {
@@ -45,7 +52,7 @@ export async function POST(request: NextRequest) {
     perfil: body.perfil,
   });
 
-  if (resultado.erro) return NextResponse.json({ error: resultado.erro }, { status: 500 });
+  if (resultado.erro) return respostaErroBanco(resultado.erro);
 
   revalidatePath("/usuarios");
 

@@ -29,6 +29,7 @@ import CrudDialog from "../../../../components/crudDialog";
 import TabelaGenerica from "../../../../components/tabelaGenerica";
 import { useCrud } from "../../../../hooks/useCrud";
 import DialogDocumentosCliente from "./dialog-documentos-cliente";
+import ValorOuTraco from "@/components/valorOuTraco";
 
 function CheckboxGrupo({
   inputId,
@@ -142,7 +143,9 @@ export default function TabelaClientes({ titulo }: TabelaClientesProps) {
           {
             header: "Categoria",
             sortable: false,
-            body: (row: ClienteForm) => row.categoria?.descricao ?? "—",
+            body: (row: ClienteForm) => (
+              <ValorOuTraco valor={row.categoria?.descricao} />
+            ),
           },
           {
             header: "Documentos",

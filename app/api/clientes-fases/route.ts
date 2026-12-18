@@ -1,3 +1,4 @@
+import { respostaErroBanco } from "@/lib/erro-banco";
 import { createClient } from "@/lib/supabase/server";
 import { NextRequest, NextResponse } from "next/server";
 import { revalidatePath } from "next/cache";
@@ -22,7 +23,7 @@ export async function GET(request: NextRequest) {
     .order("descricao", { referencedTable: "fases" });
 
   if (error) {
-    return NextResponse.json({ error: error.message }, { status: 500 });
+    return respostaErroBanco(error);
   }
 
   return NextResponse.json({ clientesFases: data ?? [] });
@@ -54,7 +55,7 @@ export async function POST(request: NextRequest) {
     .single();
 
   if (error) {
-    return NextResponse.json({ error: error.message }, { status: 500 });
+    return respostaErroBanco(error);
   }
 
   revalidatePath("/acompanhamento-fases");
@@ -90,7 +91,7 @@ export async function PUT(request: NextRequest) {
     .single();
 
   if (error) {
-    return NextResponse.json({ error: error.message }, { status: 500 });
+    return respostaErroBanco(error);
   }
 
   revalidatePath("/acompanhamento-fases");
@@ -120,7 +121,7 @@ export async function DELETE(request: NextRequest) {
     .eq("fase_id", body.fase_id);
 
   if (error) {
-    return NextResponse.json({ error: error.message }, { status: 500 });
+    return respostaErroBanco(error);
   }
 
   revalidatePath("/acompanhamento-fases");

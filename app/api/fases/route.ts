@@ -1,3 +1,4 @@
+import { respostaErroBanco } from "@/lib/erro-banco";
 import { createClient } from "@/lib/supabase/server";
 import { NextRequest, NextResponse } from "next/server";
 import { revalidatePath } from "next/cache";
@@ -12,7 +13,7 @@ export async function GET() {
     .order("descricao");
 
   if (error) {
-    return NextResponse.json({ error: error.message }, { status: 500 });
+    return respostaErroBanco(error);
   }
 
   return NextResponse.json({ fases: data, totalRecords: count ?? 0 });
@@ -33,12 +34,7 @@ export async function POST(request: NextRequest) {
     .select("*")
     .single();
 
-  if (error || !fase) {
-    return NextResponse.json(
-      { error: error?.message || "Erro ao criar fase" },
-      { status: 500 },
-    );
-  }
+  if (error) return respostaErroBanco(error);
 
   const { data: clientes, error: clientesError } = await supabase
     .from("clients")
@@ -46,10 +42,7 @@ export async function POST(request: NextRequest) {
 
   if (clientesError) {
     await supabase.from("fases").delete().eq("id", fase.id);
-    return NextResponse.json(
-      { error: clientesError.message },
-      { status: 500 },
-    );
+    return respostaErroBanco(clientesError);
   }
 
   if (clientes && clientes.length > 0) {
@@ -65,10 +58,7 @@ export async function POST(request: NextRequest) {
 
     if (vinculosError) {
       await supabase.from("fases").delete().eq("id", fase.id);
-      return NextResponse.json(
-        { error: vinculosError.message },
-        { status: 500 },
-      );
+      return respostaErroBanco(vinculosError);
     }
   }
 

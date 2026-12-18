@@ -8,6 +8,7 @@ import DialogFasesCliente from "./dialog-fases-cliente";
 import TabelaGenerica from "../../../../components/tabelaGenerica";
 import { useAcompanhamentoFases } from "../../../../hooks/useAcompanhamentoFases";
 import { ClienteFaseResumo } from "@/services/cliente-fase-service";
+import ValorOuTraco from "@/components/valorOuTraco";
 
 interface AcompanhamentoFasesProps {
   titulo: string;
@@ -60,10 +61,9 @@ export default function AcompanhamentoFases({
           {
             header: "Categoria",
             sortable: true,
-            body: (row: ClienteFaseResumo) =>
-              row.categoria?.descricao ?? (
-                <span className="text-color-secondary">—</span>
-              ),
+            body: (row: ClienteFaseResumo) => (
+              <ValorOuTraco valor={row.categoria?.descricao} />
+            ),
             filterValue: (row: ClienteFaseResumo) =>
               row.categoria?.descricao ?? "",
           },
