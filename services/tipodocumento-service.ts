@@ -1,11 +1,6 @@
+import { FamiliaDocumento } from "@/types/entidades-banco/familiaDocumento";
+import { requisitar } from "@/services/api";
 import { TipoDocumento } from "@/types/entidades-banco/tipoDocumento";
-
-export async function pesquisarTiposDocumentos(): Promise<TipoDocumento[]> {
-  const res = await fetch("/api/tipos-documentos");
-  if (!res.ok) throw new Error("Erro ao buscar tipos de documentos");
-  const data = await res.json();
-  return data.tiposDocumentos ?? [];
-}
 
 export async function pesquisarTiposDocumentosDisponiveis(
   clientId: string,
@@ -57,3 +52,12 @@ export async function deletarTipoDocumento(id: string): Promise<void> {
     throw new Error(err.error || "Erro ao excluir tipo de documento");
   }
 }
+
+export interface DadosTiposDocumentos {
+  tiposDocumentos: TipoDocumento[];
+  familias: FamiliaDocumento[];
+}
+
+/** Tela de tipos de documento numa chamada: lista + famílias. */
+export const pesquisarDadosTiposDocumentos = () =>
+  requisitar<DadosTiposDocumentos>("/api/tipos-documentos/dados", "Erro ao buscar tipos de documentos");

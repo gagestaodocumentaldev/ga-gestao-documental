@@ -1,6 +1,5 @@
 "use client";
 
-import { useEffect, useState } from "react";
 import { Controller } from "react-hook-form";
 import { Button } from "primereact/button";
 import { InputText } from "primereact/inputtext";
@@ -13,14 +12,13 @@ import CrudDialog from "../../../../components/crudDialog";
 import ConfirmarExclusaoDialog from "../../../../components/confirmarExclusaoDialog";
 import { useCrud } from "../../../../hooks/useCrud";
 import { TipoDocumento } from "@/types/entidades-banco/tipoDocumento";
-import { FamiliaDocumento } from "@/types/entidades-banco/familiaDocumento";
 import {
-  pesquisarTiposDocumentos,
+  pesquisarDadosTiposDocumentos,
   criarTipoDocumento,
   atualizarTipoDocumento,
   deletarTipoDocumento as deletarTipoDocumentoService,
 } from "@/services/tipodocumento-service";
-import { pesquisarFamilias } from "@/services/familia-service";
+import { useDadosTela } from "@/hooks/useDadosTela";
 import ValorOuTraco from "@/components/valorOuTraco";
 
 interface TabelaTipoDocumentoProps {
@@ -33,14 +31,13 @@ const tipoDocumentoVazio: TipoDocumento = {
   familia_id: null,
 };
 
+const LISTAS_VAZIAS = { familias: [] };
+
 export default function TabelaTipoDocumento({
   titulo,
 }: TabelaTipoDocumentoProps) {
-  const [familias, setFamilias] = useState<FamiliaDocumento[]>([]);
-
-  useEffect(() => {
-    pesquisarFamilias().then(setFamilias).catch(console.error);
-  }, []);
+  const { listas, carregar } = useDadosTela(pesquisarDadosTiposDocumentos, "tiposDocumentos", LISTAS_VAZIAS);
+  const { familias } = listas;
 
   const {
     items: tiposDocumentos,
@@ -59,7 +56,7 @@ export default function TabelaTipoDocumento({
     colunaAcoes,
     salvar,
     deletar,
-  } = useCrud<TipoDocumento>(tipoDocumentoVazio, pesquisarTiposDocumentos);
+  } = useCrud<TipoDocumento>(tipoDocumentoVazio, carregar);
 
   return (
     <>

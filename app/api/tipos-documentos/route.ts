@@ -1,3 +1,4 @@
+import { consultarTiposDocumentos } from "@/lib/consultas/cadastros";
 import { respostaErroBanco } from "@/lib/erro-banco";
 import { createClient } from "@/lib/supabase/server";
 import { NextRequest, NextResponse } from "next/server";
@@ -7,16 +8,13 @@ import { TipoDocumento } from "@/types/entidades-banco/tipoDocumento";
 export async function GET() {
   const supabase = await createClient();
 
-  const { data, error, count } = await supabase
-    .from("tipos_documentos")
-    .select("*, familias_documentos(id, descricao)", { count: "exact" })
-    .order("descricao");
+  const { data, error } = await consultarTiposDocumentos(supabase);
 
   if (error) {
     return respostaErroBanco(error);
   }
 
-  return NextResponse.json({ tiposDocumentos: data, totalRecords: count ?? 0 });
+  return NextResponse.json({ tiposDocumentos: data });
 }
 
 export async function POST(request: NextRequest) {
