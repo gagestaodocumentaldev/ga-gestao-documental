@@ -3,7 +3,7 @@ import { Categoria } from './categoria';
 export interface Client {
     id: string;
     nome: string;
-    cnpj: string;
+    cpf_cnpj: string;
     telefone?: string;
     drive_folder_id?: string;
     observacoes?: string;

@@ -26,7 +26,7 @@ export async function listarClientes(supabase: Supabase) {
     return {
       id: c.id,
       nome: c.nome,
-      cnpj: c.cnpj,
+      cpf_cnpj: c.cpf_cnpj,
       telefone: c.telefone,
       drive_folder_id: c.drive_folder_id,
       observacoes: c.observacoes,

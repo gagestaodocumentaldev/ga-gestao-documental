@@ -33,7 +33,7 @@ export default function TabelaDashboard({
         }
         columns={[
           { field: "client.nome", header: "Nome Cliente", sortable: true },
-          { field: "client.cnpj", header: "CNPJ", sortable: true },
+          { field: "client.cpf_cnpj", header: "CPF/CNPJ", sortable: true },
           {
             field: "numero",
             header: "Documento",

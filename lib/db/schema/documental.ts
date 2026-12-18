@@ -77,7 +77,7 @@ export const clients = pgTable(
   {
     id: uuid("id").defaultRandom().primaryKey(),
     nome: text("nome").notNull(),
-    cnpj: text("cnpj").notNull(),
+    cpfCnpj: text("cpf_cnpj").notNull(),
     telefone: text("telefone"),
     createdAt: dataHora("created_at").defaultNow(),
     updatedAt: dataHora("updated_at").defaultNow(),
@@ -86,7 +86,7 @@ export const clients = pgTable(
     observacoes: text("observacoes"),
   },
   (t) => [
-    unique("clients_cnpj_key").on(t.cnpj),
+    unique("clients_cpf_cnpj_key").on(t.cpfCnpj),
     fk("clients_categoria_id_fkey", t.categoriaId, categorias.id),
     ...politicasCrud(nomesEmIngles("clients")),
   ],

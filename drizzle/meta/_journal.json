@@ -50,6 +50,13 @@
       "when": 1797561102097,
       "tag": "0006_gatilho_e_categorias_financeiro",
       "breakpoints": true
+    },
+    {
+      "idx": 7,
+      "version": "7",
+      "when": 1797596873387,
+      "tag": "0007_renomeia_cnpj_para_cpf_cnpj",
+      "breakpoints": true
     }
   ]
 }
