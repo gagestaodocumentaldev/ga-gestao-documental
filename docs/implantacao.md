@@ -43,8 +43,19 @@ O destino precisa ser um projeto **Supabase**: as policies usam `auth.uid()` e o
    ```
    - Copia `auth.users` e `auth.identities` (os usuários entram com a mesma senha) e todo o schema `public`.
    - **Esvazia o destino antes:** a origem é a fonte da verdade, inclusive dos cadastros que a `0003` inseriu. Isso também apaga o usuário de suporte criado no passo 3; ele volta com `npm run db:admin`, se não existir na origem.
-   - No final, compara as contagens de origem e destino e falha se forem diferentes.
+   - Grava tudo numa transação (se falhar, o destino continua como estava) e, no final, compara as contagens de origem e destino.
 5. `npm run db:admin` e subir o app apontando para o projeto novo.
+
+## Trazer os dados da produção para o dev
+
+```bash
+npm run db:transferir -- --sem-usuarios "$URL_PRODUCAO" "$URL_DEV"
+```
+
+- Só lê a produção. No dev, substitui os cadastros (clientes, documentos, fases, tipos...) pelos da produção; `auth` e `profiles` ficam, e cada um continua entrando com o usuário do dev.
+- Tabelas que a produção ainda não tem (um módulo novo) ficam como estão no dev. As que apontam para clientes são esvaziadas junto (ex.: `fin_lancamentos`).
+- **Google Drive:** os documentos copiados guardam os ids dos arquivos da produção. Se o dev usa a mesma conta do Drive, excluir um documento ou cliente no dev apaga o arquivo da produção. Usar outra conta/pasta no dev, ou não excluir nada lá.
+- Os dados são pessoais (LGPD): não sair do banco de dev, nem ir para print, log ou git.
 
 **Por que os dados de cliente não ficam numa migration:** clientes, documentos e usuários são dados pessoais (LGPD) e não devem ir para o git. Além disso, `profiles` depende de `auth.users`, que nenhuma migration cria.
 
