@@ -2,6 +2,9 @@
 
 > **Como usar:** implementar uma etapa por vez no branch `feat-financeiro`, na ordem da tabela abaixo. Cada etapa termina com o checklist "Pronto quando" passando e um commit. Para retomar com o Claude: "vamos fazer a Etapa N do docs/plano-implementacao.md".
 
+
+> **Status (2026-12-17, branch `feat-financeiro`):** Fase A (A0–A5) e Fase 1 do financeiro (Etapas 1–10) implementadas, com as migrations 0004–0006 aplicadas só no **dev**. A Etapa 0 (conversa com a Hanny) não aconteceu: as categorias são as do item 6 da Etapa 1. A Fase 2 espera o feedback da Hanny.
+
 ## Ordem
 
 | # | Etapa | Por que nessa posição |
