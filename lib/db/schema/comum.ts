@@ -2,6 +2,10 @@ import { sql, type SQL } from "drizzle-orm";
 import { foreignKey, pgPolicy, timestamp, type PgColumn } from "drizzle-orm/pg-core";
 import { authenticatedRole } from "drizzle-orm/supabase";
 
+/** Expressão de check `coluna = ANY (ARRAY[...])`, no formato que o Postgres devolve. */
+export const valorEm = (coluna: string, valores: readonly string[]) =>
+  sql.raw(`${coluna} = ANY (ARRAY[${valores.map((v) => `'${v}'::text`).join(", ")}])`);
+
 export const dataHora = (nome: string) => timestamp(nome, { withTimezone: true, mode: "string" });
 
 /** Default das tabelas mais antigas; as novas usam `now()`. */

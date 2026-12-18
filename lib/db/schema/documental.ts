@@ -9,9 +9,10 @@ import {
   nomesPermitir,
   nomesUsuariosAutenticados,
   politicasCrud,
+  valorEm,
 } from "./comum";
-
-export const PERFIS = ["desenvolvedor", "admin", "viewer"] as const;
+import { PERFIS_ACESSO } from "../../../types/entidades-banco/usuario";
+import { valoresDe } from "../../../utils/opcoes";
 
 const ehAdmin = sql`public.is_admin()`;
 
@@ -25,10 +26,7 @@ export const profiles = pgTable(
   },
   (t) => [
     fk("profiles_id_fkey", t.id, authUsers.id, "cascade"),
-    check(
-      "profiles_perfil_check",
-      sql.raw(`perfil = ANY (ARRAY[${PERFIS.map((p) => `'${p}'::text`).join(", ")}])`),
-    ),
+    check("profiles_perfil_check", valorEm("perfil", valoresDe(PERFIS_ACESSO))),
     pgPolicy("Visualização de perfis", { for: "select", using: sql`(auth.uid() = id) OR ${ehAdmin}` }),
     pgPolicy("Inserção de perfis", { for: "insert", withCheck: ehAdmin }),
     pgPolicy("Atualização de perfis", { for: "update", using: ehAdmin }),
