@@ -1,5 +1,8 @@
 import { requisitar, servicoCrud } from "@/services/api";
 import { FormaPagamento } from "@/types/entidades-banco/financeiro/dominio";
+import { Client } from "@/types/entidades-banco/client";
+import { CategoriaFinanceira } from "@/types/entidades-banco/financeiro/categoriaFinanceira";
+import { ContaFinanceira } from "@/types/entidades-banco/financeiro/contaFinanceira";
 import { Lancamento } from "@/types/entidades-banco/financeiro/lancamento";
 
 const URL = "/api/financeiro/lancamentos";
@@ -17,13 +20,20 @@ export interface Pagamento {
   forma_pagamento: FormaPagamento | null;
 }
 
-export async function pesquisarLancamentos(filtro: FiltroLancamentos = {}) {
+export interface DadosLancamentos {
+  lancamentos: Lancamento[];
+  categorias: CategoriaFinanceira[];
+  contas: ContaFinanceira[];
+  clientes: Pick<Client, "id" | "nome">[];
+}
+
+/** Tela de lançamentos numa chamada: lista filtrada + listas dos filtros e do formulário. */
+export function pesquisarDadosLancamentos(filtro: FiltroLancamentos = {}) {
   const preenchidos = Object.entries(filtro).filter((par): par is [string, string] => !!par[1]);
-  const { lancamentos } = await requisitar<{ lancamentos: Lancamento[] }>(
-    `${URL}?${new URLSearchParams(preenchidos)}`,
+  return requisitar<DadosLancamentos>(
+    `${URL}/dados?${new URLSearchParams(preenchidos)}`,
     "Erro ao buscar lançamentos",
   );
-  return lancamentos ?? [];
 }
 
 export const { criar: criarLancamento, atualizar: atualizarLancamento } = servicoCrud<Lancamento>(

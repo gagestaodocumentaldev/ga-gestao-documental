@@ -1,24 +1,19 @@
 "use client";
 
-import { useCallback, useEffect, useMemo, useState } from "react";
+import { useCallback, useMemo, useState } from "react";
 import { confirmDialog } from "primereact/confirmdialog";
 
 import { useCrud } from "@/hooks/useCrud";
-import { pesquisarCategoriasFinanceiras } from "@/services/financeiro/categoria-financeira-service";
-import { pesquisarContasFinanceiras } from "@/services/financeiro/conta-financeira-service";
+import { useDadosTela } from "@/hooks/useDadosTela";
 import {
   baixarLancamento,
   deletarLancamento,
   estornarLancamento,
   Pagamento,
-  pesquisarLancamentos,
+  pesquisarDadosLancamentos,
 } from "@/services/financeiro/lancamento-service";
-import { pesquisarClientes } from "@/services/cliente-service";
-import { CategoriaFinanceira } from "@/types/entidades-banco/financeiro/categoriaFinanceira";
-import { ContaFinanceira } from "@/types/entidades-banco/financeiro/contaFinanceira";
 import { Repeticao, TipoLancamento } from "@/types/entidades-banco/financeiro/dominio";
 import { Lancamento, StatusLancamento } from "@/types/entidades-banco/financeiro/lancamento";
-import { Client } from "@/types/entidades-banco/client";
 import { hojeISO, paraDataISO } from "@/utils/dateUtil";
 import { calcularStatusLancamento } from "@/utils/lancamento-status";
 
@@ -56,25 +51,30 @@ const novoLancamento = (): LancamentoForm => ({
   quantidade: 2,
 });
 
+const LISTAS_VAZIAS = { categorias: [], contas: [], clientes: [] };
+
 const dataOuNulo = (data?: Date | null) => (data ? paraDataISO(data) : null);
 
 export function useLancamentos() {
   const [filtros, setFiltros] = useState(FILTROS_INICIAIS);
   const { tipo, periodo, client_id } = filtros;
 
-  const buscarLancamentos = useCallback(
+  // Uma chamada traz a lista filtrada e as listas dos filtros e do formulário.
+  const buscarDados = useCallback(
     () =>
-      pesquisarLancamentos({
+      pesquisarDadosLancamentos({
         tipo,
         client_id,
         de: dataOuNulo(periodo?.[0]),
         ate: dataOuNulo(periodo?.[1]),
-      }) as Promise<LancamentoForm[]>,
+      }),
     [tipo, client_id, periodo],
   );
+  const { listas, carregar } = useDadosTela(buscarDados, "lancamentos", LISTAS_VAZIAS);
+  const { categorias, contas, clientes } = listas;
 
   const [lancamentoVazio] = useState(novoLancamento);
-  const crud = useCrud<LancamentoForm>(lancamentoVazio, buscarLancamentos);
+  const crud = useCrud<LancamentoForm>(lancamentoVazio, carregar as () => Promise<LancamentoForm[]>);
   const { items, recarregar, toast, itemSelecionado } = crud;
 
   // O status é derivado das datas, então o filtro dele roda aqui e não na API.
@@ -85,20 +85,6 @@ export function useLancamentos() {
         : items,
     [items, filtros.status],
   );
-
-  const [categorias, setCategorias] = useState<CategoriaFinanceira[]>([]);
-  const [contas, setContas] = useState<ContaFinanceira[]>([]);
-  const [clientes, setClientes] = useState<Client[]>([]);
-
-  useEffect(() => {
-    Promise.all([pesquisarCategoriasFinanceiras(), pesquisarContasFinanceiras(), pesquisarClientes()])
-      .then(([cats, cts, clis]) => {
-        setCategorias(cats);
-        setContas(cts);
-        setClientes(clis);
-      })
-      .catch(console.error);
-  }, []);
 
   const executar = async (acao: () => Promise<unknown>, sucesso: string) => {
     try {

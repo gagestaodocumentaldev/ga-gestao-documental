@@ -6,13 +6,13 @@ import { Dropdown } from "primereact/dropdown";
 import { SelectButton } from "primereact/selectbutton";
 
 import { FiltrosLancamentos } from "@/hooks/useLancamentos";
-import { Client } from "@/types/entidades-banco/client";
+import { DadosLancamentos } from "@/services/financeiro/lancamento-service";
 import { TIPOS_LANCAMENTO } from "@/types/entidades-banco/financeiro/dominio";
 import { STATUS_LANCAMENTO } from "@/utils/lancamento-status";
 
 interface FiltrosLancamentosProps {
   filtros: FiltrosLancamentos;
-  clientes: Client[];
+  clientes: DadosLancamentos["clientes"];
   onAlterar: (parcial: Partial<FiltrosLancamentos>) => void;
   onLimpar: () => void;
 }

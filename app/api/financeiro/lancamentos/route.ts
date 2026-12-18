@@ -3,26 +3,13 @@ import { revalidatePath } from "next/cache";
 import { createClient } from "@/lib/supabase/server";
 import { respostaErro, respostaErroBanco } from "@/lib/erro-banco";
 import { escolherCampos } from "@/lib/rotas-crud";
-import { contraparteDoTipo, LANCAMENTOS } from "@/lib/financeiro/recursos";
+import { consultarLancamentos, contraparteDoTipo, LANCAMENTOS } from "@/lib/financeiro/recursos";
 import { Repeticao } from "@/types/entidades-banco/financeiro/dominio";
 import { gerarParcelas, quantidadeValida } from "@/utils/parcelas";
 
-/** Filtros opcionais: tipo, de, ate (vencimento), client_id, categoria_id. */
+/** Filtros opcionais: ver consultarLancamentos. */
 export async function GET(request: NextRequest) {
-  const filtro = request.nextUrl.searchParams;
-  const supabase = await createClient();
-
-  let consulta = supabase.from(LANCAMENTOS.tabela).select(LANCAMENTOS.select);
-  for (const coluna of ["tipo", "client_id", "categoria_id"]) {
-    const valor = filtro.get(coluna);
-    if (valor) consulta = consulta.eq(coluna, valor);
-  }
-  const de = filtro.get("de");
-  const ate = filtro.get("ate");
-  if (de) consulta = consulta.gte("data_vencimento", de);
-  if (ate) consulta = consulta.lte("data_vencimento", ate);
-
-  const { data, error } = await consulta.order("data_vencimento").order("parcela");
+  const { data, error } = await consultarLancamentos(await createClient(), request.nextUrl.searchParams);
   if (error) return respostaErroBanco(error);
   return NextResponse.json({ lancamentos: data });
 }

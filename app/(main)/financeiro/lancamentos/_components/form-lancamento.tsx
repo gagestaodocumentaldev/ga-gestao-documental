@@ -10,7 +10,7 @@ import { Control, UseFormSetValue, useWatch } from "react-hook-form";
 
 import CampoForm from "@/components/campoForm";
 import { LancamentoForm } from "@/hooks/useLancamentos";
-import { Client } from "@/types/entidades-banco/client";
+import { DadosLancamentos } from "@/services/financeiro/lancamento-service";
 import { CategoriaFinanceira } from "@/types/entidades-banco/financeiro/categoriaFinanceira";
 import { ContaFinanceira } from "@/types/entidades-banco/financeiro/contaFinanceira";
 import { MAXIMO_REPETICOES, REPETICOES, TIPOS_LANCAMENTO } from "@/types/entidades-banco/financeiro/dominio";
@@ -23,7 +23,7 @@ interface FormLancamentoProps {
   setValue: UseFormSetValue<LancamentoForm>;
   categorias: CategoriaFinanceira[];
   contas: ContaFinanceira[];
-  clientes: Client[];
+  clientes: DadosLancamentos["clientes"];
 }
 
 const obrigatorio = (campo: string) => ({ required: `${campo} é obrigatório` });

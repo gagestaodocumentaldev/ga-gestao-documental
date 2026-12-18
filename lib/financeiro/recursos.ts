@@ -1,3 +1,4 @@
+import { Supabase } from "@/lib/consultas/supabase";
 import { RecursoCrud } from "@/lib/rotas-crud";
 
 export const CATEGORIAS_FINANCEIRAS: RecursoCrud = {
@@ -47,4 +48,18 @@ export function contraparteDoTipo(lancamento: Record<string, unknown>): Record<s
   return lancamento.tipo === "receita"
     ? { ...lancamento, fornecedor: null }
     : { ...lancamento, client_id: null };
+}
+
+/** Lançamentos com os filtros opcionais da URL: tipo, de, ate (vencimento), client_id, categoria_id. */
+export function consultarLancamentos(supabase: Supabase, filtro: URLSearchParams) {
+  let consulta = supabase.from(LANCAMENTOS.tabela).select(LANCAMENTOS.select);
+  for (const coluna of ["tipo", "client_id", "categoria_id"]) {
+    const valor = filtro.get(coluna);
+    if (valor) consulta = consulta.eq(coluna, valor);
+  }
+  const de = filtro.get("de");
+  const ate = filtro.get("ate");
+  if (de) consulta = consulta.gte("data_vencimento", de);
+  if (ate) consulta = consulta.lte("data_vencimento", ate);
+  return consulta.order("data_vencimento").order("parcela");
 }
