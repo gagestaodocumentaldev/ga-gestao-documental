@@ -6,11 +6,10 @@ import { Toast } from "primereact/toast";
 import {
   ClienteFaseResumo,
   FaseClientePayload,
-  pesquisarClientesFases,
+  pesquisarDadosFasesCliente,
   pesquisarResumoClientesFases,
   salvarFasesCliente,
 } from "@/services/cliente-fase-service";
-import { pesquisarFases } from "@/services/fase-service";
 import { ClienteFase } from "@/types/entidades-banco/clienteFase";
 import { Fase } from "@/types/entidades-banco/fase";
 import { FaseSelecaoState } from "@/app/(main)/acompanhamento-fases/_components/dialog-selecionar-fases";
@@ -105,14 +104,17 @@ export function useAcompanhamentoFases() {
     carregarResumo();
   }, []);
 
+  // Uma chamada traz todas as fases e os vínculos do cliente.
+  const carregarFasesCliente = (clientId: string) =>
+    pesquisarDadosFasesCliente(clientId).then(({ fases, clientesFases }) => {
+      setFasesDialog(montarFasesDialog(fases, clientesFases));
+      setFasesSelecao(montarFasesSelecao(fases, clientesFases));
+    });
+
   useEffect(() => {
     if (!clienteDialog) return;
 
-    Promise.all([pesquisarFases(), pesquisarClientesFases(clienteDialog.id)])
-      .then(([fases, vinculos]) => {
-        setFasesDialog(montarFasesDialog(fases, vinculos));
-        setFasesSelecao(montarFasesSelecao(fases, vinculos));
-      })
+    carregarFasesCliente(clienteDialog.id)
       .catch((err) => {
         toast.current?.show({
           severity: "error",
@@ -184,13 +186,7 @@ export function useAcompanhamentoFases() {
 
       await salvarFasesCliente(clienteDialog.id, payload);
 
-      const [fasesAtualizadas, vinculosAtualizados] = await Promise.all([
-        pesquisarFases(),
-        pesquisarClientesFases(clienteDialog.id),
-      ]);
-
-      setFasesDialog(montarFasesDialog(fasesAtualizadas, vinculosAtualizados));
-      setFasesSelecao(montarFasesSelecao(fasesAtualizadas, vinculosAtualizados));
+      await carregarFasesCliente(clienteDialog.id);
 
       toast.current?.show({
         severity: "success",

@@ -1,3 +1,4 @@
+import { consultarFasesDoCliente } from "@/lib/consultas/cadastros";
 import { respostaErroBanco } from "@/lib/erro-banco";
 import { createClient } from "@/lib/supabase/server";
 import { NextRequest, NextResponse } from "next/server";
@@ -16,11 +17,7 @@ export async function GET(request: NextRequest) {
 
   const supabase = await createClient();
 
-  const { data, error } = await supabase
-    .from("clientes_fases")
-    .select("*, fases(*)")
-    .eq("client_id", clientId)
-    .order("descricao", { referencedTable: "fases" });
+  const { data, error } = await consultarFasesDoCliente(supabase, clientId);
 
   if (error) {
     return respostaErroBanco(error);
