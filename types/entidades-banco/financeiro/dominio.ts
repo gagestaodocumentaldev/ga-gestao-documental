@@ -16,3 +16,13 @@ export const FORMAS_PAGAMENTO = [
 ] as const;
 
 export type FormaPagamento = (typeof FORMAS_PAGAMENTO)[number]["valor"];
+
+export const REPETICOES = [
+  { valor: "avista", label: "À vista" },
+  { valor: "parcelado", label: "Parcelado (divide o valor)" },
+  { valor: "mensal", label: "Mensal (repete o valor)" },
+] as const;
+
+export type Repeticao = (typeof REPETICOES)[number]["valor"];
+
+export const MAXIMO_REPETICOES = 120;

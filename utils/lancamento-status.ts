@@ -18,3 +18,9 @@ export function calcularStatusLancamento(
   }
   return { status: "a_vencer", label: "A vencer", severity: "info", icon: "pi pi-clock" };
 }
+
+export const STATUS_LANCAMENTO = [
+  { valor: "a_vencer", label: "A vencer" },
+  { valor: "vencido", label: "Vencido" },
+  { valor: "pago", label: "Pago" },
+] as const;

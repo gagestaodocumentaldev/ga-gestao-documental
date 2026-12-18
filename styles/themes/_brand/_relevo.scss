@@ -123,15 +123,22 @@ $ga-halo-foco: 0 0 0 3px rgba($primaryColor, 0.24);
 // Fundo translúcido da própria cor e texto no mesmo tom, mais claro no escuro e mais
 // escuro no claro. Bloco sólido com texto escuro grita na tabela; com texto branco
 // fica abaixo de 4.5:1 nas cores vivas.
+// Tom de texto da severidade sobre a superfície: o da tag suave, fora dela também.
+@function ga-tom-texto($cor) {
+	@if $relevo-modo-escuro {
+		@return mix(#fff, $cor, 30%);
+	}
+	@return mix(#000, $cor, 45%);
+}
+
 @mixin ga-tag-suave($cor) {
+	color: ga-tom-texto($cor);
 	@if $relevo-modo-escuro {
 		background: rgba($cor, 0.14);
 		border: 1px solid rgba($cor, 0.3);
-		color: mix(#fff, $cor, 30%);
 	} @else {
 		background: mix(#fff, $cor, 90%);
 		border: 1px solid mix(#fff, $cor, 65%);
-		color: mix(#000, $cor, 45%);
 	}
 }
 
@@ -317,6 +324,13 @@ $ga-botao-solido: ":not(.p-button-outlined, .p-button-text, .p-button-link):not(
 	@each $nome, $cores in $ga-severidades {
 		.p-tag.p-tag-#{$nome} {
 			@include ga-tag-suave(nth($cores, 1));
+		}
+	}
+
+	// Valor no tom da severidade (ex.: receita em verde, despesa em vermelho).
+	@each $nome, $cores in $ga-severidades {
+		.texto-#{$nome} {
+			color: ga-tom-texto(nth($cores, 1));
 		}
 	}
 

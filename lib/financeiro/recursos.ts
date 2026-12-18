@@ -23,3 +23,28 @@ export const CONTAS_FINANCEIRAS: RecursoCrud = {
     foreignKey: "Conta tem lançamentos e não pode ser excluída. Desative-a.",
   },
 };
+
+export const LANCAMENTOS = {
+  tabela: "fin_lancamentos",
+  select: "*, fin_categorias(id, descricao), fin_contas(id, nome), clients(id, nome)",
+  /** Colunas editáveis no form; pagamento só pela baixa, parcelas só na criação. */
+  campos: [
+    "tipo",
+    "descricao",
+    "categoria_id",
+    "conta_id",
+    "valor",
+    "data_vencimento",
+    "client_id",
+    "fornecedor",
+    "observacao",
+  ],
+  caminho: "/financeiro/lancamentos",
+} as const;
+
+/** Cliente só em receita, fornecedor só em despesa: o form esconde o outro campo. */
+export function contraparteDoTipo(lancamento: Record<string, unknown>): Record<string, unknown> {
+  return lancamento.tipo === "receita"
+    ? { ...lancamento, fornecedor: null }
+    : { ...lancamento, client_id: null };
+}
