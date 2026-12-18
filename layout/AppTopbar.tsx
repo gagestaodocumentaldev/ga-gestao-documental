@@ -1,10 +1,8 @@
-/* eslint-disable @next/next/no-img-element */
-
 import Link from "next/link";
 import { classNames } from "primereact/utils";
 import { forwardRef, useContext, useImperativeHandle, useRef } from "react";
 import { LayoutContext } from "./context/layoutcontext";
-import Image from "next/image";
+import LogoGa from "@/components/logoGa";
 import { AppTopbarRef } from "@/types/layout";
 import { Menu } from "primereact/menu";
 import { logout } from "@/app/(auth)/login/auth/actions";
@@ -39,18 +37,8 @@ const AppTopbar = forwardRef<AppTopbarRef>((props, ref) => {
 
   return (
     <div className="layout-topbar">
-      <Link href="/" className="layout-topbar-logo">
-        <Image
-          src="/assets/image_login.jpg"
-          alt="Logo"
-          width={35}
-          height={35}
-          priority
-          className="logo-ga mr-2"
-        />
-        <span className="text-xl font-bold ml-2 white-space-nowrap">
-          GA <span className="texto-destaque">SOLUÇÕES</span>
-        </span>
+      <Link href="/" className="layout-topbar-logo" aria-label="GA Soluções, ir para o início">
+        <LogoGa tamanho={38} />
       </Link>
 
       <button

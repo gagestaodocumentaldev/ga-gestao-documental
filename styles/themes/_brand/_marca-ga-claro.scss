@@ -17,6 +17,8 @@ $marca-texto: $ga-branco-acao;
 $destaque-sobre-escuro: $ga-dourado-300;
 $destaque: $ga-dourado-500;
 $destaque-texto: $ga-dourado-700; // dourado como texto sobre branco (5:1)
+// Nome da logo sobre a topbar branca: o ouro da marca, escurecido para ler no branco.
+$logo-texto: linear-gradient(180deg, $ga-dourado-500 0%, $ga-dourado-700 55%, $ga-dourado-800 100%);
 
 $escuro-000: $ga-noite-000;
 $escuro-50: $ga-noite-50;

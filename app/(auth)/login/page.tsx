@@ -1,6 +1,6 @@
-/* eslint-disable @next/next/no-img-element */
 "use client";
-import Image from "next/image";
+
+import LogoGa from "@/components/logoGa";
 import { useState } from "react";
 import { Button } from "primereact/button";
 import { InputText } from "primereact/inputtext";
@@ -40,20 +40,7 @@ const LoginPage = () => {
 
   return (
     <div className="login-fundo flex flex-column align-items-center justify-content-center gap-4">
-      <div className="flex align-items-center gap-3">
-        <Image
-          src="/assets/image_login.jpg"
-          alt="GA Soluções"
-          width={56}
-          height={56}
-          priority
-          unoptimized
-          className="logo-ga"
-        />
-        <span className="login-titulo text-3xl font-bold">
-          GA <span className="texto-destaque">SOLUÇÕES</span>
-        </span>
-      </div>
+      <LogoGa tamanho={72} variante="marca" className="logo-login" />
 
       <div className="login-card card flex flex-column gap-3 p-5 mb-0">
         <div>

@@ -8,15 +8,6 @@
 }
 
 /* Dourado da marca como texto: um tom mais escuro no claro, para passar no contraste. */
-/* A logo tem fundo branco: no tema escuro ela fica sobre uma peça branca arredondada. */
-.logo-ga {
-    display: block;
-    flex-shrink: 0;
-    background: #ffffff;
-    border-radius: 8px;
-    padding: 2px;
-}
-
 /* Barra fina no topo enquanto a tela do menu carrega. */
 .barra-navegacao {
     position: fixed;

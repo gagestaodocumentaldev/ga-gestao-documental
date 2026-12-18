@@ -16,12 +16,9 @@
     border-top: 3px solid var(--ga-dourado);
 }
 
-.login-titulo {
-    color: #ffffff;
-    letter-spacing: 0.04em;
-}
-
-// O fundo do login é sempre marinho: o dourado é o da marca, nos dois temas.
-.login-titulo .texto-destaque {
-    color: var(--ga-dourado);
+// No celular a logo cabe na largura da tela.
+@media (max-width: 576px) {
+    .logo-login {
+        --logo-tamanho: 48px !important;
+    }
 }
