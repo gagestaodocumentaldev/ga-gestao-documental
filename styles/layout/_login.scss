@@ -20,3 +20,8 @@
     color: #ffffff;
     letter-spacing: 0.04em;
 }
+
+// O fundo do login é sempre marinho: o dourado é o da marca, nos dois temas.
+.login-titulo .texto-destaque {
+    color: var(--ga-dourado);
+}

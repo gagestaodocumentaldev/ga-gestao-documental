@@ -2,9 +2,12 @@
 import { LayoutProvider } from "@/layout/context/layoutcontext";
 import { Tema } from "@/utils/temaUtil";
 import ptBR from "primelocale/pt-BR.json";
-import { PrimeReactProvider, addLocale } from "primereact/api";
+import PrimeReact, { PrimeReactProvider, addLocale } from "primereact/api";
 
 addLocale("pt-BR", ptBR["pt-BR"]);
+// Global além do provider: alguns componentes (Password) leem o locale global, e ele
+// precisa ser o mesmo no servidor e no cliente para a hidratação bater.
+PrimeReact.locale = "pt-BR";
 
 interface ProvidersProps {
   tema: Tema;

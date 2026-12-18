@@ -13,8 +13,9 @@ export const config = {
      * - _next/static (arquivos estáticos do Next.js)
      * - _next/image (otimização de imagens)
      * - favicon.ico (ícone do navegador)
+     * - themes/ (CSS dos temas, que o login também carrega antes de haver sessão)
      * - arquivos com extensões: svg, png, jpg, jpeg, gif, webp (imagens globais)
      */
-    "/((?!_next/static|_next/image|favicon.ico|.*\\.(?:svg|png|jpg|jpeg|gif|webp)$).*)",
+    "/((?!_next/static|_next/image|favicon.ico|themes/|.*\\.(?:svg|png|jpg|jpeg|gif|webp)$).*)",
   ],
 };
