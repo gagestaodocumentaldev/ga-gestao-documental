@@ -1,54 +1,14 @@
+import { listarClientes } from "@/lib/consultas/clientes";
 import { respostaErroBanco } from "@/lib/erro-banco";
 import { MENSAGENS_ERRO_CLIENTE } from "./mensagens-erro";
 import { createClient } from "@/lib/supabase/server";
 import { NextRequest, NextResponse } from "next/server";
 import { revalidatePath } from "next/cache";
-import { Categoria } from "@/types/entidades-banco/categoria";
 
 export async function GET() {
-  const supabase = await createClient();
-
-  const [clientsRes, docsRes] = await Promise.all([
-    supabase
-      .from("clients")
-      .select("*, categorias(id, descricao), clientes_tipos_documentos(tipo_documento_id)", { count: "exact" })
-      .order("nome"),
-    supabase
-      .from("documents")
-      .select("client_id, tipo")
-      .not("tipo", "is", null),
-  ]);
-
-  if (clientsRes.error) {
-    return respostaErroBanco(clientsRes.error);
-  }
-
-  const tiposPorCliente = new Map<string, Set<string>>();
-  for (const doc of docsRes.data ?? []) {
-    if (!tiposPorCliente.has(doc.client_id))
-      tiposPorCliente.set(doc.client_id, new Set());
-    tiposPorCliente.get(doc.client_id)!.add(doc.tipo as string);
-  }
-
-  const clientes = (clientsRes.data ?? []).map((c) => ({
-    id: c.id,
-    nome: c.nome,
-    cnpj: c.cnpj,
-    telefone: c.telefone,
-    drive_folder_id: c.drive_folder_id,
-    observacoes: c.observacoes,
-    categoria_id: c.categoria_id,
-    categoria: c.categorias as Categoria | undefined,
-    created_at: c.created_at,
-    updated_at: c.updated_at,
-    documentos_count: tiposPorCliente.get(c.id)?.size ?? 0,
-    tipos_count: ((c.clientes_tipos_documentos as { tipo_documento_id: string }[]) ?? []).length,
-    tiposDocumentosIds: ((c.clientes_tipos_documentos as { tipo_documento_id: string }[]) ?? []).map(
-      (ctd) => ctd.tipo_documento_id,
-    ),
-  }));
-
-  return NextResponse.json({ clientes, totalRecords: clientsRes.count ?? 0 });
+  const { data, error } = await listarClientes(await createClient());
+  if (error) return respostaErroBanco(error);
+  return NextResponse.json({ clientes: data });
 }
 
 export async function POST(request: NextRequest) {

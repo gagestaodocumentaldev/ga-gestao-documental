@@ -1,3 +1,5 @@
+import { requisitar } from "@/services/api";
+import { TipoDocumento } from "@/types/entidades-banco/tipoDocumento";
 import { Documento } from "@/types/entidades-banco/documento";
 import { calculateDocumentStatus } from "@/utils/document-status";
 
@@ -26,12 +28,25 @@ export async function pesquisarDocumentos(
   const res = await fetch(`/api/documentos${query}`);
   if (!res.ok) throw new Error("Erro ao buscar documentos");
   const data = await res.json();
-  const documents: Documento[] = data.documents ?? [];
+  return comStatus(data.documents ?? []);
+}
 
-  return documents.map((doc) => ({
-    ...doc,
-    status: calculateDocumentStatus(doc.data_validade),
-  }));
+const comStatus = (documentos: Documento[]) =>
+  documentos.map((doc) => ({ ...doc, status: calculateDocumentStatus(doc.data_validade) }));
+
+export interface DadosDocumentosCliente {
+  documentos: Documento[];
+  tiposDisponiveis: TipoDocumento[];
+  cliente: { observacoes: string | null };
+}
+
+/** Dialog de documentos do cliente numa chamada: documentos, tipos sem documento e observações. */
+export async function pesquisarDadosDocumentosCliente(clientId: string): Promise<DadosDocumentosCliente> {
+  const dados = await requisitar<DadosDocumentosCliente>(
+    `/api/clientes/${clientId}/documentos-dados`,
+    "Erro ao buscar documentos do cliente",
+  );
+  return { ...dados, documentos: comStatus(dados.documentos) };
 }
 
 export async function criarDocumento(doc: DocumentPayload): Promise<Documento> {

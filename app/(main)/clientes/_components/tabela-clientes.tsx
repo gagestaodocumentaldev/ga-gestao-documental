@@ -12,16 +12,14 @@ import { Controller } from "react-hook-form";
 import { CheckboxChangeEvent } from "primereact/checkbox";
 
 import { formatDate } from "@/utils/dateUtil";
-import { pesquisarCategorias } from "@/services/categoria-service";
-import { pesquisarTiposDocumentos } from "@/services/tipodocumento-service";
 import {
   atualizarCliente,
   ClienteForm,
   criarCliente,
   deletarCliente as deletarClienteService,
-  pesquisarClientes,
+  pesquisarDadosClientes,
 } from "@/services/cliente-service";
-import { Categoria } from "@/types/entidades-banco/categoria";
+import { useDadosTela } from "@/hooks/useDadosTela";
 import { Client } from "@/types/entidades-banco/client";
 import { TipoDocumento } from "@/types/entidades-banco/tipoDocumento";
 import ConfirmarExclusaoDialog from "../../../../components/confirmarExclusaoDialog";
@@ -73,18 +71,15 @@ const clienteVazio: ClienteForm = {
   tiposDocumentosIds: [],
 };
 
+const LISTAS_VAZIAS = { categorias: [], tiposDocumentos: [] };
+
 export default function TabelaClientes({ titulo }: TabelaClientesProps) {
-  const [categorias, setCategorias] = useState<Categoria[]>([]);
-  const [tiposDocumentos, setTiposDocumentos] = useState<TipoDocumento[]>([]);
+  const { listas, carregar } = useDadosTela(pesquisarDadosClientes, "clientes", LISTAS_VAZIAS);
+  const { categorias, tiposDocumentos } = listas;
   const [filtroTipo, setFiltroTipo] = useState("");
   const [clienteParaDocumentos, setClienteParaDocumentos] =
     useState<Client | null>(null);
   const [dialogDocumentosVisivel, setDialogDocumentosVisivel] = useState(false);
-
-  useEffect(() => {
-    pesquisarCategorias().then(setCategorias).catch(console.error);
-    pesquisarTiposDocumentos().then(setTiposDocumentos).catch(console.error);
-  }, []);
 
   const {
     items: clientes,
@@ -103,7 +98,7 @@ export default function TabelaClientes({ titulo }: TabelaClientesProps) {
     colunaAcoes,
     salvar,
     deletar,
-  } = useCrud<ClienteForm>(clienteVazio, pesquisarClientes, {
+  } = useCrud<ClienteForm>(clienteVazio, carregar, {
     acoesExtras: (row) => (
       <Button
         icon="pi pi-folder-open"
