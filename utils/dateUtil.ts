@@ -17,8 +17,12 @@ export function paraDataISO(data: Date) {
   return `${data.getFullYear()}-${doisDigitos(data.getMonth() + 1)}-${doisDigitos(data.getDate())}`;
 }
 
+// O negócio é no Brasil: "hoje" é o de Brasília no servidor (UTC) e no navegador, como
+// nas views do banco.
+const formatoBrasilia = new Intl.DateTimeFormat("en-CA", { timeZone: "America/Sao_Paulo" });
+
 export function hojeISO() {
-  return paraDataISO(new Date());
+  return formatoBrasilia.format(new Date());
 }
 
 /** `YYYY-MM-DD` → Date local (meia-noite), para os componentes de calendário. */

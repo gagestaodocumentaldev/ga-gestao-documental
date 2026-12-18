@@ -28,6 +28,14 @@ export interface Inadimplente {
 
 export interface PainelFinanceiro {
   resumo: ResumoFinanceiro;
-  fluxo: FluxoMensal[];
+  serie: PontoFluxo[];
   inadimplentes: Inadimplente[];
+}
+
+/** Mês do gráfico do painel, já com os meses sem movimento preenchidos. */
+export interface PontoFluxo {
+  mes: string;
+  entradas: number;
+  saidas: number;
+  saldo: number;
 }
