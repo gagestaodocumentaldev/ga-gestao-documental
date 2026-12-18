@@ -1,0 +1,96 @@
+// Card de indicador (dashboard e painel financeiro). A cor vem da severidade, pelas
+// escalas do tema (--red-500, --orange-500…), então acompanha o claro e o escuro.
+.cartao {
+  --cartao-cor: var(--primary-color);
+
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  text-align: left;
+  font: inherit;
+  color: var(--text-color);
+  border: 1px solid var(--surface-border);
+  border-left: 4px solid var(--cartao-cor);
+  transition:
+    border-color 0.2s,
+    box-shadow 0.15s ease-out,
+    transform 0.15s ease-out;
+}
+
+.clicavel {
+  cursor: pointer;
+
+  &:hover {
+    transform: translateY(-2px);
+    box-shadow:
+      var(--card-shadow),
+      0 8px 20px -10px var(--cartao-cor);
+  }
+
+  &:focus-visible {
+    outline: 2px solid var(--cartao-cor);
+    outline-offset: 2px;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    transition: none;
+
+    &:hover {
+      transform: none;
+    }
+  }
+}
+
+.ativo {
+  border-color: var(--cartao-cor);
+  box-shadow:
+    var(--card-shadow),
+    0 0 0 1px var(--cartao-cor);
+}
+
+.topo {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 1rem;
+}
+
+.rotulo {
+  font-weight: 600;
+  color: var(--text-color-secondary);
+}
+
+.valor {
+  font-size: 2rem;
+  font-weight: 700;
+  line-height: 1.1;
+  letter-spacing: -0.02em;
+  color: var(--cartao-cor);
+}
+
+// O p-tag do tema já dá o fundo suave e a cor de cada severidade nos dois modos.
+.icone {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  width: 2.75rem;
+  height: 2.75rem;
+  padding: 0;
+  border-radius: 10px;
+  font-size: 1.25rem;
+}
+
+.descricao {
+  font-size: 0.875rem;
+  color: var(--text-color-secondary);
+}
+
+.danger { --cartao-cor: var(--red-500); }
+.warning { --cartao-cor: var(--orange-500); }
+.info { --cartao-cor: var(--blue-500); }
+.success { --cartao-cor: var(--green-500); }
+.secondary { --cartao-cor: var(--text-color-secondary); }
