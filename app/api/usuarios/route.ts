@@ -1,4 +1,4 @@
-import { exigirPerfil } from "@/lib/permissoes-api";
+import { exigirPerfil } from "@/lib/exigir-perfil";
 import { ehAdmin } from "@/utils/permissoes";
 import { respostaErroBanco } from "@/lib/erro-banco";
 import { createAdminClient } from "@/lib/supabase/admin";

@@ -4,12 +4,12 @@ import AppMenuitem from "./AppMenuitem";
 import { MenuProvider } from "./context/menucontext";
 import { AppMenuItem } from "@/types/layout";
 import { useUser } from "@/layout/context/usercontext";
-import { ehAdmin } from "@/utils/permissoes";
+import { ehAdmin, podeAcessarFinanceiro } from "@/utils/permissoes";
 
 const AppMenu = () => {
   const { perfil } = useUser();
 
-  const model: AppMenuItem[] = [
+  const secoes: (AppMenuItem & { visivel?: boolean })[] = [
     {
       label: "Home",
       items: [{ label: "Dashboard", icon: "pi pi-fw pi-home", to: "/" }],
@@ -55,14 +55,30 @@ const AppMenu = () => {
       ],
     },
     {
-      label: "Administrativo",
+      label: "Financeiro",
+      visivel: podeAcessarFinanceiro(perfil),
       items: [
-        ...(ehAdmin(perfil)
-          ? [{ label: "Usuários", icon: "pi pi-fw pi-users", to: "/usuarios" }]
-          : []),
+        { label: "Painel", icon: "pi pi-fw pi-wallet", to: "/financeiro" },
+        {
+          label: "Lançamentos",
+          icon: "pi pi-fw pi-arrow-right-arrow-left",
+          to: "/financeiro/lancamentos",
+        },
+        {
+          label: "Categorias Financeiras",
+          icon: "pi pi-fw pi-tags",
+          to: "/financeiro/categorias",
+        },
+        { label: "Contas", icon: "pi pi-fw pi-building-columns", to: "/financeiro/contas" },
       ],
     },
+    {
+      label: "Administrativo",
+      visivel: ehAdmin(perfil),
+      items: [{ label: "Usuários", icon: "pi pi-fw pi-users", to: "/usuarios" }],
+    },
   ];
+  const model = secoes.filter(({ visivel = true }) => visivel);
 
   return (
     <MenuProvider>
@@ -74,7 +90,6 @@ const AppMenu = () => {
             <li className="menu-separator"></li>
           );
         })}
-
       </ul>
     </MenuProvider>
   );
