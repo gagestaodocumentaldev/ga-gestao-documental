@@ -6,6 +6,7 @@ import { usePathname, useSearchParams } from "next/navigation";
 import { PrimeReactContext } from "primereact/api";
 import { useEventListener, useUnmountEffect } from "primereact/hooks";
 import { classNames } from "primereact/utils";
+import { ProgressBar } from "primereact/progressbar";
 import React, { useContext, useEffect, useRef } from "react";
 import AppFooter from "./AppFooter";
 import AppSidebar from "./AppSidebar";
@@ -13,7 +14,7 @@ import AppTopbar from "./AppTopbar";
 import { LayoutContext } from "./context/layoutcontext";
 
 const Layout = ({ children }: ChildContainerProps) => {
-  const { layoutConfig, layoutState, setLayoutState } =
+  const { layoutConfig, layoutState, setLayoutState, navegandoPara, finalizarNavegacao } =
     useContext(LayoutContext);
   const { setRipple } = useContext(PrimeReactContext);
   const topbarRef = useRef<AppTopbarRef>(null);
@@ -40,6 +41,7 @@ const Layout = ({ children }: ChildContainerProps) => {
   useEffect(() => {
     hideMenu();
     hideProfileMenu();
+    finalizarNavegacao();
   }, [pathname, searchParams]);
 
   const [
@@ -139,6 +141,7 @@ const Layout = ({ children }: ChildContainerProps) => {
 
   return (
     <React.Fragment>
+      {navegandoPara && <ProgressBar mode="indeterminate" className="barra-navegacao" />}
       <div className={containerClass}>
         <AppTopbar ref={topbarRef} />
         <div ref={sidebarRef} className="layout-sidebar">

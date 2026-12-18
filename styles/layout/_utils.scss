@@ -17,6 +17,18 @@
     padding: 2px;
 }
 
+/* Barra fina no topo enquanto a tela do menu carrega. */
+.barra-navegacao {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 3px;
+    border-radius: 0;
+    z-index: 1100;
+    pointer-events: none;
+}
+
 .texto-destaque {
     color: var(--ga-dourado-texto);
 }

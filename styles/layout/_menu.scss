@@ -88,6 +88,13 @@
                 box-shadow: inset 3px 0 0 var(--ga-dourado);
             }
 
+            // Destino clicado enquanto a tela carrega: o ícone vira spinner.
+            &.pending-route {
+                background-color: var(--surface-hover);
+                color: var(--primary-color);
+                font-weight: 600;
+            }
+
             &:hover {
                 background-color: var(--surface-hover);
             }

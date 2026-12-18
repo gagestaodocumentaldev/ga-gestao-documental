@@ -46,6 +46,10 @@ export interface LayoutContextProps {
     onMenuToggle: () => void;
     showProfileSidebar: () => void;
     alternarTema: () => void;
+    /** Rota clicada no menu enquanto a tela nova carrega. */
+    navegandoPara: string | null;
+    iniciarNavegacao: (rota: string) => void;
+    finalizarNavegacao: () => void;
 }
 
 export interface MenuContextProps {

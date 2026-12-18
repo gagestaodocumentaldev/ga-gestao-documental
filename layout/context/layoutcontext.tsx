@@ -2,11 +2,13 @@
 import { LayoutConfig, LayoutContextProps, LayoutState } from "@/types/layout";
 import { COOKIE_TEMA, ID_LINK_TEMA, Tema, modoDoTema, outroModo } from "@/utils/temaUtil";
 import { PrimeReactContext } from "primereact/api";
-import React, { useState, createContext, useContext } from "react";
+import React, { useState, createContext, useContext, useRef, useCallback } from "react";
 
 export const LayoutContext = createContext({} as LayoutContextProps);
 
 const UM_ANO_EM_SEGUNDOS = 60 * 60 * 24 * 365;
+// Solta o indicador se a navegação for interrompida ou falhar.
+const LIMITE_NAVEGACAO_MS = 15000;
 
 interface LayoutProviderProps {
   tema: Tema;
@@ -15,6 +17,23 @@ interface LayoutProviderProps {
 
 export const LayoutProvider = ({ tema, children }: LayoutProviderProps) => {
   const { changeTheme } = useContext(PrimeReactContext);
+  const [navegandoPara, setNavegandoPara] = useState<string | null>(null);
+  const limiteNavegacaoRef = useRef<ReturnType<typeof setTimeout> | null>(null);
+
+  const finalizarNavegacao = useCallback(() => {
+    if (limiteNavegacaoRef.current) clearTimeout(limiteNavegacaoRef.current);
+    limiteNavegacaoRef.current = null;
+    setNavegandoPara(null);
+  }, []);
+
+  const iniciarNavegacao = useCallback(
+    (rota: string) => {
+      finalizarNavegacao();
+      setNavegandoPara(rota);
+      limiteNavegacaoRef.current = setTimeout(finalizarNavegacao, LIMITE_NAVEGACAO_MS);
+    },
+    [finalizarNavegacao],
+  );
 
   const [layoutConfig, setLayoutConfig] = useState<LayoutConfig>({
     ripple: false,
@@ -91,6 +110,9 @@ export const LayoutProvider = ({ tema, children }: LayoutProviderProps) => {
     onMenuToggle,
     showProfileSidebar,
     alternarTema,
+    navegandoPara,
+    iniciarNavegacao,
+    finalizarNavegacao,
   };
 
   return (
