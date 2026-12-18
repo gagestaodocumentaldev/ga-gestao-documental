@@ -31,7 +31,7 @@ export async function PUT(
   const { id } = await params;
   const body = (await request.json()) as {
     nome: string;
-    cnpj: string;
+    cpf_cnpj: string;
     telefone?: string;
     observacoes?: string;
     categoria_id?: string;
@@ -44,7 +44,7 @@ export async function PUT(
     .from("clients")
     .update({
       nome: body.nome,
-      cnpj: body.cnpj,
+      cpf_cnpj: body.cpf_cnpj,
       telefone: body.telefone || null,
       observacoes: body.observacoes || null,
       categoria_id: body.categoria_id || null,

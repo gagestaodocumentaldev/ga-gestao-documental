@@ -47,14 +47,14 @@ create table public.categorias (
 create table public.clients (
   id              uuid not null default gen_random_uuid(),
   nome            text not null,
-  cnpj            text not null,
+  cpf_cnpj        text not null,
   telefone        text null,
   drive_folder_id text null,
   categoria_id    uuid null,
   created_at      timestamp with time zone null default now(),
   updated_at      timestamp with time zone null default now(),
   constraint clients_pkey primary key (id),
-  constraint clients_cnpj_key unique (cnpj),
+  constraint clients_cpf_cnpj_key unique (cpf_cnpj),
   constraint clients_categoria_id_fkey
     foreign key (categoria_id) references categorias (id) on delete restrict
 ) tablespace pg_default;

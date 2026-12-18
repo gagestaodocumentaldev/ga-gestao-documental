@@ -12,6 +12,7 @@ import { Controller } from "react-hook-form";
 import { CheckboxChangeEvent } from "primereact/checkbox";
 
 import { formatDate } from "@/utils/dateUtil";
+import { cpfCnpjCompleto, formatarCpfCnpj } from "@/utils/cpfCnpjUtil";
 import { pesquisarCategorias } from "@/services/categoria-service";
 import { pesquisarTiposDocumentos } from "@/services/tipodocumento-service";
 import {
@@ -66,7 +67,7 @@ interface TabelaClientesProps {
 const clienteVazio: ClienteForm = {
   id: "",
   nome: "",
-  cnpj: "",
+  cpf_cnpj: "",
   telefone: "",
   categoria_id: "",
   tiposDocumentosIds: [],
@@ -150,7 +151,7 @@ export default function TabelaClientes({ titulo }: TabelaClientesProps) {
             body: (row: ClienteForm) =>
               `${row.documentos_count ?? 0}/${row.tipos_count ?? 0}`,
           },
-          { field: "cnpj", header: "CNPJ", sortable: true },
+          { field: "cpf_cnpj", header: "CPF/CNPJ", sortable: true },
           { field: "telefone", header: "Telefone", sortable: false },
           {
             header: "Cadastrado em",
@@ -208,24 +209,29 @@ export default function TabelaClientes({ titulo }: TabelaClientesProps) {
         </div>
 
         <div className="field mb-3">
-          <label htmlFor="cnpj" className="font-bold">
-            CNPJ
+          <label htmlFor="cpf_cnpj" className="font-bold">
+            CPF/CNPJ
           </label>
           <Controller
-            name="cnpj"
+            name="cpf_cnpj"
             control={control}
-            rules={{ required: "CNPJ é obrigatório" }}
+            rules={{
+              required: "CPF ou CNPJ é obrigatório",
+              validate: (valor) => cpfCnpjCompleto(valor) || "CPF ou CNPJ incompleto",
+            }}
             render={({ field }) => (
               <>
-                <InputMask
-                  id="cnpj"
-                  mask="99.999.999/9999-99"
+                <InputText
+                  id="cpf_cnpj"
                   value={field.value ?? ""}
-                  onChange={(e) => field.onChange(e.value)}
-                  className={classNames({ "p-invalid": errors.cnpj })}
+                  onChange={(e) => field.onChange(formatarCpfCnpj(e.target.value))}
+                  onBlur={field.onBlur}
+                  inputMode="numeric"
+                  placeholder="CPF ou CNPJ"
+                  className={classNames({ "p-invalid": errors.cpf_cnpj })}
                 />
-                {errors.cnpj && (
-                  <small className="p-error">{errors.cnpj.message}</small>
+                {errors.cpf_cnpj && (
+                  <small className="p-error">{errors.cpf_cnpj.message}</small>
                 )}
               </>
             )}
