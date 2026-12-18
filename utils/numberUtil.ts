@@ -5,7 +5,7 @@ interface FormatCurrencyOptions {
 }
 
 export const formatCurrency = (
-  value: any,
+  value: unknown,
   options: FormatCurrencyOptions = {},
 ): string => {
   const {

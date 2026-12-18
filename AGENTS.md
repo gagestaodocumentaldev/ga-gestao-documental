@@ -49,11 +49,18 @@ export default function EntidadePage() {
 - Busca próprios dados via `useCrud` + `fetchFn`
 - Usa `items` do hook como fonte da lista
 
+### Helpers genéricos (usar em CRUD novo)
+- **API de cadastro simples:** `rotasColecao`/`rotasItem` (`lib/rotas-crud.ts`) a partir de um `RecursoCrud` (tabela, colunas aceitas do corpo, ordem, mensagens de erro). A rota fica em uma linha: `export const { GET, POST } = rotasColecao(RECURSO);`. Exemplo: `lib/financeiro/recursos.ts` + `app/api/financeiro/categorias/`.
+- **Service:** `servicoCrud` e `requisitar` (`services/api.ts`): fetch + mensagem de erro da API, sem repetir por entidade.
+- **Campo de formulário:** `CampoForm` (`components/campoForm.tsx`) junta rótulo, `Controller` e erro.
+- **Guard de perfil:** `exigirPerfil` (Route Handler, 403) e `exigirPerfilNaPagina` (layout, redirect) em `lib/exigir-perfil.ts`, com as regras de `utils/permissoes.ts`. Obrigatório nas rotas que usam a service role.
+- Lógica que não cabe no genérico (filtros, séries, baixa) fica em Route Handler próprio; exemplo: `app/api/financeiro/lancamentos/`.
+
 ### Referências de implementação existente
 - Hook: `hooks/useCrud.tsx`
-- Exemplo completo: `app/(main)/tipodocumento/_components/tabela-tipodocumento.tsx`
-- Serviço modelo: `services/tipodocumento-service.ts`
-- API modelo: `app/api/tipos-documentos/route.ts` e `app/api/tipos-documentos/[id]/route.ts`
+- Exemplo completo com os helpers: `app/(main)/financeiro/categorias/_components/tabela-categorias-financeiras.tsx`
+- Exemplo com hook de tela complexa: `hooks/useLancamentos.tsx` + `app/(main)/financeiro/lancamentos/`
+- Exemplo antigo (sem os helpers): `app/(main)/tipodocumento/_components/tabela-tipodocumento.tsx`
 
 ## Separação server vs client
 
@@ -98,6 +105,8 @@ Nunca importar `lib/supabase/server` dentro de `services/` nem de componentes cl
 
 ### Campos opcionais na tabela
 - Valor ausente simples → `<ValorOuTraco valor={...} />` (`components/valorOuTraco.tsx`)
+- Valor no tom de uma severidade (ex.: receita/despesa) → classes `.texto-success`, `.texto-danger`… do tema (mesmo tom das tags suaves, com contraste nos dois modos)
+- Datas: `hojeISO`, `somarMeses`, `deDataISO`/`paraDataISO` (`utils/dateUtil.ts`); "hoje" é sempre o de Brasília, como nas views do banco
 - Data de validade ausente (sem prazo definido) → `<Tag severity="secondary" icon="pi pi-question-circle" value="Indefinida" />`
 
 ## Hooks para dialogs complexos

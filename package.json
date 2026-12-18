@@ -1,6 +1,6 @@
 {
   "name": "ga-gestao-documental",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "private": true,
   "scripts": {
     "temas": "sass --no-source-map --style=compressed --quiet-deps --silence-deprecation=import --silence-deprecation=global-builtin --silence-deprecation=color-functions styles/themes/ga-light.scss:public/themes/ga-light/theme.css styles/themes/ga-dark.scss:public/themes/ga-dark/theme.css",

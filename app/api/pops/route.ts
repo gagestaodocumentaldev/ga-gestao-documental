@@ -41,6 +41,6 @@ export async function POST(request: NextRequest) {
 
   revalidatePath("/pops");
 
-  const { familias_pop, ...rest } = data as any;
+  const { familias_pop, ...rest } = data as Record<string, unknown>;
   return NextResponse.json({ ...rest, familia_pop: familias_pop }, { status: 201 });
 }
