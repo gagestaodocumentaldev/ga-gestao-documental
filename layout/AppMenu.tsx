@@ -59,6 +59,8 @@ const AppMenu = () => {
     },
     {
       label: "Financeiro",
+      // Módulo em master ainda sem liberar aos usuários: remover para exibir.
+      visible: false,
       visivel: podeAcessarFinanceiro(perfil),
       items: [
         { label: "Painel", icon: "pi pi-fw pi-wallet", to: "/financeiro" },
