@@ -7,11 +7,18 @@ import { AppTopbarRef } from "@/types/layout";
 import { Menu } from "primereact/menu";
 import { logout } from "@/app/(auth)/login/auth/actions";
 import { useUser } from "./context/usercontext";
-import { MODO_ESCURO } from "@/utils/temaUtil";
+import { MODO_ESCURO, modosDaTonalidade, tonalidadeDoTema } from "@/utils/temaUtil";
 
 const AppTopbar = forwardRef<AppTopbarRef>((props, ref) => {
-  const { layoutConfig, layoutState, onMenuToggle, showProfileSidebar, alternarTema } =
-    useContext(LayoutContext);
+  const {
+    layoutConfig,
+    layoutState,
+    setLayoutState,
+    onMenuToggle,
+    showProfileSidebar,
+    alternarTema,
+  } = useContext(LayoutContext);
+  const temModoEscuro = modosDaTonalidade(tonalidadeDoTema(layoutConfig.theme)).length > 1;
   const temaEscuro = layoutConfig.colorScheme === MODO_ESCURO;
   const rotuloTema = temaEscuro ? "Tema claro" : "Tema escuro";
   const menubuttonRef = useRef(null);
@@ -28,6 +35,12 @@ const AppTopbar = forwardRef<AppTopbarRef>((props, ref) => {
   }));
 
   const menuItems = [
+    {
+      label: "Aparência",
+      icon: "pi pi-palette",
+      command: () => setLayoutState((prev) => ({ ...prev, aparenciaVisivel: true })),
+    },
+    { separator: true },
     {
       label: "Sair",
       icon: "pi pi-sign-out",
@@ -66,16 +79,18 @@ const AppTopbar = forwardRef<AppTopbarRef>((props, ref) => {
           "layout-topbar-menu-mobile-active": layoutState.profileSidebarVisible,
         })}
       >
-        <button
-          type="button"
-          className="p-link layout-topbar-button"
-          onClick={alternarTema}
-          aria-label={`Ativar ${rotuloTema.toLowerCase()}`}
-          title={`Ativar ${rotuloTema.toLowerCase()}`}
-        >
-          <i className={temaEscuro ? "pi pi-sun" : "pi pi-moon"}></i>
-          <span>{rotuloTema}</span>
-        </button>
+        {temModoEscuro && (
+          <button
+            type="button"
+            className="p-link layout-topbar-button"
+            onClick={alternarTema}
+            aria-label={`Ativar ${rotuloTema.toLowerCase()}`}
+            title={`Ativar ${rotuloTema.toLowerCase()}`}
+          >
+            <i className={temaEscuro ? "pi pi-sun" : "pi pi-moon"}></i>
+            <span>{rotuloTema}</span>
+          </button>
+        )}
         <button
           type="button"
           className="p-link layout-topbar-button layout-topbar-profile-button"

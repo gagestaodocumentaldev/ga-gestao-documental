@@ -25,6 +25,7 @@ export type LayoutState = {
     staticMenuDesktopInactive: boolean;
     overlayMenuActive: boolean;
     profileSidebarVisible: boolean;
+    aparenciaVisivel: boolean;
     staticMenuMobileActive: boolean;
     menuHoverActive: boolean;
 };
@@ -45,6 +46,7 @@ export interface LayoutContextProps {
     setLayoutState: Dispatch<SetStateAction<LayoutState>>;
     onMenuToggle: () => void;
     showProfileSidebar: () => void;
+    aplicarTema: (tema: Tema) => void;
     alternarTema: () => void;
     /** Rota clicada no menu enquanto a tela nova carrega. */
     navegandoPara: string | null;

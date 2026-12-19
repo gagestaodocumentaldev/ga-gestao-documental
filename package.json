@@ -3,7 +3,7 @@
   "version": "0.2.0",
   "private": true,
   "scripts": {
-    "temas": "sass --no-source-map --style=compressed --quiet-deps --silence-deprecation=import --silence-deprecation=global-builtin --silence-deprecation=color-functions styles/themes/ga-light.scss:public/themes/ga-light/theme.css styles/themes/ga-dark.scss:public/themes/ga-dark/theme.css",
+    "temas": "sass --no-source-map --style=compressed --quiet-deps --silence-deprecation=import --silence-deprecation=global-builtin --silence-deprecation=color-functions styles/themes/ga-light.scss:public/themes/ga-light/theme.css styles/themes/ga-dark.scss:public/themes/ga-dark/theme.css && mkdir -p public/themes/padrao-light && cp -R node_modules/primereact/resources/themes/lara-light-indigo/. public/themes/padrao-light/",
     "dev": "npm run temas && next dev",
     "build": "npm run temas && next build",
     "start": "next start",

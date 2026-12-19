@@ -11,6 +11,7 @@ import React, { useContext, useEffect, useRef } from "react";
 import AppFooter from "./AppFooter";
 import AppSidebar from "./AppSidebar";
 import AppTopbar from "./AppTopbar";
+import DialogAparencia from "./DialogAparencia";
 import { LayoutContext } from "./context/layoutcontext";
 
 const Layout = ({ children }: ChildContainerProps) => {
@@ -153,6 +154,7 @@ const Layout = ({ children }: ChildContainerProps) => {
         </div>
         <div className="layout-mask"></div>
       </div>
+      <DialogAparencia />
     </React.Fragment>
   );
 };

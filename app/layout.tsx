@@ -4,7 +4,7 @@ import "primeflex/primeflex.css";
 import "primeicons/primeicons.css";
 import "primereact/resources/primereact.css";
 import "../styles/layout/layout.scss";
-import { COOKIE_TEMA, ID_LINK_TEMA, lerTema, outroModo, urlTema } from "@/utils/temaUtil";
+import { COOKIE_TEMA, ID_LINK_TEMA, TEMAS, lerTema, urlTema } from "@/utils/temaUtil";
 import Providers from "./providers";
 
 const montserrat = Montserrat({
@@ -26,9 +26,11 @@ export default async function RootLayout({ children }: RootLayoutProps) {
     <html lang="pt-BR" className={montserrat.variable} suppressHydrationWarning>
       <head>
         <link id={ID_LINK_TEMA} rel="stylesheet" href={urlTema(tema)} />
-        {/* O changeTheme remove o link atual antes do novo carregar; com o outro
-            tema já em cache, a troca não mostra a página sem estilo. */}
-        <link rel="prefetch" as="style" href={urlTema(outroModo(tema))} />
+        {/* O changeTheme remove o link atual antes do novo carregar; com os outros
+            temas já em cache, a troca não mostra a página sem estilo. */}
+        {TEMAS.filter((outro) => outro !== tema).map((outro) => (
+          <link key={outro} rel="prefetch" as="style" href={urlTema(outro)} />
+        ))}
       </head>
       <body>
         <Providers tema={tema}>{children}</Providers>

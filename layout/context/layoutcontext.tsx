@@ -48,6 +48,7 @@ export const LayoutProvider = ({ tema, children }: LayoutProviderProps) => {
     staticMenuDesktopInactive: false,
     overlayMenuActive: false,
     profileSidebarVisible: false,
+    aparenciaVisivel: false,
     staticMenuMobileActive: false,
     menuHoverActive: false,
   });
@@ -82,8 +83,9 @@ export const LayoutProvider = ({ tema, children }: LayoutProviderProps) => {
 
   // O estado só muda quando o CSS novo termina de carregar: quem lê as CSS variables
   // (gráficos) reage a ele e precisa encontrar os valores novos.
-  const alternarTema = () => {
-    const novoTema = outroModo(layoutConfig.theme);
+  const aplicarTema = (novoTema: Tema) => {
+    if (novoTema === layoutConfig.theme) return;
+
     changeTheme?.(layoutConfig.theme, novoTema, ID_LINK_TEMA, () =>
       setLayoutConfig((prevLayoutConfig) => ({
         ...prevLayoutConfig,
@@ -93,6 +95,8 @@ export const LayoutProvider = ({ tema, children }: LayoutProviderProps) => {
     );
     document.cookie = `${COOKIE_TEMA}=${novoTema}; path=/; max-age=${UM_ANO_EM_SEGUNDOS}; samesite=lax`;
   };
+
+  const alternarTema = () => aplicarTema(outroModo(layoutConfig.theme));
 
   const isOverlay = () => {
     return layoutConfig.menuMode === "overlay";
@@ -109,6 +113,7 @@ export const LayoutProvider = ({ tema, children }: LayoutProviderProps) => {
     setLayoutState,
     onMenuToggle,
     showProfileSidebar,
+    aplicarTema,
     alternarTema,
     navegandoPara,
     iniciarNavegacao,

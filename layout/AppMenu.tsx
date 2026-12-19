@@ -5,9 +5,12 @@ import { MenuProvider } from "./context/menucontext";
 import { AppMenuItem } from "@/types/layout";
 import { useUser } from "@/layout/context/usercontext";
 import { ehAdmin, podeAcessarFinanceiro } from "@/utils/permissoes";
+import { LayoutContext } from "./context/layoutcontext";
+import { useContext } from "react";
 
 const AppMenu = () => {
   const { perfil } = useUser();
+  const { setLayoutState } = useContext(LayoutContext);
 
   const secoes: (AppMenuItem & { visivel?: boolean })[] = [
     {
@@ -76,6 +79,16 @@ const AppMenu = () => {
       label: "Administrativo",
       visivel: ehAdmin(perfil),
       items: [{ label: "Usuários", icon: "pi pi-fw pi-users", to: "/usuarios" }],
+    },
+    {
+      label: "Configurações",
+      items: [
+        {
+          label: "Aparência",
+          icon: "pi pi-fw pi-palette",
+          command: () => setLayoutState((prev) => ({ ...prev, aparenciaVisivel: true })),
+        },
+      ],
     },
   ];
   const model = secoes.filter(({ visivel = true }) => visivel);
