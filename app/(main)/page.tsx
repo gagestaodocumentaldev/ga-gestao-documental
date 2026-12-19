@@ -4,38 +4,51 @@ import { pesquisarDocumentos } from "@/services/documento-service";
 
 import { useEffect, useMemo, useState } from "react";
 import TabelaDashboard from "./_components/dashboard/tabela-dashboard/tabela-dashboard";
-import SummaryCards from "./_components/dashboard/summary-cards/summary-cards";
+import SummaryCards, {
+  Summary,
+} from "./_components/dashboard/summary-cards/summary-cards";
 import { Documento } from "@/types/entidades-banco/documento";
 import { StatusType } from "@/types/entidades-banco/documento-status";
 
+const TITULO_POR_STATUS: Partial<Record<StatusType, string>> = {
+  expired: "Vencidos",
+  critical: "Críticos",
+  warning: "A Vencer",
+  ok: "Válidos",
+};
+
+function contarPorStatus(documentos: Documento[], status: StatusType) {
+  return documentos.filter((d) => d.status?.status === status).length;
+}
+
 const Dashboard = () => {
-  const [documentos, setDocumentos] = useState<Documento[]>([]);
+  const [documentos, setDocumentos] = useState<Documento[] | undefined>();
   const [activeStatus, setActiveStatus] = useState<StatusType | null>(null);
 
   useEffect(() => {
     pesquisarDocumentos(undefined, undefined, false, true)
-      .then((data) => setDocumentos(data))
+      .then(setDocumentos)
       .catch((err) => console.error(err));
   }, []);
 
-  const summary = useMemo(
-    () => ({
-      expired: documentos.filter((d) => d.status?.status === "expired").length,
-      critical: documentos.filter((d) => d.status?.status === "critical")
-        .length,
-      warning: documentos.filter((d) => d.status?.status === "warning").length,
-      ok: documentos.filter((d) => d.status?.status === "ok").length,
-    }),
+  const summary = useMemo<Summary | undefined>(
+    () =>
+      documentos && {
+        expired: contarPorStatus(documentos, "expired"),
+        critical: contarPorStatus(documentos, "critical"),
+        warning: contarPorStatus(documentos, "warning"),
+        ok: contarPorStatus(documentos, "ok"),
+      },
     [documentos],
   );
 
   const documentosFiltrados = useMemo(() => {
-    if (!activeStatus) return documentos;
+    if (!documentos || !activeStatus) return documentos;
     return documentos.filter((d) => d.status?.status === activeStatus);
   }, [documentos, activeStatus]);
 
   const titulo = activeStatus
-    ? `Documentos: ${activeStatus === "expired" ? "Vencidos" : activeStatus === "critical" ? "Críticos" : activeStatus === "warning" ? "A Vencer" : "Válidos"}`
+    ? `Documentos: ${TITULO_POR_STATUS[activeStatus]}`
     : "Todos os Documentos";
 
   return (

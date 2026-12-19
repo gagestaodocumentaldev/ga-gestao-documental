@@ -1,16 +1,18 @@
-/* eslint-disable @next/next/no-img-element */
 "use client";
 
-import Link from "next/link";
 import AppMenuitem from "./AppMenuitem";
 import { MenuProvider } from "./context/menucontext";
 import { AppMenuItem } from "@/types/layout";
 import { useUser } from "@/layout/context/usercontext";
+import { ehAdmin, podeAcessarFinanceiro } from "@/utils/permissoes";
+import { LayoutContext } from "./context/layoutcontext";
+import { useContext } from "react";
 
 const AppMenu = () => {
   const { perfil } = useUser();
+  const { setLayoutState } = useContext(LayoutContext);
 
-  const model: AppMenuItem[] = [
+  const secoes: (AppMenuItem & { visivel?: boolean })[] = [
     {
       label: "Home",
       items: [{ label: "Dashboard", icon: "pi pi-fw pi-home", to: "/" }],
@@ -56,14 +58,42 @@ const AppMenu = () => {
       ],
     },
     {
-      label: "Administrativo",
+      label: "Financeiro",
+      // Módulo em master ainda sem liberar aos usuários: remover para exibir.
+      visible: false,
+      visivel: podeAcessarFinanceiro(perfil),
       items: [
-        ...(perfil !== "viewer"
-          ? [{ label: "Usuários", icon: "pi pi-fw pi-users", to: "/usuarios" }]
-          : []),
+        { label: "Painel", icon: "pi pi-fw pi-wallet", to: "/financeiro" },
+        {
+          label: "Lançamentos",
+          icon: "pi pi-fw pi-arrow-right-arrow-left",
+          to: "/financeiro/lancamentos",
+        },
+        {
+          label: "Categorias Financeiras",
+          icon: "pi pi-fw pi-tags",
+          to: "/financeiro/categorias",
+        },
+        { label: "Contas", icon: "pi pi-fw pi-building-columns", to: "/financeiro/contas" },
+      ],
+    },
+    {
+      label: "Administrativo",
+      visivel: ehAdmin(perfil),
+      items: [{ label: "Usuários", icon: "pi pi-fw pi-users", to: "/usuarios" }],
+    },
+    {
+      label: "Configurações",
+      items: [
+        {
+          label: "Aparência",
+          icon: "pi pi-fw pi-palette",
+          command: () => setLayoutState((prev) => ({ ...prev, aparenciaVisivel: true })),
+        },
       ],
     },
   ];
+  const model = secoes.filter(({ visivel = true }) => visivel);
 
   return (
     <MenuProvider>
@@ -75,12 +105,6 @@ const AppMenu = () => {
             <li className="menu-separator"></li>
           );
         })}
-
-        <Link
-          href="https://blocks.primereact.org"
-          target="_blank"
-          style={{ cursor: "pointer" }}
-        ></Link>
       </ul>
     </MenuProvider>
   );

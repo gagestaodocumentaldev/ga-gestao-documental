@@ -4,20 +4,27 @@ import Link from "next/link";
 import { usePathname, useSearchParams } from "next/navigation";
 import { Ripple } from "primereact/ripple";
 import { classNames } from "primereact/utils";
-import React, { useContext, useEffect } from "react";
+import React, { useContext, useEffect, useRef } from "react";
 import { CSSTransition } from "react-transition-group";
 import { MenuContext } from "./context/menucontext";
+import { LayoutContext } from "./context/layoutcontext";
 import { AppMenuItemProps } from "@/types/layout";
 
 const AppMenuitem = (props: AppMenuItemProps) => {
   const pathname = usePathname();
   const searchParams = useSearchParams();
   const { activeMenu, setActiveMenu } = useContext(MenuContext);
+  const { navegandoPara, iniciarNavegacao } = useContext(LayoutContext);
+  // Sem `nodeRef` o CSSTransition usa `findDOMNode`, que o React 19 removeu.
+  const subMenuRef = useRef<HTMLUListElement>(null);
   const item = props.item;
   const key = props.parentKey
     ? props.parentKey + "-" + props.index
     : String(props.index);
-  const isActiveRoute = item!.to && pathname === item!.to;
+  const isCurrentRoute = Boolean(item!.to && pathname === item!.to);
+  const isPendingRoute = Boolean(item!.to && navegandoPara === item!.to && !isCurrentRoute);
+  // Durante a navegação só o destino fica marcado, não a tela que está saindo.
+  const isActiveRoute = isCurrentRoute && (!navegandoPara || navegandoPara === item!.to);
   const active = activeMenu === key || activeMenu.startsWith(key + "-");
   const onRouteChange = (url: string) => {
     if (item!.to && item!.to === url) {
@@ -46,7 +53,10 @@ const AppMenuitem = (props: AppMenuItemProps) => {
 
     // toggle active state
     if (item!.items) setActiveMenu(active ? (props.parentKey as string) : key);
-    else setActiveMenu(key);
+    else {
+      setActiveMenu(key);
+      if (item!.to && item!.to !== pathname) iniciarNavegacao(item!.to);
+    }
   };
 
   const subMenu = item!.items && item!.visible !== false && (
@@ -55,8 +65,9 @@ const AppMenuitem = (props: AppMenuItemProps) => {
       classNames="layout-submenu"
       in={props.root ? true : active}
       key={item!.label}
+      nodeRef={subMenuRef}
     >
-      <ul>
+      <ul ref={subMenuRef}>
         {item!.items.map((child, i) => {
           return (
             <AppMenuitem
@@ -107,10 +118,16 @@ const AppMenuitem = (props: AppMenuItemProps) => {
           onClick={(e) => itemClick(e)}
           className={classNames(item!.class, "p-ripple", {
             "active-route": isActiveRoute,
+            "pending-route": isPendingRoute,
           })}
           tabIndex={0}
         >
-          <i className={classNames("layout-menuitem-icon", item!.icon)}></i>
+          <i
+            className={classNames(
+              "layout-menuitem-icon",
+              isPendingRoute ? "pi pi-spin pi-spinner" : item!.icon,
+            )}
+          ></i>
           <span className="layout-menuitem-text">{item!.label}</span>
           {item!.items && (
             <i className="pi pi-fw pi-angle-down layout-submenu-toggler"></i>

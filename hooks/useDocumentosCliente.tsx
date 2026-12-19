@@ -5,16 +5,13 @@ import { useForm } from "react-hook-form";
 import { FileUpload } from "primereact/fileupload";
 import { Toast } from "primereact/toast";
 
-import {
-  atualizarCliente,
-  pesquisarClientePorId,
-} from "@/services/cliente-service";
+import { atualizarCliente } from "@/services/cliente-service";
 import {
   atualizarDocumento,
   criarDocumento,
   deletarArquivoDocumento,
   deletarDocumento,
-  pesquisarDocumentos,
+  pesquisarDadosDocumentosCliente,
   uploadArquivoDocumento,
 } from "@/services/documento-service";
 import { pesquisarTiposDocumentosDisponiveis } from "@/services/tipodocumento-service";
@@ -40,7 +37,7 @@ const documentoVazio: DocumentoForm = {
 export function useDocumentosCliente(clienteId: string) {
   const toast = useRef<Toast>(null);
   const fileUploadRef = useRef<FileUpload>(null);
-  const [documentos, setDocumentos] = useState<Documento[]>([]);
+  const [documentos, setDocumentos] = useState<Documento[]>();
   const [tipos, setTipos] = useState<TipoDocumento[]>([]);
   const [tiposDisponiveis, setTiposDisponiveis] = useState<TipoDocumento[]>([]);
   const [dialogFormAberto, setDialogFormAberto] = useState(false);
@@ -58,49 +55,36 @@ export function useDocumentosCliente(clienteId: string) {
   const [observacoesOriginal, setObservacoesOriginal] = useState("");
   const [salvandoObservacoes, setSalvandoObservacoes] = useState(false);
 
-  const {
-    control,
-    handleSubmit,
-    reset,
-    formState: { errors },
-  } = useForm<DocumentoForm>({ defaultValues: documentoVazio });
+  const { control, handleSubmit, reset } = useForm<DocumentoForm>({
+    defaultValues: documentoVazio,
+  });
 
-  const recarregarTiposDisponiveis = () =>
-    pesquisarTiposDocumentosDisponiveis(clienteId)
-      .then(setTiposDisponiveis)
-      .catch(console.error);
-
-  const recarregar = () => {
-    pesquisarDocumentos(undefined, clienteId, true)
-      .then(setDocumentos)
-      .catch(console.error);
-    recarregarTiposDisponiveis();
-  };
-
-  useEffect(() => {
-    recarregar();
-  }, [clienteId]);
-
-  useEffect(() => {
-    pesquisarClientePorId(clienteId)
-      .then((cliente) => {
-        const valor = cliente.observacoes ?? "";
-        setObservacoes(valor);
-        setObservacoesOriginal(valor);
+  // Uma chamada traz documentos, tipos ainda sem documento e observações. As observações
+  // só entram na abertura, para não apagar o que está sendo digitado.
+  const carregar = (incluirObservacoes: boolean) =>
+    pesquisarDadosDocumentosCliente(clienteId)
+      .then(({ documentos, tiposDisponiveis, cliente }) => {
+        setDocumentos(documentos);
+        setTiposDisponiveis(tiposDisponiveis);
+        if (incluirObservacoes) {
+          setObservacoes(cliente.observacoes ?? "");
+          setObservacoesOriginal(cliente.observacoes ?? "");
+        }
       })
       .catch(console.error);
+
+  const recarregar = () => carregar(false);
+
+  useEffect(() => {
+    carregar(true);
   }, [clienteId]);
 
-  const abrirNovo = () => {
-    reset(documentoVazio);
+  const abrirNovo = (tipoId = "") => {
+    reset({ ...documentoVazio, tipo: tipoId });
     setDocIdEditando("");
     setArquivoAtual(null);
     setPendingFile(null);
-    setLoadingTipos(true);
-    pesquisarTiposDocumentosDisponiveis(clienteId)
-      .then(setTipos)
-      .catch(console.error)
-      .finally(() => setLoadingTipos(false));
+    setTipos(tiposDisponiveis);
     setDialogFormAberto(true);
   };
 
@@ -288,12 +272,11 @@ export function useDocumentosCliente(clienteId: string) {
     removendoArquivo,
     uploadando,
     loadingTipos,
-    pendingFile,
     setPendingFile,
     arquivoAtual,
+    editando: !!docIdEditando,
     control,
     handleSubmit,
-    errors,
     observacoes,
     setObservacoes,
     salvandoObservacoes,

@@ -1,0 +1,36 @@
+// Proporções da logo original: texto a ~55% da altura do ícone, espaço a ~21%.
+.logo {
+    display: inline-flex;
+    align-items: center;
+    gap: calc(var(--logo-tamanho) * 0.21);
+    user-select: none;
+}
+
+.icone {
+    width: var(--logo-tamanho);
+    height: var(--logo-tamanho);
+    flex-shrink: 0;
+}
+
+.texto {
+    font-size: calc(var(--logo-tamanho) * 0.55);
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    line-height: 1;
+    text-transform: uppercase;
+    white-space: nowrap;
+    // Folga para o recorte do degradê não cortar acentos e a cedilha.
+    padding-block: 0.08em;
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+}
+
+// As variáveis vêm do tema (styles/themes/_brand/_palettes.scss).
+.tema .texto {
+    background-image: var(--ga-logo-texto);
+}
+
+.marca .texto {
+    background-image: var(--ga-logo-texto-marca);
+}

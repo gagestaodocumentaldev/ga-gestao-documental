@@ -2,7 +2,7 @@
 
 import { ReactNode } from "react";
 import { Button } from "primereact/button";
-import { Dialog } from "primereact/dialog";
+import Dialog from "@/components/dialog";
 
 interface CrudDialogProps {
   visible: boolean;

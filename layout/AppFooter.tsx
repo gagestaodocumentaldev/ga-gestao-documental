@@ -1,19 +1,10 @@
-/* eslint-disable @next/next/no-img-element */
-
-import Image from "next/image";
+import LogoGa from "@/components/logoGa";
 
 const AppFooter = () => {
   return (
-    <div className="layout-footer">
-      <Image
-        src="/assets/image_login.jpg"
-        alt="Logo"
-        width={20}
-        height={20}
-        priority
-        className="mr-2"
-      />
-      <span className="font-medium ml-2">GA Soluções Empresariais</span>
+    <div className="layout-footer gap-3">
+      <LogoGa tamanho={24} />
+      <span className="text-color-secondary text-sm">v{process.env.NEXT_PUBLIC_VERSAO_APP}</span>
     </div>
   );
 };

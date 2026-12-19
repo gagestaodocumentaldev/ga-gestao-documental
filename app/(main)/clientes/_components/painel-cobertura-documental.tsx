@@ -1,8 +1,7 @@
 "use client";
 
 import { Button } from "primereact/button";
-import { Panel } from "primereact/panel";
-import { Tag } from "primereact/tag";
+import { ProgressBar } from "primereact/progressbar";
 import { Toast } from "primereact/toast";
 import { useRef, useState } from "react";
 
@@ -12,13 +11,16 @@ import { TipoDocumento } from "@/types/entidades-banco/tipoDocumento";
 interface Props {
   documentos: Documento[];
   tiposDisponiveis: TipoDocumento[];
+  /** Abre o cadastro de documento já com o tipo faltante escolhido. */
+  onAdicionar: (tipoId: string) => void;
 }
 
-const LIMIT = 10;
+const LIMIT = 12;
 
 export default function PainelCoberturaDocumental({
   documentos,
   tiposDisponiveis,
+  onAdicionar,
 }: Props) {
   const [expandido, setExpandido] = useState(false);
   const toast = useRef<Toast>(null);
@@ -80,92 +82,77 @@ export default function PainelCoberturaDocumental({
     }
   }
 
-  const tiposPreenchidos = documentos
-    .map((d) => d.tipo)
-    .filter((t): t is TipoDocumento => !!t);
-
-  const preenchidosVisiveis = expandido
-    ? tiposPreenchidos
-    : tiposPreenchidos.slice(0, LIMIT);
-  const faltandoVisiveis = expandido
-    ? tiposDisponiveis
-    : tiposDisponiveis.slice(0, LIMIT);
-  const totalOculto =
-    Math.max(0, tiposPreenchidos.length - LIMIT) +
-    Math.max(0, tiposDisponiveis.length - LIMIT);
-  const temMais = totalOculto > 0;
+  const tiposPreenchidos = [
+    ...new Map(
+      documentos.flatMap((d) => (d.tipo ? [[d.tipo.id, d.tipo] as const] : [])),
+    ).values(),
+  ];
+  const totalExigidos = tiposPreenchidos.length + tiposDisponiveis.length;
+  const percentual = totalExigidos ? Math.round((tiposPreenchidos.length / totalExigidos) * 100) : 0;
+  const faltandoVisiveis = expandido ? tiposDisponiveis : tiposDisponiveis.slice(0, LIMIT);
+  const totalOculto = Math.max(0, tiposDisponiveis.length - LIMIT);
 
   return (
-    <>
+    <section className="border-1 surface-border border-round-lg p-3 mb-4">
       <Toast ref={toast} />
-      <Panel
-        headerTemplate={(options) => (
-          <div className={options.className}>
-            <span className={options.titleClassName}>Cobertura Documental</span>
-            <div className="flex align-items-center gap-2 ml-auto">
+      <div className="flex flex-column md:flex-row md:align-items-center justify-content-between gap-3">
+        <div className="flex-1">
+          <div className="flex align-items-baseline gap-2 mb-2">
+            <span className="text-lg font-semibold">Cobertura documental</span>
+            <span className="text-sm text-color-secondary">
+              {tiposPreenchidos.length} de {totalExigidos} tipos com documento
+            </span>
+          </div>
+          <ProgressBar value={percentual} showValue={false} style={{ height: "6px" }} />
+        </div>
+        <Button
+          icon="pi pi-copy"
+          label="Copiar pendências"
+          size="small"
+          outlined
+          severity="secondary"
+          type="button"
+          onClick={copyAsPlain}
+        />
+      </div>
+
+      {tiposDisponiveis.length === 0 ? (
+        <p className="texto-success text-sm mt-3 mb-0">
+          <i className="pi pi-check-circle mr-2" />
+          Todos os tipos exigidos têm documento cadastrado.
+        </p>
+      ) : (
+        <div className="mt-3">
+          <span className="block text-sm font-semibold mb-2">
+            Faltando ({tiposDisponiveis.length}) · clique para cadastrar
+          </span>
+          <div className="flex flex-wrap gap-2">
+            {faltandoVisiveis.map((t) => (
               <Button
-                icon="pi pi-copy"
-                label="Copiar"
+                key={t.id}
+                label={t.descricao}
+                icon="pi pi-plus"
                 size="small"
-                text
+                outlined
                 severity="secondary"
                 type="button"
-                onClick={copyAsPlain}
-                style={{ background: "#f0f0f0" }}
-              />
-              {options.togglerElement}
-            </div>
-          </div>
-        )}
-        toggleable
-        className="mb-3"
-      >
-      <div className="grid">
-        <div className="col-6">
-          <span className="font-bold text-sm">
-            Preenchidos ({tiposPreenchidos.length})
-          </span>
-          <div className="flex flex-wrap gap-1 mt-2">
-            {preenchidosVisiveis.map((t) => (
-              <Tag key={t.id} value={t.descricao} severity="success" />
-            ))}
-            {tiposPreenchidos.length === 0 && (
-              <span className="text-color-secondary text-sm">Nenhum</span>
-            )}
-          </div>
-        </div>
-        <div className="col-6">
-          <span className="font-bold text-sm">
-            Faltandos ({tiposDisponiveis.length})
-          </span>
-          <div className="flex flex-wrap gap-1 mt-2">
-            {faltandoVisiveis.map((t) => (
-              <Tag
-                key={t.id}
-                value={t.descricao}
-                style={{ background: "#808080" }}
+                onClick={() => onAdicionar(t.id)}
               />
             ))}
-            {tiposDisponiveis.length === 0 && (
-              <span className="text-color-secondary text-sm">Nenhum</span>
+            {totalOculto > 0 && (
+              <Button
+                label={expandido ? "Ver menos" : `+${totalOculto} tipos`}
+                icon={expandido ? "pi pi-chevron-up" : "pi pi-chevron-down"}
+                iconPos="right"
+                size="small"
+                link
+                type="button"
+                onClick={() => setExpandido((p) => !p)}
+              />
             )}
           </div>
-        </div>
-      </div>
-      {temMais && (
-        <div className="mt-2">
-          <Button
-            label={expandido ? "Ver menos" : `Ver mais +${totalOculto} tipos`}
-            link
-            icon={expandido ? "pi pi-chevron-up" : "pi pi-chevron-down"}
-            iconPos="right"
-            type="button"
-            onClick={() => setExpandido((p) => !p)}
-            className="p-0 text-sm"
-          />
         </div>
       )}
-      </Panel>
-    </>
+    </section>
   );
 }

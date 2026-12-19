@@ -1,18 +1,25 @@
-/* eslint-disable @next/next/no-img-element */
-
 import Link from "next/link";
 import { classNames } from "primereact/utils";
 import { forwardRef, useContext, useImperativeHandle, useRef } from "react";
 import { LayoutContext } from "./context/layoutcontext";
-import Image from "next/image";
+import LogoGa from "@/components/logoGa";
 import { AppTopbarRef } from "@/types/layout";
 import { Menu } from "primereact/menu";
 import { logout } from "@/app/(auth)/login/auth/actions";
 import { useUser } from "./context/usercontext";
+import { MODO_ESCURO, modosDaTonalidade, tonalidadeDoTema } from "@/utils/temaUtil";
 
 const AppTopbar = forwardRef<AppTopbarRef>((props, ref) => {
-  const { layoutConfig, layoutState, onMenuToggle, showProfileSidebar } =
-    useContext(LayoutContext);
+  const {
+    layoutConfig,
+    layoutState,
+    onMenuToggle,
+    showProfileSidebar,
+    alternarTema,
+  } = useContext(LayoutContext);
+  const temModoEscuro = modosDaTonalidade(tonalidadeDoTema(layoutConfig.theme)).length > 1;
+  const temaEscuro = layoutConfig.colorScheme === MODO_ESCURO;
+  const rotuloTema = temaEscuro ? "Tema claro" : "Tema escuro";
   const menubuttonRef = useRef(null);
   const topbarmenuRef = useRef(null);
   const topbarmenubuttonRef = useRef(null);
@@ -36,18 +43,8 @@ const AppTopbar = forwardRef<AppTopbarRef>((props, ref) => {
 
   return (
     <div className="layout-topbar">
-      <Link href="/" className="layout-topbar-logo">
-        <Image
-          src="/assets/image_login.jpg"
-          alt="Logo"
-          width={35}
-          height={35}
-          priority
-          className="mr-2"
-        />
-        <span className="text-xl font-small ml-2">
-          GA Soluções Empresariais
-        </span>
+      <Link href="/" className="layout-topbar-logo" aria-label="GA Soluções, ir para o início">
+        <LogoGa tamanho={38} />
       </Link>
 
       <button
@@ -75,6 +72,18 @@ const AppTopbar = forwardRef<AppTopbarRef>((props, ref) => {
           "layout-topbar-menu-mobile-active": layoutState.profileSidebarVisible,
         })}
       >
+        {temModoEscuro && (
+          <button
+            type="button"
+            className="p-link layout-topbar-button"
+            onClick={alternarTema}
+            aria-label={`Ativar ${rotuloTema.toLowerCase()}`}
+            title={`Ativar ${rotuloTema.toLowerCase()}`}
+          >
+            <i className={temaEscuro ? "pi pi-sun" : "pi pi-moon"}></i>
+            <span>{rotuloTema}</span>
+          </button>
+        )}
         <button
           type="button"
           className="p-link layout-topbar-button layout-topbar-profile-button"

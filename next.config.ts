@@ -1,6 +1,10 @@
 import type { NextConfig } from "next";
+import { version } from "./package.json";
 
 const nextConfig: NextConfig = {
+  env: {
+    NEXT_PUBLIC_VERSAO_APP: version,
+  },
   experimental: {
     serverActions: {
       bodySizeLimit: "100mb",

@@ -1,21 +1,11 @@
+import { TipoDocumento } from "@/types/entidades-banco/tipoDocumento";
+import { Categoria } from "@/types/entidades-banco/categoria";
+import { requisitar } from "@/services/api";
 import { Client } from "@/types/entidades-banco/client";
 
 export interface ClienteForm extends Client {
   categoria_id: string;
   tiposDocumentosIds: string[];
-}
-
-export async function pesquisarClientes(): Promise<ClienteForm[]> {
-  const res = await fetch("/api/clientes");
-  if (!res.ok) throw new Error("Erro ao buscar clientes");
-  const data = await res.json();
-  return data.clientes ?? [];
-}
-
-export async function pesquisarClientePorId(id: string): Promise<ClienteForm> {
-  const res = await fetch(`/api/clientes/${id}`);
-  if (!res.ok) throw new Error("Erro ao buscar cliente");
-  return res.json();
 }
 
 export async function criarCliente(cliente: Partial<ClienteForm>): Promise<ClienteForm> {
@@ -54,3 +44,12 @@ export async function deletarCliente(id: string): Promise<void> {
     throw new Error(err.error || "Erro ao excluir cliente");
   }
 }
+export interface DadosClientes {
+  clientes: ClienteForm[];
+  categorias: Categoria[];
+  tiposDocumentos: TipoDocumento[];
+}
+
+/** Tela de clientes numa chamada: lista + cadastros do formulário. */
+export const pesquisarDadosClientes = () =>
+  requisitar<DadosClientes>("/api/clientes/dados", "Erro ao buscar clientes");

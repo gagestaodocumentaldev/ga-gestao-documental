@@ -6,9 +6,10 @@ import DialogDocumentosCliente from "@/app/(main)/clientes/_components/dialog-do
 import { formatDate } from "@/utils/dateUtil";
 import { statusBodyTemplate } from "@/app/(main)/_components/dashboard/tabela-dashboard/document-status-template";
 import { Documento } from "@/types/entidades-banco/documento";
+import ValorOuTraco from "@/components/valorOuTraco";
 
 interface TabelaDashboardProps {
-  documentos: Documento[];
+  documentos: Documento[] | undefined;
   titulo: string;
 }
 
@@ -36,10 +37,9 @@ export default function TabelaDashboard({
           {
             field: "numero",
             header: "Documento",
-            body: (documento: Documento) =>
-              documento.numero || (
-                <span className="text-color-secondary">—</span>
-              ),
+            body: (documento: Documento) => (
+              <ValorOuTraco valor={documento.numero} />
+            ),
           },
           {
             field: "tipo.descricao",

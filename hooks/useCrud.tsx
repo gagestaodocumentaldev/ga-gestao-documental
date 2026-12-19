@@ -44,6 +44,7 @@ export function useCrud<T extends { id: number | string }>(
     control,
     handleSubmit,
     reset,
+    setValue,
     formState: { errors },
   } = useForm<T>({
     defaultValues: itemVazio as DefaultValues<T>,
@@ -167,8 +168,10 @@ export function useCrud<T extends { id: number | string }>(
 
   return {
     items,
+    recarregar: buscar,
     control,
     handleSubmit,
+    setValue,
     errors,
     itemSelecionado,
     salvando,

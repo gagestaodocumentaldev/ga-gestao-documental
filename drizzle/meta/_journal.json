@@ -1,0 +1,62 @@
+{
+  "version": "7",
+  "dialect": "postgresql",
+  "entries": [
+    {
+      "idx": 0,
+      "version": "7",
+      "when": 1797559427875,
+      "tag": "0000_funcoes",
+      "breakpoints": true
+    },
+    {
+      "idx": 1,
+      "version": "7",
+      "when": 1797559448445,
+      "tag": "0001_base_ga",
+      "breakpoints": true
+    },
+    {
+      "idx": 2,
+      "version": "7",
+      "when": 1797559448946,
+      "tag": "0002_gatilhos",
+      "breakpoints": true
+    },
+    {
+      "idx": 3,
+      "version": "7",
+      "when": 1797559449543,
+      "tag": "0003_dados_iniciais",
+      "breakpoints": true
+    },
+    {
+      "idx": 4,
+      "version": "7",
+      "when": 1797561052352,
+      "tag": "0004_funcao_financeiro",
+      "breakpoints": true
+    },
+    {
+      "idx": 5,
+      "version": "7",
+      "when": 1797561094479,
+      "tag": "0005_financeiro",
+      "breakpoints": true
+    },
+    {
+      "idx": 6,
+      "version": "7",
+      "when": 1797561102097,
+      "tag": "0006_gatilho_e_categorias_financeiro",
+      "breakpoints": true
+    },
+    {
+      "idx": 7,
+      "version": "7",
+      "when": 1797596873387,
+      "tag": "0007_renomeia_cnpj_para_cpf_cnpj",
+      "breakpoints": true
+    }
+  ]
+}

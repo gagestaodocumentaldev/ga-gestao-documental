@@ -1,0 +1,1529 @@
+{
+  "id": "642cb96c-c179-4e2b-9fae-2d606625c65f",
+  "prevId": "00b7a262-36ec-4898-9df1-bd41f3033b2f",
+  "version": "7",
+  "dialect": "postgresql",
+  "tables": {
+    "public.categorias": {
+      "name": "categorias",
+      "schema": "",
+      "columns": {
+        "id": {
+          "name": "id",
+          "type": "uuid",
+          "primaryKey": true,
+          "notNull": true,
+          "default": "gen_random_uuid()"
+        },
+        "descricao": {
+          "name": "descricao",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "created_at": {
+          "name": "created_at",
+          "type": "timestamp with time zone",
+          "primaryKey": false,
+          "notNull": true,
+          "default": "timezone('utc'::text, now())"
+        }
+      },
+      "indexes": {},
+      "foreignKeys": {},
+      "compositePrimaryKeys": {},
+      "uniqueConstraints": {},
+      "policies": {
+        "Permitir leitura para usuários autenticados": {
+          "name": "Permitir leitura para usuários autenticados",
+          "as": "PERMISSIVE",
+          "for": "SELECT",
+          "to": [
+            "authenticated"
+          ],
+          "using": "true"
+        },
+        "Permitir inserção para usuários autenticados": {
+          "name": "Permitir inserção para usuários autenticados",
+          "as": "PERMISSIVE",
+          "for": "INSERT",
+          "to": [
+            "authenticated"
+          ],
+          "withCheck": "true"
+        },
+        "Permitir atualização para usuários autenticados": {
+          "name": "Permitir atualização para usuários autenticados",
+          "as": "PERMISSIVE",
+          "for": "UPDATE",
+          "to": [
+            "authenticated"
+          ],
+          "using": "true"
+        },
+        "Permitir exclusão para usuários autenticados": {
+          "name": "Permitir exclusão para usuários autenticados",
+          "as": "PERMISSIVE",
+          "for": "DELETE",
+          "to": [
+            "authenticated"
+          ],
+          "using": "true"
+        }
+      },
+      "checkConstraints": {},
+      "isRLSEnabled": true
+    },
+    "public.clientes_fases": {
+      "name": "clientes_fases",
+      "schema": "",
+      "columns": {
+        "client_id": {
+          "name": "client_id",
+          "type": "uuid",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "fase_id": {
+          "name": "fase_id",
+          "type": "uuid",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "concluido": {
+          "name": "concluido",
+          "type": "boolean",
+          "primaryKey": false,
+          "notNull": true,
+          "default": false
+        },
+        "concluido_em": {
+          "name": "concluido_em",
+          "type": "timestamp with time zone",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "created_at": {
+          "name": "created_at",
+          "type": "timestamp with time zone",
+          "primaryKey": false,
+          "notNull": true,
+          "default": "timezone('utc'::text, now())"
+        }
+      },
+      "indexes": {},
+      "foreignKeys": {
+        "clientes_fases_client_id_fkey": {
+          "name": "clientes_fases_client_id_fkey",
+          "tableFrom": "clientes_fases",
+          "tableTo": "clients",
+          "columnsFrom": [
+            "client_id"
+          ],
+          "columnsTo": [
+            "id"
+          ],
+          "onDelete": "cascade",
+          "onUpdate": "no action"
+        },
+        "clientes_fases_fase_id_fkey": {
+          "name": "clientes_fases_fase_id_fkey",
+          "tableFrom": "clientes_fases",
+          "tableTo": "fases",
+          "columnsFrom": [
+            "fase_id"
+          ],
+          "columnsTo": [
+            "id"
+          ],
+          "onDelete": "cascade",
+          "onUpdate": "no action"
+        }
+      },
+      "compositePrimaryKeys": {
+        "clientes_fases_pkey": {
+          "name": "clientes_fases_pkey",
+          "columns": [
+            "client_id",
+            "fase_id"
+          ]
+        }
+      },
+      "uniqueConstraints": {},
+      "policies": {
+        "Usuários autenticados podem visualizar clientes_fases": {
+          "name": "Usuários autenticados podem visualizar clientes_fases",
+          "as": "PERMISSIVE",
+          "for": "SELECT",
+          "to": [
+            "authenticated"
+          ],
+          "using": "true"
+        },
+        "Usuários autenticados podem inserir clientes_fases": {
+          "name": "Usuários autenticados podem inserir clientes_fases",
+          "as": "PERMISSIVE",
+          "for": "INSERT",
+          "to": [
+            "authenticated"
+          ],
+          "withCheck": "true"
+        },
+        "Usuários autenticados podem atualizar clientes_fases": {
+          "name": "Usuários autenticados podem atualizar clientes_fases",
+          "as": "PERMISSIVE",
+          "for": "UPDATE",
+          "to": [
+            "authenticated"
+          ],
+          "using": "true",
+          "withCheck": "true"
+        },
+        "Usuários autenticados podem excluir clientes_fases": {
+          "name": "Usuários autenticados podem excluir clientes_fases",
+          "as": "PERMISSIVE",
+          "for": "DELETE",
+          "to": [
+            "authenticated"
+          ],
+          "using": "true"
+        }
+      },
+      "checkConstraints": {},
+      "isRLSEnabled": true
+    },
+    "public.clientes_tipos_documentos": {
+      "name": "clientes_tipos_documentos",
+      "schema": "",
+      "columns": {
+        "client_id": {
+          "name": "client_id",
+          "type": "uuid",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "tipo_documento_id": {
+          "name": "tipo_documento_id",
+          "type": "uuid",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "created_at": {
+          "name": "created_at",
+          "type": "timestamp with time zone",
+          "primaryKey": false,
+          "notNull": true,
+          "default": "now()"
+        }
+      },
+      "indexes": {},
+      "foreignKeys": {
+        "clientes_tipos_documentos_client_id_fkey": {
+          "name": "clientes_tipos_documentos_client_id_fkey",
+          "tableFrom": "clientes_tipos_documentos",
+          "tableTo": "clients",
+          "columnsFrom": [
+            "client_id"
+          ],
+          "columnsTo": [
+            "id"
+          ],
+          "onDelete": "cascade",
+          "onUpdate": "no action"
+        },
+        "clientes_tipos_documentos_tipo_documento_id_fkey": {
+          "name": "clientes_tipos_documentos_tipo_documento_id_fkey",
+          "tableFrom": "clientes_tipos_documentos",
+          "tableTo": "tipos_documentos",
+          "columnsFrom": [
+            "tipo_documento_id"
+          ],
+          "columnsTo": [
+            "id"
+          ],
+          "onDelete": "cascade",
+          "onUpdate": "no action"
+        }
+      },
+      "compositePrimaryKeys": {
+        "clientes_tipos_documentos_pkey": {
+          "name": "clientes_tipos_documentos_pkey",
+          "columns": [
+            "client_id",
+            "tipo_documento_id"
+          ]
+        }
+      },
+      "uniqueConstraints": {},
+      "policies": {
+        "Usuários autenticados podem visualizar": {
+          "name": "Usuários autenticados podem visualizar",
+          "as": "PERMISSIVE",
+          "for": "SELECT",
+          "to": [
+            "authenticated"
+          ],
+          "using": "true"
+        },
+        "Usuários autenticados podem inserir": {
+          "name": "Usuários autenticados podem inserir",
+          "as": "PERMISSIVE",
+          "for": "INSERT",
+          "to": [
+            "authenticated"
+          ],
+          "withCheck": "true"
+        },
+        "Usuários autenticados podem atualizar": {
+          "name": "Usuários autenticados podem atualizar",
+          "as": "PERMISSIVE",
+          "for": "UPDATE",
+          "to": [
+            "authenticated"
+          ],
+          "using": "true",
+          "withCheck": "true"
+        },
+        "Usuários autenticados podem excluir": {
+          "name": "Usuários autenticados podem excluir",
+          "as": "PERMISSIVE",
+          "for": "DELETE",
+          "to": [
+            "authenticated"
+          ],
+          "using": "true"
+        }
+      },
+      "checkConstraints": {},
+      "isRLSEnabled": true
+    },
+    "public.clients": {
+      "name": "clients",
+      "schema": "",
+      "columns": {
+        "id": {
+          "name": "id",
+          "type": "uuid",
+          "primaryKey": true,
+          "notNull": true,
+          "default": "gen_random_uuid()"
+        },
+        "nome": {
+          "name": "nome",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "cnpj": {
+          "name": "cnpj",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "telefone": {
+          "name": "telefone",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "created_at": {
+          "name": "created_at",
+          "type": "timestamp with time zone",
+          "primaryKey": false,
+          "notNull": false,
+          "default": "now()"
+        },
+        "updated_at": {
+          "name": "updated_at",
+          "type": "timestamp with time zone",
+          "primaryKey": false,
+          "notNull": false,
+          "default": "now()"
+        },
+        "drive_folder_id": {
+          "name": "drive_folder_id",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "categoria_id": {
+          "name": "categoria_id",
+          "type": "uuid",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "observacoes": {
+          "name": "observacoes",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": false
+        }
+      },
+      "indexes": {},
+      "foreignKeys": {
+        "clients_categoria_id_fkey": {
+          "name": "clients_categoria_id_fkey",
+          "tableFrom": "clients",
+          "tableTo": "categorias",
+          "columnsFrom": [
+            "categoria_id"
+          ],
+          "columnsTo": [
+            "id"
+          ],
+          "onDelete": "no action",
+          "onUpdate": "no action"
+        }
+      },
+      "compositePrimaryKeys": {},
+      "uniqueConstraints": {
+        "clients_cnpj_key": {
+          "name": "clients_cnpj_key",
+          "nullsNotDistinct": false,
+          "columns": [
+            "cnpj"
+          ]
+        }
+      },
+      "policies": {
+        "authenticated users can select clients": {
+          "name": "authenticated users can select clients",
+          "as": "PERMISSIVE",
+          "for": "SELECT",
+          "to": [
+            "authenticated"
+          ],
+          "using": "true"
+        },
+        "authenticated users can insert clients": {
+          "name": "authenticated users can insert clients",
+          "as": "PERMISSIVE",
+          "for": "INSERT",
+          "to": [
+            "authenticated"
+          ],
+          "withCheck": "true"
+        },
+        "authenticated users can update clients": {
+          "name": "authenticated users can update clients",
+          "as": "PERMISSIVE",
+          "for": "UPDATE",
+          "to": [
+            "authenticated"
+          ],
+          "using": "true"
+        },
+        "authenticated users can delete clients": {
+          "name": "authenticated users can delete clients",
+          "as": "PERMISSIVE",
+          "for": "DELETE",
+          "to": [
+            "authenticated"
+          ],
+          "using": "true"
+        }
+      },
+      "checkConstraints": {},
+      "isRLSEnabled": true
+    },
+    "public.documents": {
+      "name": "documents",
+      "schema": "",
+      "columns": {
+        "id": {
+          "name": "id",
+          "type": "uuid",
+          "primaryKey": true,
+          "notNull": true,
+          "default": "gen_random_uuid()"
+        },
+        "client_id": {
+          "name": "client_id",
+          "type": "uuid",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "numero": {
+          "name": "numero",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "tipo": {
+          "name": "tipo",
+          "type": "uuid",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "data_emissao": {
+          "name": "data_emissao",
+          "type": "date",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "data_validade": {
+          "name": "data_validade",
+          "type": "date",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "created_at": {
+          "name": "created_at",
+          "type": "timestamp with time zone",
+          "primaryKey": false,
+          "notNull": false,
+          "default": "now()"
+        },
+        "updated_at": {
+          "name": "updated_at",
+          "type": "timestamp with time zone",
+          "primaryKey": false,
+          "notNull": false,
+          "default": "now()"
+        },
+        "file_url": {
+          "name": "file_url",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "file_name": {
+          "name": "file_name",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": false
+        }
+      },
+      "indexes": {},
+      "foreignKeys": {
+        "documents_client_id_fkey": {
+          "name": "documents_client_id_fkey",
+          "tableFrom": "documents",
+          "tableTo": "clients",
+          "columnsFrom": [
+            "client_id"
+          ],
+          "columnsTo": [
+            "id"
+          ],
+          "onDelete": "cascade",
+          "onUpdate": "no action"
+        },
+        "documents_tipo_fkey": {
+          "name": "documents_tipo_fkey",
+          "tableFrom": "documents",
+          "tableTo": "tipos_documentos",
+          "columnsFrom": [
+            "tipo"
+          ],
+          "columnsTo": [
+            "id"
+          ],
+          "onDelete": "set null",
+          "onUpdate": "no action"
+        }
+      },
+      "compositePrimaryKeys": {},
+      "uniqueConstraints": {},
+      "policies": {
+        "authenticated users can select documents": {
+          "name": "authenticated users can select documents",
+          "as": "PERMISSIVE",
+          "for": "SELECT",
+          "to": [
+            "authenticated"
+          ],
+          "using": "true"
+        },
+        "authenticated users can insert documents": {
+          "name": "authenticated users can insert documents",
+          "as": "PERMISSIVE",
+          "for": "INSERT",
+          "to": [
+            "authenticated"
+          ],
+          "withCheck": "true"
+        },
+        "authenticated users can update documents": {
+          "name": "authenticated users can update documents",
+          "as": "PERMISSIVE",
+          "for": "UPDATE",
+          "to": [
+            "authenticated"
+          ],
+          "using": "true"
+        },
+        "authenticated users can delete documents": {
+          "name": "authenticated users can delete documents",
+          "as": "PERMISSIVE",
+          "for": "DELETE",
+          "to": [
+            "authenticated"
+          ],
+          "using": "true"
+        }
+      },
+      "checkConstraints": {},
+      "isRLSEnabled": true
+    },
+    "public.familias_documentos": {
+      "name": "familias_documentos",
+      "schema": "",
+      "columns": {
+        "id": {
+          "name": "id",
+          "type": "uuid",
+          "primaryKey": false,
+          "notNull": true,
+          "default": "gen_random_uuid()"
+        },
+        "descricao": {
+          "name": "descricao",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "created_at": {
+          "name": "created_at",
+          "type": "timestamp with time zone",
+          "primaryKey": false,
+          "notNull": false,
+          "default": "now()"
+        }
+      },
+      "indexes": {},
+      "foreignKeys": {},
+      "compositePrimaryKeys": {
+        "familias_pop_pkey": {
+          "name": "familias_pop_pkey",
+          "columns": [
+            "id"
+          ]
+        }
+      },
+      "uniqueConstraints": {},
+      "policies": {
+        "authenticated users can select familias_documentos": {
+          "name": "authenticated users can select familias_documentos",
+          "as": "PERMISSIVE",
+          "for": "SELECT",
+          "to": [
+            "authenticated"
+          ],
+          "using": "true"
+        },
+        "authenticated users can insert familias_documentos": {
+          "name": "authenticated users can insert familias_documentos",
+          "as": "PERMISSIVE",
+          "for": "INSERT",
+          "to": [
+            "authenticated"
+          ],
+          "withCheck": "true"
+        },
+        "authenticated users can update familias_documentos": {
+          "name": "authenticated users can update familias_documentos",
+          "as": "PERMISSIVE",
+          "for": "UPDATE",
+          "to": [
+            "authenticated"
+          ],
+          "using": "true"
+        },
+        "authenticated users can delete familias_documentos": {
+          "name": "authenticated users can delete familias_documentos",
+          "as": "PERMISSIVE",
+          "for": "DELETE",
+          "to": [
+            "authenticated"
+          ],
+          "using": "true"
+        }
+      },
+      "checkConstraints": {},
+      "isRLSEnabled": true
+    },
+    "public.fases": {
+      "name": "fases",
+      "schema": "",
+      "columns": {
+        "id": {
+          "name": "id",
+          "type": "uuid",
+          "primaryKey": true,
+          "notNull": true,
+          "default": "gen_random_uuid()"
+        },
+        "descricao": {
+          "name": "descricao",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "consultoria": {
+          "name": "consultoria",
+          "type": "boolean",
+          "primaryKey": false,
+          "notNull": true,
+          "default": false
+        },
+        "treinamento": {
+          "name": "treinamento",
+          "type": "boolean",
+          "primaryKey": false,
+          "notNull": true,
+          "default": false
+        },
+        "created_at": {
+          "name": "created_at",
+          "type": "timestamp with time zone",
+          "primaryKey": false,
+          "notNull": true,
+          "default": "timezone('utc'::text, now())"
+        },
+        "updated_at": {
+          "name": "updated_at",
+          "type": "timestamp with time zone",
+          "primaryKey": false,
+          "notNull": true,
+          "default": "timezone('utc'::text, now())"
+        }
+      },
+      "indexes": {},
+      "foreignKeys": {},
+      "compositePrimaryKeys": {},
+      "uniqueConstraints": {},
+      "policies": {
+        "Usuários autenticados podem visualizar fases": {
+          "name": "Usuários autenticados podem visualizar fases",
+          "as": "PERMISSIVE",
+          "for": "SELECT",
+          "to": [
+            "authenticated"
+          ],
+          "using": "true"
+        },
+        "Usuários autenticados podem inserir fases": {
+          "name": "Usuários autenticados podem inserir fases",
+          "as": "PERMISSIVE",
+          "for": "INSERT",
+          "to": [
+            "authenticated"
+          ],
+          "withCheck": "true"
+        },
+        "Usuários autenticados podem atualizar fases": {
+          "name": "Usuários autenticados podem atualizar fases",
+          "as": "PERMISSIVE",
+          "for": "UPDATE",
+          "to": [
+            "authenticated"
+          ],
+          "using": "true",
+          "withCheck": "true"
+        },
+        "Usuários autenticados podem excluir fases": {
+          "name": "Usuários autenticados podem excluir fases",
+          "as": "PERMISSIVE",
+          "for": "DELETE",
+          "to": [
+            "authenticated"
+          ],
+          "using": "true"
+        }
+      },
+      "checkConstraints": {
+        "fases_consultoria_ou_treinamento": {
+          "name": "fases_consultoria_ou_treinamento",
+          "value": "(consultoria = true) OR (treinamento = true)"
+        }
+      },
+      "isRLSEnabled": true
+    },
+    "public.profiles": {
+      "name": "profiles",
+      "schema": "",
+      "columns": {
+        "id": {
+          "name": "id",
+          "type": "uuid",
+          "primaryKey": true,
+          "notNull": true
+        },
+        "perfil": {
+          "name": "perfil",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "created_at": {
+          "name": "created_at",
+          "type": "timestamp with time zone",
+          "primaryKey": false,
+          "notNull": true,
+          "default": "now()"
+        },
+        "nome": {
+          "name": "nome",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": false
+        }
+      },
+      "indexes": {},
+      "foreignKeys": {
+        "profiles_id_fkey": {
+          "name": "profiles_id_fkey",
+          "tableFrom": "profiles",
+          "tableTo": "users",
+          "schemaTo": "auth",
+          "columnsFrom": [
+            "id"
+          ],
+          "columnsTo": [
+            "id"
+          ],
+          "onDelete": "cascade",
+          "onUpdate": "no action"
+        }
+      },
+      "compositePrimaryKeys": {},
+      "uniqueConstraints": {},
+      "policies": {
+        "Visualização de perfis": {
+          "name": "Visualização de perfis",
+          "as": "PERMISSIVE",
+          "for": "SELECT",
+          "to": [
+            "public"
+          ],
+          "using": "(auth.uid() = id) OR public.is_admin()"
+        },
+        "Inserção de perfis": {
+          "name": "Inserção de perfis",
+          "as": "PERMISSIVE",
+          "for": "INSERT",
+          "to": [
+            "public"
+          ],
+          "withCheck": "public.is_admin()"
+        },
+        "Atualização de perfis": {
+          "name": "Atualização de perfis",
+          "as": "PERMISSIVE",
+          "for": "UPDATE",
+          "to": [
+            "public"
+          ],
+          "using": "public.is_admin()"
+        },
+        "Exclusão de perfis": {
+          "name": "Exclusão de perfis",
+          "as": "PERMISSIVE",
+          "for": "DELETE",
+          "to": [
+            "public"
+          ],
+          "using": "public.is_admin()"
+        }
+      },
+      "checkConstraints": {
+        "profiles_perfil_check": {
+          "name": "profiles_perfil_check",
+          "value": "perfil = ANY (ARRAY['desenvolvedor'::text, 'admin'::text, 'viewer'::text, 'financeiro'::text])"
+        }
+      },
+      "isRLSEnabled": true
+    },
+    "public.tipos_documentos": {
+      "name": "tipos_documentos",
+      "schema": "",
+      "columns": {
+        "id": {
+          "name": "id",
+          "type": "uuid",
+          "primaryKey": true,
+          "notNull": true,
+          "default": "gen_random_uuid()"
+        },
+        "descricao": {
+          "name": "descricao",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "created_at": {
+          "name": "created_at",
+          "type": "timestamp with time zone",
+          "primaryKey": false,
+          "notNull": true,
+          "default": "timezone('utc'::text, now())"
+        },
+        "familia_id": {
+          "name": "familia_id",
+          "type": "uuid",
+          "primaryKey": false,
+          "notNull": false
+        }
+      },
+      "indexes": {},
+      "foreignKeys": {
+        "tipos_documentos_familia_id_fkey": {
+          "name": "tipos_documentos_familia_id_fkey",
+          "tableFrom": "tipos_documentos",
+          "tableTo": "familias_documentos",
+          "columnsFrom": [
+            "familia_id"
+          ],
+          "columnsTo": [
+            "id"
+          ],
+          "onDelete": "set null",
+          "onUpdate": "no action"
+        }
+      },
+      "compositePrimaryKeys": {},
+      "uniqueConstraints": {},
+      "policies": {
+        "Permitir leitura para usuários autenticados": {
+          "name": "Permitir leitura para usuários autenticados",
+          "as": "PERMISSIVE",
+          "for": "SELECT",
+          "to": [
+            "authenticated"
+          ],
+          "using": "true"
+        },
+        "Permitir inserção para usuários autenticados": {
+          "name": "Permitir inserção para usuários autenticados",
+          "as": "PERMISSIVE",
+          "for": "INSERT",
+          "to": [
+            "authenticated"
+          ],
+          "withCheck": "true"
+        },
+        "Permitir atualização para usuários autenticados": {
+          "name": "Permitir atualização para usuários autenticados",
+          "as": "PERMISSIVE",
+          "for": "UPDATE",
+          "to": [
+            "authenticated"
+          ],
+          "using": "true"
+        },
+        "Permitir exclusão para usuários autenticados": {
+          "name": "Permitir exclusão para usuários autenticados",
+          "as": "PERMISSIVE",
+          "for": "DELETE",
+          "to": [
+            "authenticated"
+          ],
+          "using": "true"
+        }
+      },
+      "checkConstraints": {},
+      "isRLSEnabled": true
+    },
+    "public.fin_categorias": {
+      "name": "fin_categorias",
+      "schema": "",
+      "columns": {
+        "id": {
+          "name": "id",
+          "type": "uuid",
+          "primaryKey": true,
+          "notNull": true,
+          "default": "gen_random_uuid()"
+        },
+        "descricao": {
+          "name": "descricao",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "tipo": {
+          "name": "tipo",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "ativo": {
+          "name": "ativo",
+          "type": "boolean",
+          "primaryKey": false,
+          "notNull": true,
+          "default": true
+        },
+        "created_at": {
+          "name": "created_at",
+          "type": "timestamp with time zone",
+          "primaryKey": false,
+          "notNull": true,
+          "default": "now()"
+        }
+      },
+      "indexes": {},
+      "foreignKeys": {},
+      "compositePrimaryKeys": {},
+      "uniqueConstraints": {
+        "fin_categorias_descricao_tipo_key": {
+          "name": "fin_categorias_descricao_tipo_key",
+          "nullsNotDistinct": false,
+          "columns": [
+            "descricao",
+            "tipo"
+          ]
+        }
+      },
+      "policies": {
+        "Financeiro pode visualizar fin_categorias": {
+          "name": "Financeiro pode visualizar fin_categorias",
+          "as": "PERMISSIVE",
+          "for": "SELECT",
+          "to": [
+            "authenticated"
+          ],
+          "using": "public.pode_acessar_financeiro()"
+        },
+        "Financeiro pode inserir fin_categorias": {
+          "name": "Financeiro pode inserir fin_categorias",
+          "as": "PERMISSIVE",
+          "for": "INSERT",
+          "to": [
+            "authenticated"
+          ],
+          "withCheck": "public.pode_acessar_financeiro()"
+        },
+        "Financeiro pode atualizar fin_categorias": {
+          "name": "Financeiro pode atualizar fin_categorias",
+          "as": "PERMISSIVE",
+          "for": "UPDATE",
+          "to": [
+            "authenticated"
+          ],
+          "using": "public.pode_acessar_financeiro()",
+          "withCheck": "public.pode_acessar_financeiro()"
+        },
+        "Financeiro pode excluir fin_categorias": {
+          "name": "Financeiro pode excluir fin_categorias",
+          "as": "PERMISSIVE",
+          "for": "DELETE",
+          "to": [
+            "authenticated"
+          ],
+          "using": "public.pode_acessar_financeiro()"
+        }
+      },
+      "checkConstraints": {
+        "fin_categorias_tipo_check": {
+          "name": "fin_categorias_tipo_check",
+          "value": "tipo = ANY (ARRAY['receita'::text, 'despesa'::text])"
+        }
+      },
+      "isRLSEnabled": true
+    },
+    "public.fin_contas": {
+      "name": "fin_contas",
+      "schema": "",
+      "columns": {
+        "id": {
+          "name": "id",
+          "type": "uuid",
+          "primaryKey": true,
+          "notNull": true,
+          "default": "gen_random_uuid()"
+        },
+        "nome": {
+          "name": "nome",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "saldo_inicial": {
+          "name": "saldo_inicial",
+          "type": "numeric(12, 2)",
+          "primaryKey": false,
+          "notNull": true,
+          "default": "'0'"
+        },
+        "data_saldo_inicial": {
+          "name": "data_saldo_inicial",
+          "type": "date",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "ativo": {
+          "name": "ativo",
+          "type": "boolean",
+          "primaryKey": false,
+          "notNull": true,
+          "default": true
+        },
+        "created_at": {
+          "name": "created_at",
+          "type": "timestamp with time zone",
+          "primaryKey": false,
+          "notNull": true,
+          "default": "now()"
+        }
+      },
+      "indexes": {},
+      "foreignKeys": {},
+      "compositePrimaryKeys": {},
+      "uniqueConstraints": {
+        "fin_contas_nome_key": {
+          "name": "fin_contas_nome_key",
+          "nullsNotDistinct": false,
+          "columns": [
+            "nome"
+          ]
+        }
+      },
+      "policies": {
+        "Financeiro pode visualizar fin_contas": {
+          "name": "Financeiro pode visualizar fin_contas",
+          "as": "PERMISSIVE",
+          "for": "SELECT",
+          "to": [
+            "authenticated"
+          ],
+          "using": "public.pode_acessar_financeiro()"
+        },
+        "Financeiro pode inserir fin_contas": {
+          "name": "Financeiro pode inserir fin_contas",
+          "as": "PERMISSIVE",
+          "for": "INSERT",
+          "to": [
+            "authenticated"
+          ],
+          "withCheck": "public.pode_acessar_financeiro()"
+        },
+        "Financeiro pode atualizar fin_contas": {
+          "name": "Financeiro pode atualizar fin_contas",
+          "as": "PERMISSIVE",
+          "for": "UPDATE",
+          "to": [
+            "authenticated"
+          ],
+          "using": "public.pode_acessar_financeiro()",
+          "withCheck": "public.pode_acessar_financeiro()"
+        },
+        "Financeiro pode excluir fin_contas": {
+          "name": "Financeiro pode excluir fin_contas",
+          "as": "PERMISSIVE",
+          "for": "DELETE",
+          "to": [
+            "authenticated"
+          ],
+          "using": "public.pode_acessar_financeiro()"
+        }
+      },
+      "checkConstraints": {},
+      "isRLSEnabled": true
+    },
+    "public.fin_lancamentos": {
+      "name": "fin_lancamentos",
+      "schema": "",
+      "columns": {
+        "id": {
+          "name": "id",
+          "type": "uuid",
+          "primaryKey": true,
+          "notNull": true,
+          "default": "gen_random_uuid()"
+        },
+        "tipo": {
+          "name": "tipo",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "descricao": {
+          "name": "descricao",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "categoria_id": {
+          "name": "categoria_id",
+          "type": "uuid",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "conta_id": {
+          "name": "conta_id",
+          "type": "uuid",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "valor": {
+          "name": "valor",
+          "type": "numeric(12, 2)",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "data_vencimento": {
+          "name": "data_vencimento",
+          "type": "date",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "data_pagamento": {
+          "name": "data_pagamento",
+          "type": "date",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "forma_pagamento": {
+          "name": "forma_pagamento",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "client_id": {
+          "name": "client_id",
+          "type": "uuid",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "fornecedor": {
+          "name": "fornecedor",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "grupo_id": {
+          "name": "grupo_id",
+          "type": "uuid",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "parcela": {
+          "name": "parcela",
+          "type": "integer",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "total_parcelas": {
+          "name": "total_parcelas",
+          "type": "integer",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "observacao": {
+          "name": "observacao",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "created_at": {
+          "name": "created_at",
+          "type": "timestamp with time zone",
+          "primaryKey": false,
+          "notNull": true,
+          "default": "now()"
+        },
+        "updated_at": {
+          "name": "updated_at",
+          "type": "timestamp with time zone",
+          "primaryKey": false,
+          "notNull": true,
+          "default": "now()"
+        }
+      },
+      "indexes": {
+        "fin_lancamentos_data_vencimento_idx": {
+          "name": "fin_lancamentos_data_vencimento_idx",
+          "columns": [
+            {
+              "expression": "data_vencimento",
+              "isExpression": false,
+              "asc": true,
+              "nulls": "last"
+            }
+          ],
+          "isUnique": false,
+          "concurrently": false,
+          "method": "btree",
+          "with": {}
+        },
+        "fin_lancamentos_client_id_idx": {
+          "name": "fin_lancamentos_client_id_idx",
+          "columns": [
+            {
+              "expression": "client_id",
+              "isExpression": false,
+              "asc": true,
+              "nulls": "last"
+            }
+          ],
+          "isUnique": false,
+          "concurrently": false,
+          "method": "btree",
+          "with": {}
+        },
+        "fin_lancamentos_grupo_id_idx": {
+          "name": "fin_lancamentos_grupo_id_idx",
+          "columns": [
+            {
+              "expression": "grupo_id",
+              "isExpression": false,
+              "asc": true,
+              "nulls": "last"
+            }
+          ],
+          "isUnique": false,
+          "concurrently": false,
+          "method": "btree",
+          "with": {}
+        }
+      },
+      "foreignKeys": {
+        "fin_lancamentos_categoria_id_fkey": {
+          "name": "fin_lancamentos_categoria_id_fkey",
+          "tableFrom": "fin_lancamentos",
+          "tableTo": "fin_categorias",
+          "columnsFrom": [
+            "categoria_id"
+          ],
+          "columnsTo": [
+            "id"
+          ],
+          "onDelete": "restrict",
+          "onUpdate": "no action"
+        },
+        "fin_lancamentos_conta_id_fkey": {
+          "name": "fin_lancamentos_conta_id_fkey",
+          "tableFrom": "fin_lancamentos",
+          "tableTo": "fin_contas",
+          "columnsFrom": [
+            "conta_id"
+          ],
+          "columnsTo": [
+            "id"
+          ],
+          "onDelete": "restrict",
+          "onUpdate": "no action"
+        },
+        "fin_lancamentos_client_id_fkey": {
+          "name": "fin_lancamentos_client_id_fkey",
+          "tableFrom": "fin_lancamentos",
+          "tableTo": "clients",
+          "columnsFrom": [
+            "client_id"
+          ],
+          "columnsTo": [
+            "id"
+          ],
+          "onDelete": "set null",
+          "onUpdate": "no action"
+        }
+      },
+      "compositePrimaryKeys": {},
+      "uniqueConstraints": {},
+      "policies": {
+        "Financeiro pode visualizar fin_lancamentos": {
+          "name": "Financeiro pode visualizar fin_lancamentos",
+          "as": "PERMISSIVE",
+          "for": "SELECT",
+          "to": [
+            "authenticated"
+          ],
+          "using": "public.pode_acessar_financeiro()"
+        },
+        "Financeiro pode inserir fin_lancamentos": {
+          "name": "Financeiro pode inserir fin_lancamentos",
+          "as": "PERMISSIVE",
+          "for": "INSERT",
+          "to": [
+            "authenticated"
+          ],
+          "withCheck": "public.pode_acessar_financeiro()"
+        },
+        "Financeiro pode atualizar fin_lancamentos": {
+          "name": "Financeiro pode atualizar fin_lancamentos",
+          "as": "PERMISSIVE",
+          "for": "UPDATE",
+          "to": [
+            "authenticated"
+          ],
+          "using": "public.pode_acessar_financeiro()",
+          "withCheck": "public.pode_acessar_financeiro()"
+        },
+        "Financeiro pode excluir fin_lancamentos": {
+          "name": "Financeiro pode excluir fin_lancamentos",
+          "as": "PERMISSIVE",
+          "for": "DELETE",
+          "to": [
+            "authenticated"
+          ],
+          "using": "public.pode_acessar_financeiro()"
+        }
+      },
+      "checkConstraints": {
+        "fin_lancamentos_tipo_check": {
+          "name": "fin_lancamentos_tipo_check",
+          "value": "tipo = ANY (ARRAY['receita'::text, 'despesa'::text])"
+        },
+        "fin_lancamentos_valor_check": {
+          "name": "fin_lancamentos_valor_check",
+          "value": "\"fin_lancamentos\".\"valor\" > 0"
+        },
+        "fin_lancamentos_forma_pagamento_check": {
+          "name": "fin_lancamentos_forma_pagamento_check",
+          "value": "forma_pagamento = ANY (ARRAY['pix'::text, 'boleto'::text, 'transferencia'::text, 'dinheiro'::text, 'cartao'::text])"
+        },
+        "fin_lancamentos_parcela_check": {
+          "name": "fin_lancamentos_parcela_check",
+          "value": "(\"fin_lancamentos\".\"parcela\" IS NULL AND \"fin_lancamentos\".\"total_parcelas\" IS NULL) OR (\"fin_lancamentos\".\"parcela\" BETWEEN 1 AND \"fin_lancamentos\".\"total_parcelas\")"
+        }
+      },
+      "isRLSEnabled": true
+    }
+  },
+  "enums": {},
+  "schemas": {},
+  "sequences": {},
+  "roles": {},
+  "policies": {},
+  "views": {
+    "public.fin_fluxo_mensal": {
+      "columns": {
+        "mes": {
+          "name": "mes",
+          "type": "date",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "receitas_previstas": {
+          "name": "receitas_previstas",
+          "type": "numeric(12, 2)",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "receitas_realizadas": {
+          "name": "receitas_realizadas",
+          "type": "numeric(12, 2)",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "despesas_previstas": {
+          "name": "despesas_previstas",
+          "type": "numeric(12, 2)",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "despesas_realizadas": {
+          "name": "despesas_realizadas",
+          "type": "numeric(12, 2)",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "saldo_acumulado": {
+          "name": "saldo_acumulado",
+          "type": "numeric(12, 2)",
+          "primaryKey": false,
+          "notNull": true
+        }
+      },
+      "definition": "\n    WITH movimentos AS (\n      SELECT date_trunc('month', data_vencimento)::date AS mes,\n             CASE WHEN tipo = 'receita' THEN valor ELSE 0 END AS receita_prevista,\n             CASE WHEN tipo = 'despesa' THEN valor ELSE 0 END AS despesa_prevista,\n             0 AS receita_realizada,\n             0 AS despesa_realizada,\n             CASE WHEN data_pagamento IS NULL THEN CASE WHEN tipo = 'receita' THEN valor ELSE -valor END ELSE 0 END AS efeito_saldo\n        FROM public.fin_lancamentos\n      UNION ALL\n      SELECT date_trunc('month', data_pagamento)::date,\n             0,\n             0,\n             CASE WHEN tipo = 'receita' THEN valor ELSE 0 END,\n             CASE WHEN tipo = 'despesa' THEN valor ELSE 0 END,\n             CASE WHEN tipo = 'receita' THEN valor ELSE -valor END\n        FROM public.fin_lancamentos\n       WHERE data_pagamento IS NOT NULL\n    ), por_mes AS (\n      SELECT mes,\n             sum(receita_prevista) AS receitas_previstas,\n             sum(receita_realizada) AS receitas_realizadas,\n             sum(despesa_prevista) AS despesas_previstas,\n             sum(despesa_realizada) AS despesas_realizadas,\n             sum(efeito_saldo) AS efeito_saldo\n        FROM movimentos\n       GROUP BY mes\n    )\n    SELECT mes,\n           receitas_previstas,\n           receitas_realizadas,\n           despesas_previstas,\n           despesas_realizadas,\n           (SELECT coalesce(sum(saldo_inicial), 0) FROM public.fin_contas) + sum(efeito_saldo) OVER (ORDER BY mes) AS saldo_acumulado\n      FROM por_mes\n  ",
+      "name": "fin_fluxo_mensal",
+      "schema": "public",
+      "isExisting": false,
+      "with": {
+        "securityInvoker": true
+      },
+      "materialized": false
+    },
+    "public.fin_inadimplentes": {
+      "columns": {
+        "client_id": {
+          "name": "client_id",
+          "type": "uuid",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "nome": {
+          "name": "nome",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "quantidade": {
+          "name": "quantidade",
+          "type": "integer",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "total": {
+          "name": "total",
+          "type": "numeric(12, 2)",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "vencimento_mais_antigo": {
+          "name": "vencimento_mais_antigo",
+          "type": "date",
+          "primaryKey": false,
+          "notNull": true
+        }
+      },
+      "definition": "\n    SELECT c.id AS client_id,\n           c.nome,\n           count(*)::int AS quantidade,\n           sum(l.valor) AS total,\n           min(l.data_vencimento) AS vencimento_mais_antigo\n      FROM public.fin_lancamentos l\n      JOIN public.clients c ON c.id = l.client_id\n     WHERE l.tipo = 'receita' AND l.data_pagamento IS NULL AND l.data_vencimento < (now() AT TIME ZONE 'America/Sao_Paulo')::date\n     GROUP BY c.id, c.nome\n  ",
+      "name": "fin_inadimplentes",
+      "schema": "public",
+      "isExisting": false,
+      "with": {
+        "securityInvoker": true
+      },
+      "materialized": false
+    },
+    "public.fin_resumo": {
+      "columns": {
+        "saldo_inicial": {
+          "name": "saldo_inicial",
+          "type": "numeric(12, 2)",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "saldo_atual": {
+          "name": "saldo_atual",
+          "type": "numeric(12, 2)",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "a_receber_mes": {
+          "name": "a_receber_mes",
+          "type": "numeric(12, 2)",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "a_pagar_mes": {
+          "name": "a_pagar_mes",
+          "type": "numeric(12, 2)",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "vencido_a_receber": {
+          "name": "vencido_a_receber",
+          "type": "numeric(12, 2)",
+          "primaryKey": false,
+          "notNull": true
+        }
+      },
+      "definition": "\n    SELECT (SELECT coalesce(sum(saldo_inicial), 0) FROM public.fin_contas) AS saldo_inicial,\n           (SELECT coalesce(sum(saldo_inicial), 0) FROM public.fin_contas) + coalesce(sum(CASE WHEN tipo = 'receita' THEN valor ELSE -valor END) FILTER (WHERE data_pagamento IS NOT NULL), 0) AS saldo_atual,\n           coalesce(sum(valor) FILTER (WHERE tipo = 'receita' AND data_pagamento IS NULL\n             AND date_trunc('month', data_vencimento) = date_trunc('month', (now() AT TIME ZONE 'America/Sao_Paulo')::date)), 0) AS a_receber_mes,\n           coalesce(sum(valor) FILTER (WHERE tipo = 'despesa' AND data_pagamento IS NULL\n             AND date_trunc('month', data_vencimento) = date_trunc('month', (now() AT TIME ZONE 'America/Sao_Paulo')::date)), 0) AS a_pagar_mes,\n           coalesce(sum(valor) FILTER (WHERE tipo = 'receita' AND data_pagamento IS NULL\n             AND data_vencimento < (now() AT TIME ZONE 'America/Sao_Paulo')::date), 0) AS vencido_a_receber\n      FROM public.fin_lancamentos\n  ",
+      "name": "fin_resumo",
+      "schema": "public",
+      "isExisting": false,
+      "with": {
+        "securityInvoker": true
+      },
+      "materialized": false
+    }
+  },
+  "_meta": {
+    "columns": {},
+    "schemas": {},
+    "tables": {}
+  }
+}

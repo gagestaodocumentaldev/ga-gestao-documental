@@ -37,7 +37,8 @@ h6 {
 }
 
 mark {
-    background: #FFF8E1;
+    background: var(--highlight-bg);
+    color: var(--highlight-text-color);
     padding: .25rem .4rem;
     border-radius: variables.$borderRadius;
     font-family: monospace;
@@ -46,7 +47,7 @@ mark {
 blockquote {
     margin: 1rem 0;
     padding: 0 2rem;
-    border-left: 4px solid #90A4AE;
+    border-left: 4px solid var(--ga-dourado);
 }
 
 hr {

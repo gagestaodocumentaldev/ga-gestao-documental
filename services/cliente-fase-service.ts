@@ -1,3 +1,5 @@
+import { Fase } from "@/types/entidades-banco/fase";
+import { requisitar } from "@/services/api";
 import { ClienteFase } from "@/types/entidades-banco/clienteFase";
 
 export interface ClienteFaseResumo {
@@ -38,15 +40,6 @@ export async function salvarFasesCliente(
     const err = await res.json();
     throw new Error(err.error || "Erro ao salvar fases do cliente");
   }
-}
-
-export async function pesquisarClientesFases(
-  clientId: string,
-): Promise<ClienteFase[]> {
-  const res = await fetch(`/api/clientes-fases?client_id=${clientId}`);
-  if (!res.ok) throw new Error("Erro ao buscar fases do cliente");
-  const data = await res.json();
-  return data.clientesFases ?? [];
 }
 
 export async function vincularFaseCliente(
@@ -96,3 +89,10 @@ export async function desvincularFaseCliente(
     throw new Error(err.error || "Erro ao desvincular fase do cliente");
   }
 }
+
+/** Dialog de fases do cliente numa chamada: todas as fases + vínculos do cliente. */
+export const pesquisarDadosFasesCliente = (clientId: string) =>
+  requisitar<{ fases: Fase[]; clientesFases: ClienteFase[] }>(
+    `/api/clientes-fases/dados?client_id=${clientId}`,
+    "Erro ao buscar fases do cliente",
+  );

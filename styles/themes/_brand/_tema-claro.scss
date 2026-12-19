@@ -1,0 +1,97 @@
+// ============================================================================
+// Corpo do tema claro, comum às tonalidades (cards brancos sobre fundo #F9FAFB, como
+// o Sakai). Quem importa já declarou $marca-*, $marca-texto, $escuro-* e
+// $destaque-sobre-escuro: ver _marca-*.scss.
+//
+// Segue a receita oficial de tema custom do PrimeReact 10: definir as variáveis
+// de marca antes de importar _variables (onde tudo é !default), o theme-base e as
+// extensions. Ver styles/themes/_engine/VENDOR.md.
+// ============================================================================
+
+// --- cor de ação -----------------------------------------------------------
+// Em PrimeReact, $primaryColor é a cor de AÇÃO (botão, checkbox marcado, linha
+// selecionada, foco), não a cor institucional. Daí a escala da marca aqui e os
+// neutros nas superfícies.
+$primaryColor: $marca-500;
+$primaryLightColor: $marca-200;
+$primaryDarkColor: $marca-600;
+$primaryDarkerColor: $marca-700;
+// Texto claro sobre a ação marinho: contraste acima de 10:1.
+$primaryTextColor: $marca-texto;
+
+$highlightBg: $marca-50;
+$highlightTextColor: $marca-700;
+$highlightFocusBg: rgba($primaryColor, 0.24);
+
+// --- superfícies e texto ---------------------------------------------------
+$shade000: $ga-neutro-000; // superfície
+$shade100: $ga-neutro-50; // fundo de cabeçalho
+$shade200: $ga-neutro-100; // fundo de hover
+$shade300: $ga-neutro-200; // borda, divisor
+$shade400: $ga-neutro-300; // borda de input
+$shade500: $ga-neutro-400; // ícone de input
+$shade600: $ga-neutro-500; // texto secundário
+$shade700: $ga-neutro-600; // texto
+$shade800: $ga-neutro-800; // títulos
+$shade900: $ga-neutro-900;
+
+// --- tabela ----------------------------------------------------------------
+// Cabeçalho das colunas em preto, com texto branco; a coluna ordenada ganha a cor da marca.
+$tableHeaderCellBg: $ga-neutro-900;
+$tableHeaderCellTextColor: $ga-neutro-000;
+$tableHeaderCellBorder: 1px solid $ga-neutro-900;
+$tableHeaderCellHoverBg: $ga-neutro-700;
+$tableHeaderCellTextHoverColor: $ga-neutro-000;
+$tableHeaderCellIconColor: $ga-neutro-000;
+$tableHeaderCellIconHoverColor: $ga-neutro-000;
+$tableHeaderCellHighlightBg: $ga-neutro-900;
+$tableHeaderCellHighlightTextColor: $destaque-sobre-escuro;
+$tableHeaderCellHighlightHoverBg: $ga-neutro-700;
+$tableHeaderCellHighlightTextHoverColor: $destaque-sobre-escuro;
+$tableBodyRowEvenBg: $ga-neutro-50;
+
+// --- globais ---------------------------------------------------------------
+$borderRadius: 8px; // controles; os containers (.card) ficam em 12px
+$errorColor: $ga-vermelho-600; // o 500 dá menos de 4.5:1 sobre branco
+$maskBg: rgba($ga-neutro-900, 0.55);
+
+// --- relevo (_brand/_relevo.scss) --------------------------------------------
+// Elevação por sombra: no fundo claro, a sombra é o que separa as camadas.
+$relevo-superficie: linear-gradient(180deg, $ga-neutro-000 0%, $ga-neutro-50 100%);
+$relevo-sombra-neutra:
+	0 1px 2px 0 rgba($ga-neutro-900, 0.06),
+	inset 0 -1px 0 0 rgba($ga-neutro-900, 0.04);
+$relevo-sombra-neutra-elevada:
+	0 1px 2px 0 rgba($ga-neutro-900, 0.06),
+	0 4px 8px -3px rgba($ga-neutro-900, 0.12),
+	inset 0 -1px 0 0 rgba($ga-neutro-900, 0.04);
+$relevo-sombra-neutra-pressionada: inset 0 1px 3px 0 rgba($ga-neutro-900, 0.12);
+$relevo-superficie-hover: $ga-neutro-100;
+$relevo-borda-neutra-hover: $ga-neutro-400;
+$relevo-superficie-pressionada: linear-gradient(180deg, $ga-neutro-100 0%, $ga-neutro-50 100%);
+$relevo-borda-neutra: $ga-neutro-200;
+$relevo-sombra-campo: inset 0 1px 2px 0 rgba($ga-neutro-900, 0.06);
+$relevo-sombra-contato: 0 1px 2px 0 rgba($ga-neutro-900, 0.04);
+$relevo-sombra-flutuante:
+	0 0 0 1px rgba($ga-neutro-900, 0.06),
+	0 4px 8px -2px rgba($ga-neutro-900, 0.08),
+	0 12px 24px -6px rgba($ga-neutro-900, 0.12);
+$relevo-sombra-dialog:
+	0 0 0 1px rgba($ga-neutro-900, 0.06),
+	0 8px 16px -4px rgba($ga-neutro-900, 0.1),
+	0 24px 48px -12px rgba($ga-neutro-900, 0.22);
+$relevo-trilho: $ga-neutro-100;
+$relevo-aba-hover: rgba($ga-neutro-000, 0.6);
+$relevo-texto-forte: $ga-neutro-800;
+$relevo-brilho-cabecalho: 0.08; // sobre o cabeçalho preto
+$relevo-anel-sutil: rgba($ga-neutro-900, 0.08);
+$relevo-modo-escuro: false;
+
+@import "severities-light";
+
+@import "../_engine/lara-light/variables";
+@import "../_engine/theme-base/components";
+@import "../_engine/lara-light/extensions";
+@import "overrides";
+@import "relevo";
+@import "root-light"; // por último: vence o :root fixo do lara
