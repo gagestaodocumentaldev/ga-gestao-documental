@@ -39,22 +39,18 @@ const LoginPage = () => {
   };
 
   return (
-    <div className="login-fundo flex flex-column align-items-center justify-content-center gap-4">
-      <LogoGa tamanho={72} variante="marca" className="logo-login" />
-
-      <div className="login-card card flex flex-column gap-3 p-5 mb-0">
-        <div>
-          <h1 className="text-2xl font-bold m-0 mb-1">Bem-vindo(a)!</h1>
-          <p className="text-color-secondary m-0">
-            Entre para acompanhar a validade dos documentos.
-          </p>
+    <div className="login-fundo flex align-items-center justify-content-center">
+      <div className="login-card card flex flex-column align-items-center gap-3 p-5 mb-0">
+        <div className="flex flex-column align-items-center gap-3">
+          <LogoGa tamanho={112} semTexto />
+          <h1 className="text-3xl font-medium m-0 mb-3">Bem-vindo(a)!</h1>
         </div>
 
         <form
           onSubmit={handleSubmit(onSubmit)}
           className="flex flex-column gap-2 w-full p-fluid"
         >
-          <label htmlFor="email" className="block font-medium">
+          <label htmlFor="email" className="block text-xl font-medium mb-2">
             Email
           </label>
           <Controller
@@ -86,7 +82,7 @@ const LoginPage = () => {
             )}
           />
 
-          <label htmlFor="password" className="block font-medium mt-2">
+          <label htmlFor="password" className="block text-xl font-medium mt-2 mb-2">
             Senha
           </label>
           <Controller

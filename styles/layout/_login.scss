@@ -15,10 +15,3 @@
     max-width: 28rem;
     border-top: 3px solid var(--ga-dourado);
 }
-
-// No celular a logo cabe na largura da tela.
-@media (max-width: 576px) {
-    .logo-login {
-        --logo-tamanho: 48px !important;
-    }
-}
