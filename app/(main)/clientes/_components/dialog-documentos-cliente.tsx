@@ -10,12 +10,12 @@ import { InputTextarea } from "primereact/inputtextarea";
 import { ProgressBar } from "primereact/progressbar";
 import { Tag } from "primereact/tag";
 import { Toast } from "primereact/toast";
-import { classNames } from "primereact/utils";
-import { Controller } from "react-hook-form";
+import { ControllerRenderProps } from "react-hook-form";
 
-import { useDocumentosCliente } from "@/hooks/useDocumentosCliente";
+import CampoForm from "@/components/campoForm";
+import { DocumentoForm, useDocumentosCliente } from "@/hooks/useDocumentosCliente";
 import { Documento } from "@/types/entidades-banco/documento";
-import { formatDate } from "@/utils/dateUtil";
+import { deDataISO, formatDate, paraDataISO } from "@/utils/dateUtil";
 import ConfirmarExclusaoDialog from "../../../../components/confirmarExclusaoDialog";
 import CrudDialog from "../../../../components/crudDialog";
 import TabelaGenerica from "../../../../components/tabelaGenerica";
@@ -30,8 +30,27 @@ interface Props {
   onHide: () => void;
 }
 
-const toISODate = (d: Date) => d.toLocaleDateString("sv");
-const toDate = (iso?: string) => (iso ? new Date(iso + "T00:00:00") : null);
+function CalendarioISO({
+  id,
+  field,
+  classeInvalido,
+}: {
+  id: string;
+  field: ControllerRenderProps<DocumentoForm>;
+  classeInvalido: string;
+}) {
+  return (
+    <Calendar
+      inputId={id}
+      value={deDataISO(field.value)}
+      onChange={(e) => field.onChange(e.value ? paraDataISO(e.value as Date) : "")}
+      dateFormat="dd/mm/yy"
+      mask="99/99/9999"
+      showIcon
+      className={classeInvalido}
+    />
+  );
+}
 
 export default function DialogDocumentosCliente({
   clienteId,
@@ -54,12 +73,11 @@ export default function DialogDocumentosCliente({
     removendoArquivo,
     uploadando,
     loadingTipos,
-    pendingFile,
     setPendingFile,
     arquivoAtual,
+    editando,
     control,
     handleSubmit,
-    errors,
     observacoes,
     setObservacoes,
     salvandoObservacoes,
@@ -99,13 +117,12 @@ export default function DialogDocumentosCliente({
         target="_blank"
         rel="noopener noreferrer"
         title={doc.file_name}
+        className="inline-flex align-items-center gap-2 max-w-12rem text-primary"
       >
-        <Tag
-          severity="info"
-          icon="pi pi-file"
-          value={doc.file_name}
-          className="cursor-pointer"
-        />
+        <i className="pi pi-file" />
+        <span className="white-space-nowrap overflow-hidden text-overflow-ellipsis">
+          {doc.file_name}
+        </span>
       </a>
     );
   };
@@ -116,14 +133,23 @@ export default function DialogDocumentosCliente({
 
       <Dialog
         visible={visible}
-        style={{ width: "90%" }}
-        header={`Documentos — ${nomeCliente}`}
+        style={{ width: "min(80rem, 95vw)" }}
+        breakpoints={{ "768px": "95vw" }}
+        header={
+          <div>
+            <small className="block text-sm font-normal text-color-secondary">
+              Documentos do cliente
+            </small>
+            {nomeCliente}
+          </div>
+        }
         modal
         onHide={onHide}
       >
         <PainelCoberturaDocumental
-          documentos={documentos}
+          documentos={documentos ?? []}
           tiposDisponiveis={tiposDisponiveis}
+          onAdicionar={abrirNovo}
         />
 
         <TabelaGenerica
@@ -131,50 +157,45 @@ export default function DialogDocumentosCliente({
           titulo="Documentos"
           headerActions={
             <Button
-              label="Novo Documento"
+              label="Novo documento"
               icon="pi pi-plus"
               severity="success"
-              onClick={abrirNovo}
+              onClick={() => abrirNovo()}
             />
           }
           columns={[
             {
-              header: "Número do Documento",
+              header: "Tipo",
+              sortable: false,
+              body: (row: Documento) => <ValorOuTraco valor={row.tipo?.descricao} />,
+              filterValue: (row: Documento) => row.tipo?.descricao ?? "",
+            },
+            {
+              header: "Número",
               sortable: true,
               body: (row: Documento) => <ValorOuTraco valor={row.numero} />,
+              filterValue: (row: Documento) => row.numero ?? "",
             },
             {
-              header: "Tipo do Documento",
+              header: "Emissão",
               sortable: false,
-              body: (row: Documento) => (
-                <ValorOuTraco valor={row.tipo?.descricao} />
-              ),
+              body: (row: Documento) => <ValorOuTraco valor={formatDate(row.data_emissao)} />,
             },
             {
-              header: "Data Emissão",
-              sortable: false,
-              body: (row: Documento) => (
-                <ValorOuTraco valor={formatDate(row.data_emissao)} />
-              ),
-            },
-            {
-              header: "Data de Validade",
+              header: "Validade",
               sortable: false,
               body: (row: Documento) =>
                 row.data_validade ? (
                   formatDate(row.data_validade)
                 ) : (
-                  <Tag
-                    severity="secondary"
-                    icon="pi pi-question-circle"
-                    value="Indefinida"
-                  />
+                  <Tag severity="secondary" icon="pi pi-question-circle" value="Indefinida" />
                 ),
             },
             {
               header: "Status",
               sortable: false,
               body: statusBodyTemplate,
+              filterValue: (row: Documento) => row.status?.statusLabel ?? "",
             },
             {
               header: "Arquivo",
@@ -185,203 +206,163 @@ export default function DialogDocumentosCliente({
               header: "Ações",
               body: colunaAcoes,
               exportable: false,
-              style: { minWidth: "10rem" },
+              style: { minWidth: "8rem" },
             },
           ]}
         />
 
-        <div className="field mt-4">
-          <div className="flex justify-content-between align-items-center mb-2">
-            <label htmlFor="observacoes" className="font-bold">
+        <section className="border-top-1 surface-border pt-4 mt-4">
+          <div className="flex align-items-center justify-content-between gap-3 mb-2">
+            <label htmlFor="observacoes" className="text-lg font-semibold">
               Observações
             </label>
-            <span className="text-color-secondary text-sm">
-              {observacoes.length}/5000
-            </span>
+            <div className="flex align-items-center gap-3">
+              <span className="text-color-secondary text-sm">{observacoes.length}/5000</span>
+              <Button
+                label="Salvar observações"
+                icon="pi pi-check"
+                size="small"
+                loading={salvandoObservacoes}
+                disabled={!houveMudancaObservacoes}
+                onClick={salvarObservacoes}
+              />
+            </div>
           </div>
           <InputTextarea
             id="observacoes"
             value={observacoes}
             onChange={(e) => setObservacoes(e.target.value)}
-            rows={5}
+            rows={3}
             maxLength={5000}
             autoResize
+            placeholder="Anotações internas sobre este cliente"
             className="w-full"
           />
-          <div className="flex justify-content-end mt-2">
-            <Button
-              label="Salvar observações"
-              icon="pi pi-check"
-              loading={salvandoObservacoes}
-              disabled={!houveMudancaObservacoes}
-              onClick={salvarObservacoes}
-            />
-          </div>
-        </div>
+        </section>
       </Dialog>
 
       <CrudDialog
         visible={dialogFormAberto}
-        titulo="Detalhes do Documento"
+        titulo={editando ? "Editar documento" : "Novo documento"}
         onHide={fecharForm}
         onSalvar={handleSubmit(onSalvar)}
         salvando={salvando}
+        largura="min(40rem, 95vw)"
       >
-        <div className="field mb-3">
-          <label htmlFor="numero" className="font-bold">
-            Número do Documento
-          </label>
-          <Controller
-            name="numero"
-            control={control}
-            render={({ field }) => (
-              <InputText id="numero" {...field} autoFocus />
-            )}
-          />
-        </div>
-
-        <div className="field mb-3">
-          <label htmlFor="tipo" className="font-bold">
-            Tipo do Documento
-          </label>
-          <Controller
+        <div className="formgrid grid">
+          <CampoForm
             name="tipo"
             control={control}
+            label="Tipo do documento"
             rules={{ required: "Tipo é obrigatório" }}
-            render={({ field }) => (
-              <>
-                <Dropdown
-                  id="tipo"
-                  value={field.value}
-                  onChange={(e) => field.onChange(e.value)}
-                  options={tipos}
-                  optionLabel="descricao"
-                  optionValue="id"
-                  placeholder="Selecione um tipo"
-                  filter
-                  loading={loadingTipos}
-                  disabled={loadingTipos}
-                  className={classNames("w-full", { "p-invalid": errors.tipo })}
-                />
-                {errors.tipo && (
-                  <small className="p-error">{errors.tipo.message}</small>
-                )}
-              </>
+            className="col-12"
+          >
+            {(field, classeInvalido) => (
+              <Dropdown
+                id="tipo"
+                value={field.value}
+                onChange={(e) => field.onChange(e.value)}
+                options={tipos}
+                optionLabel="descricao"
+                optionValue="id"
+                placeholder="Selecione um tipo"
+                filter
+                loading={loadingTipos}
+                disabled={loadingTipos}
+                className={classeInvalido}
+              />
             )}
-          />
-        </div>
+          </CampoForm>
 
-        <div className="field mb-3">
-          <label htmlFor="data_emissao" className="font-bold">
-            Data de Emissão
-          </label>
-          <Controller
+          <CampoForm name="numero" control={control} label="Número" className="col-12">
+            {(field) => <InputText id="numero" {...field} placeholder="Opcional" />}
+          </CampoForm>
+
+          <CampoForm
             name="data_emissao"
             control={control}
-            render={({ field }) => (
-              <Calendar
-                id="data_emissao"
-                value={toDate(field.value)}
-                onChange={(e) =>
-                  field.onChange(e.value ? toISODate(e.value as Date) : "")
-                }
-                dateFormat="dd/mm/yy"
-                mask="99/99/9999"
-                readOnlyInput={false}
-                showIcon
-                className="w-full"
-              />
+            label="Data de emissão"
+            className="col-12 md:col-6"
+          >
+            {(field, classeInvalido) => (
+              <CalendarioISO id="data_emissao" field={field} classeInvalido={classeInvalido} />
             )}
-          />
-        </div>
+          </CampoForm>
 
-        <div className="field mb-3">
-          <label htmlFor="data_validade" className="font-bold">
-            Data de Validade
-          </label>
-          <Controller
+          <CampoForm
             name="data_validade"
             control={control}
-            render={({ field }) => (
-              <Calendar
-                id="data_validade"
-                value={toDate(field.value)}
-                onChange={(e) =>
-                  field.onChange(e.value ? toISODate(e.value as Date) : "")
-                }
-                dateFormat="dd/mm/yy"
-                mask="99/99/9999"
-                readOnlyInput={false}
-                showIcon
-                className="w-full"
-              />
+            label="Data de validade"
+            rules={{
+              validate: (validade, { data_emissao }) =>
+                !validade ||
+                !data_emissao ||
+                validade >= data_emissao ||
+                "Validade anterior à emissão",
+            }}
+            className="col-12 md:col-6"
+          >
+            {(field, classeInvalido) => (
+              <CalendarioISO id="data_validade" field={field} classeInvalido={classeInvalido} />
             )}
-          />
-        </div>
+          </CampoForm>
+          <small className="col-12 -mt-2 mb-3 text-color-secondary">
+            Deixe a validade em branco quando o documento não vence.
+          </small>
 
-        <div className="field mb-3">
-          <label className="font-bold block mb-2">Arquivo</label>
-          {arquivoAtual && (
-            <div className="flex align-items-center gap-2 mb-2">
-              <i className="pi pi-paperclip text-color-secondary text-md" />
-              <a
-                href={arquivoAtual.url}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="text-primary hover:underline text-md flex-1 white-space-nowrap overflow-hidden text-overflow-ellipsis"
-                title={arquivoAtual.nome}
-              >
-                {arquivoAtual.nome}
-              </a>
-              <div>
+          <div className="field col-12">
+            <label className="block font-bold">Arquivo</label>
+            {arquivoAtual ? (
+              <div className="flex align-items-center gap-2 border-1 surface-border border-round-lg px-3 py-2">
+                <i className="pi pi-paperclip text-color-secondary" />
+                <a
+                  href={arquivoAtual.url}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="text-primary flex-1 white-space-nowrap overflow-hidden text-overflow-ellipsis"
+                  title={arquivoAtual.nome}
+                >
+                  {arquivoAtual.nome}
+                </a>
                 <Button
-                  icon="pi pi-times"
-                  rounded
+                  label="Remover"
+                  icon="pi pi-trash"
                   text
                   severity="danger"
                   size="small"
                   type="button"
+                  className="w-auto"
                   loading={removendoArquivo}
                   onClick={removerArquivo}
-                  tooltip="Remover arquivo"
-                  tooltipOptions={{ position: "left" }}
-                  label="Excluir"
                 />
               </div>
-            </div>
-          )}
-          {!arquivoAtual && (
-            <>
-              <FileUpload
-                ref={fileUploadRef}
-                mode="advanced"
-                multiple={false}
-                accept=".pdf,.doc,.docx,.png,.jpg,.jpeg"
-                maxFileSize={30 * 1024 * 1024}
-                auto={false}
-                chooseLabel="Selecionar arquivo"
-                cancelLabel="Cancelar"
-                uploadOptions={{ className: "hidden" }}
-                onSelect={(e: FileUploadSelectEvent) =>
-                  setPendingFile(e.files[0])
-                }
-                onClear={() => setPendingFile(null)}
-                onRemove={() => setPendingFile(null)}
-                emptyTemplate={
-                  <p className="m-0 text-color-secondary text-sm">
-                    Arraste um arquivo ou clique para selecionar
-                  </p>
-                }
-              />
-              {uploadando && (
-                <ProgressBar
-                  mode="indeterminate"
-                  className="mt-2"
-                  style={{ height: "4px" }}
+            ) : (
+              <>
+                <FileUpload
+                  ref={fileUploadRef}
+                  mode="advanced"
+                  multiple={false}
+                  accept=".pdf,.doc,.docx,.png,.jpg,.jpeg"
+                  maxFileSize={30 * 1024 * 1024}
+                  auto={false}
+                  chooseLabel="Selecionar arquivo"
+                  cancelLabel="Cancelar"
+                  uploadOptions={{ className: "hidden" }}
+                  onSelect={(e: FileUploadSelectEvent) => setPendingFile(e.files[0])}
+                  onClear={() => setPendingFile(null)}
+                  onRemove={() => setPendingFile(null)}
+                  emptyTemplate={
+                    <p className="m-0 text-color-secondary text-sm">
+                      Arraste um arquivo ou clique para selecionar · PDF, Word ou imagem, até 30 MB
+                    </p>
+                  }
                 />
-              )}
-            </>
-          )}
+                {uploadando && (
+                  <ProgressBar mode="indeterminate" className="mt-2" style={{ height: "4px" }} />
+                )}
+              </>
+            )}
+          </div>
         </div>
       </CrudDialog>
 

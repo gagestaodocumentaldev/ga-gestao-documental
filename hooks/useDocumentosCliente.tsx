@@ -37,7 +37,7 @@ const documentoVazio: DocumentoForm = {
 export function useDocumentosCliente(clienteId: string) {
   const toast = useRef<Toast>(null);
   const fileUploadRef = useRef<FileUpload>(null);
-  const [documentos, setDocumentos] = useState<Documento[]>([]);
+  const [documentos, setDocumentos] = useState<Documento[]>();
   const [tipos, setTipos] = useState<TipoDocumento[]>([]);
   const [tiposDisponiveis, setTiposDisponiveis] = useState<TipoDocumento[]>([]);
   const [dialogFormAberto, setDialogFormAberto] = useState(false);
@@ -55,12 +55,9 @@ export function useDocumentosCliente(clienteId: string) {
   const [observacoesOriginal, setObservacoesOriginal] = useState("");
   const [salvandoObservacoes, setSalvandoObservacoes] = useState(false);
 
-  const {
-    control,
-    handleSubmit,
-    reset,
-    formState: { errors },
-  } = useForm<DocumentoForm>({ defaultValues: documentoVazio });
+  const { control, handleSubmit, reset } = useForm<DocumentoForm>({
+    defaultValues: documentoVazio,
+  });
 
   // Uma chamada traz documentos, tipos ainda sem documento e observações. As observações
   // só entram na abertura, para não apagar o que está sendo digitado.
@@ -82,8 +79,8 @@ export function useDocumentosCliente(clienteId: string) {
     carregar(true);
   }, [clienteId]);
 
-  const abrirNovo = () => {
-    reset(documentoVazio);
+  const abrirNovo = (tipoId = "") => {
+    reset({ ...documentoVazio, tipo: tipoId });
     setDocIdEditando("");
     setArquivoAtual(null);
     setPendingFile(null);
@@ -275,12 +272,11 @@ export function useDocumentosCliente(clienteId: string) {
     removendoArquivo,
     uploadando,
     loadingTipos,
-    pendingFile,
     setPendingFile,
     arquivoAtual,
+    editando: !!docIdEditando,
     control,
     handleSubmit,
-    errors,
     observacoes,
     setObservacoes,
     salvandoObservacoes,
