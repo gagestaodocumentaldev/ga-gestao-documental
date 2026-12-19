@@ -14,7 +14,7 @@ export type Tema = `${Tonalidade}-${Modo}`;
 export const COOKIE_TEMA = "tema_aparencia";
 export const ID_LINK_TEMA = "theme-link";
 
-const TONALIDADE_PADRAO: Tonalidade = "padrao";
+const TONALIDADE_INICIAL: Tonalidade = "ga";
 
 interface CoresAmostra {
   fundo: string;
@@ -65,13 +65,13 @@ export function urlTema(tema: Tema): string {
   return `/themes/${tema}/theme.css`;
 }
 
-/** Cookie ausente ou adulterado cai no Padrão claro. */
+/** Cookie ausente ou adulterado cai no GA claro. */
 export function lerTema(valor?: string): Tema {
   const [tonalidade, modo] = valor?.split("-") ?? [];
   return montarTema(
     TONALIDADES.includes(tonalidade as Tonalidade)
       ? (tonalidade as Tonalidade)
-      : TONALIDADE_PADRAO,
+      : TONALIDADE_INICIAL,
     modo === MODO_ESCURO ? MODO_ESCURO : MODO_CLARO,
   );
 }
