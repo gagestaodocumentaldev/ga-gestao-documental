@@ -1,4 +1,4 @@
-import { sql, type SQL } from "drizzle-orm";
+import { sql } from "drizzle-orm";
 import { foreignKey, pgPolicy, timestamp, type PgColumn } from "drizzle-orm/pg-core";
 import { authenticatedRole } from "drizzle-orm/supabase";
 
@@ -29,24 +29,24 @@ interface NomesPoliticas {
 interface OpcoesPoliticas {
   /** Algumas tabelas declaram `with check` no update; sem ele o Postgres usa o `using`. */
   checarAtualizacao?: boolean;
-  condicao?: SQL;
 }
 
-/** CRUD completo para quem tem a condição (por padrão, qualquer usuário autenticado). */
+/** CRUD completo para qualquer usuário autenticado. */
 export function politicasCrud(
   nomes: NomesPoliticas,
-  { checarAtualizacao = false, condicao = sql`true` }: OpcoesPoliticas = {},
+  { checarAtualizacao = false }: OpcoesPoliticas = {},
 ) {
+  const todos = sql`true`;
   return [
-    pgPolicy(nomes.leitura, { for: "select", to: authenticatedRole, using: condicao }),
-    pgPolicy(nomes.insercao, { for: "insert", to: authenticatedRole, withCheck: condicao }),
+    pgPolicy(nomes.leitura, { for: "select", to: authenticatedRole, using: todos }),
+    pgPolicy(nomes.insercao, { for: "insert", to: authenticatedRole, withCheck: todos }),
     pgPolicy(nomes.atualizacao, {
       for: "update",
       to: authenticatedRole,
-      using: condicao,
-      ...(checarAtualizacao && { withCheck: condicao }),
+      using: todos,
+      ...(checarAtualizacao && { withCheck: todos }),
     }),
-    pgPolicy(nomes.exclusao, { for: "delete", to: authenticatedRole, using: condicao }),
+    pgPolicy(nomes.exclusao, { for: "delete", to: authenticatedRole, using: todos }),
   ];
 }
 

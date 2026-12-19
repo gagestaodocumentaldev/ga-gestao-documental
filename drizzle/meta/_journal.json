@@ -57,6 +57,20 @@
       "when": 1797596873387,
       "tag": "0007_renomeia_cnpj_para_cpf_cnpj",
       "breakpoints": true
+    },
+    {
+      "idx": 8,
+      "version": "7",
+      "when": 1797690510201,
+      "tag": "0008_financeiro_sem_policies_e_views",
+      "breakpoints": true
+    },
+    {
+      "idx": 9,
+      "version": "7",
+      "when": 1797690513353,
+      "tag": "0009_remove_gatilho_e_funcao_financeiro",
+      "breakpoints": true
     }
   ]
 }

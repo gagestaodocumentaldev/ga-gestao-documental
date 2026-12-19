@@ -1,19 +1,19 @@
 import { NextRequest, NextResponse } from "next/server";
 import { revalidatePath } from "next/cache";
-import { createClient } from "@/lib/supabase/server";
 import { respostaErro, respostaErroBanco } from "@/lib/erro-banco";
 import { escolherCampos } from "@/lib/rotas-crud";
-import { LANCAMENTOS } from "@/lib/financeiro/recursos";
+import { bancoFinanceiro, comDataAtualizacao, LANCAMENTOS } from "@/lib/financeiro/recursos";
 
 interface ContextoId {
   params: Promise<{ id: string }>;
 }
 
 async function atualizarPagamento(id: string, pagamento: Record<string, unknown>) {
-  const supabase = await createClient();
+  const { negado, supabase } = await bancoFinanceiro();
+  if (negado) return negado;
   const { data, error } = await supabase
     .from(LANCAMENTOS.tabela)
-    .update(pagamento)
+    .update(comDataAtualizacao(pagamento))
     .eq("id", id)
     .select(LANCAMENTOS.select)
     .single();

@@ -1,8 +1,14 @@
 import { Supabase } from "@/lib/consultas/supabase";
+import { bancoDoPerfil } from "@/lib/exigir-perfil";
 import { RecursoCrud } from "@/lib/rotas-crud";
+import { podeAcessarFinanceiro } from "@/utils/permissoes";
+
+/** Conexão das rotas do financeiro: as tabelas fin_* não têm policy, quem decide é o guard. */
+export const bancoFinanceiro = () => bancoDoPerfil(podeAcessarFinanceiro);
 
 export const CATEGORIAS_FINANCEIRAS: RecursoCrud = {
   tabela: "fin_categorias",
+  perfil: podeAcessarFinanceiro,
   chaveLista: "categorias",
   campos: ["descricao", "tipo", "ativo"],
   ordem: "descricao",
@@ -15,6 +21,7 @@ export const CATEGORIAS_FINANCEIRAS: RecursoCrud = {
 
 export const CONTAS_FINANCEIRAS: RecursoCrud = {
   tabela: "fin_contas",
+  perfil: podeAcessarFinanceiro,
   chaveLista: "contas",
   campos: ["nome", "saldo_inicial", "data_saldo_inicial", "ativo"],
   ordem: "nome",
@@ -42,6 +49,11 @@ export const LANCAMENTOS = {
   ],
   caminho: "/financeiro/lancamentos",
 } as const;
+
+/** O banco não tem trigger: toda alteração de lançamento passa por aqui. */
+export function comDataAtualizacao(mudanca: Record<string, unknown>) {
+  return { ...mudanca, updated_at: new Date().toISOString() };
+}
 
 /** Cliente só em receita, fornecedor só em despesa: o form esconde o outro campo. */
 export function contraparteDoTipo(lancamento: Record<string, unknown>): Record<string, unknown> {

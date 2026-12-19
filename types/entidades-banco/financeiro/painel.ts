@@ -1,23 +1,20 @@
-/** Linha da view fin_fluxo_mensal. */
-export interface FluxoMensal {
-  mes: string;
-  receitas_previstas: number;
-  receitas_realizadas: number;
-  despesas_previstas: number;
-  despesas_realizadas: number;
-  saldo_acumulado: number;
-}
+import { Lancamento } from "./lancamento";
 
-/** Linha única da view fin_resumo. */
+/** Só o que o cálculo do painel lê de cada lançamento. */
+export type LancamentoDoPainel = Pick<
+  Lancamento,
+  "tipo" | "valor" | "data_vencimento" | "data_pagamento" | "client_id"
+> & { clients: { nome: string } | null };
+
+/** Números dos cards do painel. */
 export interface ResumoFinanceiro {
-  saldo_inicial: number;
   saldo_atual: number;
   a_receber_mes: number;
   a_pagar_mes: number;
   vencido_a_receber: number;
 }
 
-/** Linha da view fin_inadimplentes. */
+/** Cliente com receita vencida e em aberto. */
 export interface Inadimplente {
   client_id: string;
   nome: string;

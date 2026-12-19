@@ -50,12 +50,12 @@ export default function EntidadePage() {
 - Usa `items` do hook como fonte da lista
 
 ### Helpers genéricos (usar em CRUD novo)
-- **API de cadastro simples:** `rotasColecao`/`rotasItem` (`lib/rotas-crud.ts`) a partir de um `RecursoCrud` (tabela, colunas aceitas do corpo, ordem, mensagens de erro). A rota fica em uma linha: `export const { GET, POST } = rotasColecao(RECURSO);`. Exemplo: `lib/financeiro/recursos.ts` + `app/api/financeiro/categorias/`.
+- **API de cadastro simples:** `rotasColecao`/`rotasItem` (`lib/rotas-crud.ts`) a partir de um `RecursoCrud` (tabela, colunas aceitas do corpo, ordem, mensagens de erro e, para tabela sem policy, o `perfil` que pode acessar). A rota fica em uma linha: `export const { GET, POST } = rotasColecao(RECURSO);`. Exemplo: `lib/financeiro/recursos.ts` + `app/api/financeiro/categorias/`.
 - **Service:** `servicoCrud` e `requisitar` (`services/api.ts`): fetch + mensagem de erro da API, sem repetir por entidade.
 - **Carregamento da tela numa chamada:** tela que precisa de mais de uma lista (a principal + as dos dropdowns/filtros) ganha um agregador `app/api/<entidade>/dados/route.ts` com `respostaDadosTela({ chave: consulta, ... })` (`lib/dados-tela.ts`), que roda as consultas em paralelo no servidor. Na tela, `useDadosTela(buscarDados, "chavePrincipal", listasVazias)` (`hooks/useDadosTela.ts`) entrega o `carregar` para o `useCrud` e as listas auxiliares. Consultas usadas por mais de uma rota ficam em `lib/consultas/` (não repetir o `select` em cada rota).
 - **Campo de formulário:** `CampoForm` (`components/campoForm.tsx`) junta rótulo, `Controller` e erro.
 - **Dialog:** importar `Dialog` de `components/dialog.tsx` (nunca de `primereact/dialog`): ele deixa todo dialog fixo, sem arrastar. `ConfirmDialog` recebe `draggable={false}`.
-- **Guard de perfil:** `exigirPerfil` (Route Handler, 403) e `exigirPerfilNaPagina` (layout, redirect) em `lib/exigir-perfil.ts`, com as regras de `utils/permissoes.ts`. Obrigatório nas rotas que usam a service role.
+- **Guard de perfil:** `exigirPerfil` (Route Handler, 403) e `exigirPerfilNaPagina` (layout, redirect) em `lib/exigir-perfil.ts`, com as regras de `utils/permissoes.ts`. Obrigatório nas rotas que usam a service role. `bancoDoPerfil(regra)` junta o guard e o cliente da service role.
 - Lógica que não cabe no genérico (filtros, séries, baixa) fica em Route Handler próprio; exemplo: `app/api/financeiro/lancamentos/`.
 
 ### Referências de implementação existente
@@ -92,9 +92,10 @@ Nunca importar `lib/supabase/server` dentro de `services/` nem de componentes cl
 - **As queries continuam no `supabase-js`.** O RLS depende da sessão do usuário (`auth.uid()`); o cliente `drizzle()` conecta como `postgres` e ignoraria o RLS.
 - Migrations em `drizzle/`, geradas pelo drizzle-kit (`drizzle.config.ts`, `DATABASE_URL` no pooler em modo sessão, porta 5432).
   - `0000_funcoes`, `0001_base_ga`, `0002_gatilhos` e `0003_dados_iniciais` reproduzem o banco do momento da adoção do Drizzle (estrutura + cadastros de domínio).
-  - `0004`–`0006` criam o módulo financeiro (`fin_*`, ver abaixo).
+  - `0004`–`0006` criam o módulo financeiro (`fin_*`); `0008`–`0009` tiram dele views, policies, função e trigger.
 - Checks de lista (`perfil`, `tipo`…) usam `valorEm` e a mesma lista de opções `{ valor, label }` dos dropdowns (`types/entidades-banco/…`, reduzida por `valoresDe`): mudar a lista e rodar `db:generate`.
 - View sempre com `.with({ securityInvoker: true })`, para respeitar o RLS de quem consulta.
+- **Financeiro sem lógica no banco:** tabelas `fin_*` com RLS ligado e **sem policy** (a sessão não lê nem grava). As rotas acessam por `bancoFinanceiro()` (`lib/financeiro/recursos.ts`: guard `podeAcessarFinanceiro` + service role). Totais do painel em `utils/painel-financeiro.ts` (centavos inteiros, leitura paginada com `todasAsLinhas`); `updated_at` por `comDataAtualizacao`.
 - **Mudança de banco:** alterar o schema e rodar `npm run db:generate`. Function, trigger ou dado que o schema não expressa vai em `npm run db:generate -- --custom --name <nome>`. Nunca editar migration já aplicada: o drizzle-kit confere o sha256 do arquivo.
 - **Quem aplica em produção é o Lucas** (`npm run db:migrate`). O Claude não roda `db:migrate` nem `db:push` em produção; entrega o arquivo.
 - Dados de cliente nunca vão para migration (LGPD). Troca de host ou de conta: `docs/implantacao.md` (`db:baseline`, `db:migrate`, `db:transferir`).

@@ -1,34 +1,45 @@
 import { NextResponse } from "next/server";
-import { createClient } from "@/lib/supabase/server";
+import { todasAsLinhas } from "@/lib/consultas/todas-as-linhas";
 import { respostaErroBanco } from "@/lib/erro-banco";
-import { FluxoMensal, PainelFinanceiro } from "@/types/entidades-banco/financeiro/painel";
+import { bancoFinanceiro, CONTAS_FINANCEIRAS, LANCAMENTOS } from "@/lib/financeiro/recursos";
+import { LancamentoDoPainel, PainelFinanceiro } from "@/types/entidades-banco/financeiro/painel";
 import { hojeISO, somarMeses } from "@/utils/dateUtil";
-import { serieMensal } from "@/utils/fluxo-mensal";
+import { inadimplentes, resumoFinanceiro, serieMensal } from "@/utils/painel-financeiro";
 
 const MESES_ANTERIORES = 3;
 const MESES_NO_GRAFICO = 12;
 const MAXIMO_INADIMPLENTES = 5;
 
-/** Números do painel, todos somados nas views do banco (fin_resumo, fin_fluxo_mensal...). */
+/** Números do painel, somados aqui a partir dos lançamentos e dos saldos iniciais das contas. */
 export async function GET() {
-  const supabase = await createClient();
-  const [resumo, fluxo, inadimplentes] = await Promise.all([
-    supabase.from("fin_resumo").select("*").single(),
-    supabase.from("fin_fluxo_mensal").select("*"),
-    supabase
-      .from("fin_inadimplentes")
-      .select("*")
-      .order("total", { ascending: false })
-      .limit(MAXIMO_INADIMPLENTES),
-  ]);
-  const erro = resumo.error ?? fluxo.error ?? inadimplentes.error;
-  if (erro) return respostaErroBanco(erro);
+  const { negado, supabase } = await bancoFinanceiro();
+  if (negado) return negado;
 
-  const inicio = somarMeses(`${hojeISO().slice(0, 7)}-01`, -MESES_ANTERIORES);
+  const [contas, lancamentos] = await Promise.all([
+    supabase.from(CONTAS_FINANCEIRAS.tabela).select("saldo_inicial"),
+    todasAsLinhas((de, ate) =>
+      supabase
+        .from(LANCAMENTOS.tabela)
+        .select("tipo, valor, data_vencimento, data_pagamento, client_id, clients(nome)")
+        .order("id")
+        .range(de, ate)
+        .returns<LancamentoDoPainel[]>(),
+    ),
+  ]);
+  if (contas.error) return respostaErroBanco(contas.error);
+  if (lancamentos.error) return respostaErroBanco(lancamentos.error);
+
+  const hoje = hojeISO();
+  const saldoInicial = contas.data.reduce((total, conta) => total + Number(conta.saldo_inicial), 0);
   const painel: PainelFinanceiro = {
-    resumo: resumo.data,
-    serie: serieMensal(fluxo.data as FluxoMensal[], resumo.data.saldo_inicial, inicio, MESES_NO_GRAFICO),
-    inadimplentes: inadimplentes.data ?? [],
+    resumo: resumoFinanceiro(lancamentos.data, saldoInicial, hoje),
+    serie: serieMensal(
+      lancamentos.data,
+      saldoInicial,
+      somarMeses(`${hoje.slice(0, 7)}-01`, -MESES_ANTERIORES),
+      MESES_NO_GRAFICO,
+    ),
+    inadimplentes: inadimplentes(lancamentos.data, hoje, MAXIMO_INADIMPLENTES),
   };
   return NextResponse.json(painel);
 }

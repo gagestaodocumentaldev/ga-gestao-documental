@@ -1,9 +1,8 @@
 import { NextRequest, NextResponse } from "next/server";
 import { revalidatePath } from "next/cache";
-import { createClient } from "@/lib/supabase/server";
 import { respostaErroBanco } from "@/lib/erro-banco";
 import { escolherCampos } from "@/lib/rotas-crud";
-import { contraparteDoTipo, LANCAMENTOS } from "@/lib/financeiro/recursos";
+import { bancoFinanceiro, comDataAtualizacao, contraparteDoTipo, LANCAMENTOS } from "@/lib/financeiro/recursos";
 
 interface ContextoId {
   params: Promise<{ id: string }>;
@@ -12,10 +11,11 @@ interface ContextoId {
 /** Edita só esta linha, mesmo que faça parte de uma série. */
 export async function PUT(request: NextRequest, { params }: ContextoId) {
   const { id } = await params;
-  const supabase = await createClient();
+  const { negado, supabase } = await bancoFinanceiro();
+  if (negado) return negado;
   const { data, error } = await supabase
     .from(LANCAMENTOS.tabela)
-    .update(contraparteDoTipo(escolherCampos(await request.json(), LANCAMENTOS.campos)))
+    .update(comDataAtualizacao(contraparteDoTipo(escolherCampos(await request.json(), LANCAMENTOS.campos))))
     .eq("id", id)
     .select(LANCAMENTOS.select)
     .single();
@@ -31,7 +31,8 @@ export async function PUT(request: NextRequest, { params }: ContextoId) {
  */
 export async function DELETE(request: NextRequest, { params }: ContextoId) {
   const { id } = await params;
-  const supabase = await createClient();
+  const { negado, supabase } = await bancoFinanceiro();
+  if (negado) return negado;
 
   const { data: lancamento, error: erroBusca } = await supabase
     .from(LANCAMENTOS.tabela)

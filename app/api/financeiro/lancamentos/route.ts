@@ -1,21 +1,24 @@
 import { NextRequest, NextResponse } from "next/server";
 import { revalidatePath } from "next/cache";
-import { createClient } from "@/lib/supabase/server";
 import { respostaErro, respostaErroBanco } from "@/lib/erro-banco";
 import { escolherCampos } from "@/lib/rotas-crud";
-import { consultarLancamentos, contraparteDoTipo, LANCAMENTOS } from "@/lib/financeiro/recursos";
+import { bancoFinanceiro, consultarLancamentos, contraparteDoTipo, LANCAMENTOS } from "@/lib/financeiro/recursos";
 import { Repeticao } from "@/types/entidades-banco/financeiro/dominio";
 import { gerarParcelas, quantidadeValida } from "@/utils/parcelas";
 
 /** Filtros opcionais: ver consultarLancamentos. */
 export async function GET(request: NextRequest) {
-  const { data, error } = await consultarLancamentos(await createClient(), request.nextUrl.searchParams);
+  const { negado, supabase } = await bancoFinanceiro();
+  if (negado) return negado;
+  const { data, error } = await consultarLancamentos(supabase, request.nextUrl.searchParams);
   if (error) return respostaErroBanco(error);
   return NextResponse.json({ lancamentos: data });
 }
 
 /** Cria um lançamento, ou a série inteira (mesmo grupo_id) quando há repetição. */
 export async function POST(request: NextRequest) {
+  const { negado, supabase } = await bancoFinanceiro();
+  if (negado) return negado;
   const corpo = await request.json();
   const repeticao: Repeticao = corpo.repeticao ?? "avista";
   const quantidade = Number(corpo.quantidade);
@@ -34,7 +37,6 @@ export async function POST(request: NextRequest) {
     }),
   );
 
-  const supabase = await createClient();
   const { data, error } = await supabase.from(LANCAMENTOS.tabela).insert(linhas).select(LANCAMENTOS.select);
   if (error) return respostaErroBanco(error);
 

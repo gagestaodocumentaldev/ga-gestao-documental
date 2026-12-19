@@ -2,10 +2,13 @@ import { NextRequest, NextResponse } from "next/server";
 import { revalidatePath } from "next/cache";
 import { createClient } from "@/lib/supabase/server";
 import { MensagensErro, respostaErroBanco } from "@/lib/erro-banco";
+import { bancoDoPerfil, RegraPerfil } from "@/lib/exigir-perfil";
 
-/** Cadastro simples servido pelas rotas genéricas (RLS no banco decide quem acessa). */
+/** Cadastro simples servido pelas rotas genéricas. */
 export interface RecursoCrud {
   tabela: string;
+  /** Tabela sem policy: o código decide quem acessa. Sem isso, vale o RLS da sessão. */
+  perfil?: RegraPerfil;
   /** Chave da lista na resposta do GET. */
   chaveLista: string;
   /** Únicas colunas aceitas do corpo: id, datas de controle etc. ficam de fora. */
@@ -25,20 +28,28 @@ export function escolherCampos(corpo: Record<string, unknown>, campos: readonly 
   return Object.fromEntries(campos.filter((c) => c in corpo).map((c) => [c, corpo[c]]));
 }
 
+async function conectar(recurso: RecursoCrud) {
+  return recurso.perfil
+    ? bancoDoPerfil(recurso.perfil)
+    : { negado: null, supabase: await createClient() };
+}
+
 /** `export const { GET, POST } = rotasColecao(recurso)` em `app/api/<recurso>/route.ts`. */
 export function rotasColecao(recurso: RecursoCrud) {
   const select = recurso.select ?? "*";
 
   return {
     async GET() {
-      const supabase = await createClient();
+      const { negado, supabase } = await conectar(recurso);
+      if (negado) return negado;
       const { data, error } = await supabase.from(recurso.tabela).select(select).order(recurso.ordem);
       if (error) return respostaErroBanco(error, recurso.mensagens);
       return NextResponse.json({ [recurso.chaveLista]: data });
     },
 
     async POST(request: NextRequest) {
-      const supabase = await createClient();
+      const { negado, supabase } = await conectar(recurso);
+      if (negado) return negado;
       const { data, error } = await supabase
         .from(recurso.tabela)
         .insert(escolherCampos(await request.json(), recurso.campos))
@@ -58,7 +69,8 @@ export function rotasItem(recurso: RecursoCrud) {
   return {
     async PUT(request: NextRequest, { params }: ContextoId) {
       const { id } = await params;
-      const supabase = await createClient();
+      const { negado, supabase } = await conectar(recurso);
+      if (negado) return negado;
       const { data, error } = await supabase
         .from(recurso.tabela)
         .update(escolherCampos(await request.json(), recurso.campos))
@@ -72,7 +84,8 @@ export function rotasItem(recurso: RecursoCrud) {
 
     async DELETE(_request: NextRequest, { params }: ContextoId) {
       const { id } = await params;
-      const supabase = await createClient();
+      const { negado, supabase } = await conectar(recurso);
+      if (negado) return negado;
       const { error } = await supabase.from(recurso.tabela).delete().eq("id", id);
       if (error) return respostaErroBanco(error, recurso.mensagens);
       revalidatePath(recurso.caminho);

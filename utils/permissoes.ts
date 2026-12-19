@@ -1,14 +1,13 @@
-// Espelham as funções SQL das policies: a tela esconde o que o banco já bloqueia.
 
 const PERFIS_ADMIN = ["admin", "desenvolvedor"];
 const PERFIS_FINANCEIRO = ["admin", "financeiro", "desenvolvedor"];
 
-/** Espelha public.is_admin(). */
+/** Espelha public.is_admin(), usada pelas policies do módulo documental. */
 export function ehAdmin(perfil: string): boolean {
   return PERFIS_ADMIN.includes(perfil);
 }
 
-/** Espelha public.pode_acessar_financeiro(). */
+/** Única regra de acesso ao financeiro: as rotas aplicam com bancoDoPerfil (as tabelas não têm policy). */
 export function podeAcessarFinanceiro(perfil: string): boolean {
   return PERFIS_FINANCEIRO.includes(perfil);
 }
