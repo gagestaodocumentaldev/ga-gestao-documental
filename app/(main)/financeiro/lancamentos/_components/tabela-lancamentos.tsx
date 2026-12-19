@@ -100,7 +100,7 @@ export default function TabelaLancamentos({ titulo }: { titulo: string }) {
   return (
     <>
       <Toast ref={toast} />
-      <ConfirmDialog />
+      <ConfirmDialog draggable={false} />
 
       <TabelaGenerica
         value={lancamentos}

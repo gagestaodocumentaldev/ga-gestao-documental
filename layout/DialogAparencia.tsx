@@ -1,7 +1,7 @@
 "use client";
 
 import { useContext } from "react";
-import { Dialog } from "primereact/dialog";
+import Dialog from "@/components/dialog";
 import { SelectButton } from "primereact/selectbutton";
 import { classNames } from "primereact/utils";
 import { LayoutContext } from "./context/layoutcontext";

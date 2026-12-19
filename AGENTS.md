@@ -54,6 +54,7 @@ export default function EntidadePage() {
 - **Service:** `servicoCrud` e `requisitar` (`services/api.ts`): fetch + mensagem de erro da API, sem repetir por entidade.
 - **Carregamento da tela numa chamada:** tela que precisa de mais de uma lista (a principal + as dos dropdowns/filtros) ganha um agregador `app/api/<entidade>/dados/route.ts` com `respostaDadosTela({ chave: consulta, ... })` (`lib/dados-tela.ts`), que roda as consultas em paralelo no servidor. Na tela, `useDadosTela(buscarDados, "chavePrincipal", listasVazias)` (`hooks/useDadosTela.ts`) entrega o `carregar` para o `useCrud` e as listas auxiliares. Consultas usadas por mais de uma rota ficam em `lib/consultas/` (não repetir o `select` em cada rota).
 - **Campo de formulário:** `CampoForm` (`components/campoForm.tsx`) junta rótulo, `Controller` e erro.
+- **Dialog:** importar `Dialog` de `components/dialog.tsx` (nunca de `primereact/dialog`): ele deixa todo dialog fixo, sem arrastar. `ConfirmDialog` recebe `draggable={false}`.
 - **Guard de perfil:** `exigirPerfil` (Route Handler, 403) e `exigirPerfilNaPagina` (layout, redirect) em `lib/exigir-perfil.ts`, com as regras de `utils/permissoes.ts`. Obrigatório nas rotas que usam a service role.
 - Lógica que não cabe no genérico (filtros, séries, baixa) fica em Route Handler próprio; exemplo: `app/api/financeiro/lancamentos/`.
 
