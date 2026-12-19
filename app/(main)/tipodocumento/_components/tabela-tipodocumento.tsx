@@ -155,7 +155,8 @@ export default function TabelaTipoDocumento({
                   optionLabel="descricao"
                   optionValue="id"
                   placeholder="Selecione uma família"
-                  className={classNames({ "p-invalid": errors.familia_id })}
+                  filter
+                  className={classNames("w-full", { "p-invalid": errors.familia_id })}
                 />
                 {errors.familia_id && (
                   <small className="p-error">{errors.familia_id.message}</small>

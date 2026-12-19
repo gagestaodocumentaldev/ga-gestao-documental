@@ -54,6 +54,7 @@ export default function CrudDialog({
       breakpoints={{ "768px": "90vw" }}
       header={titulo}
       modal
+      blockScroll
       className="p-fluid"
       footer={footer}
       onHide={onHide}
