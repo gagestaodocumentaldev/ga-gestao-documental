@@ -13,7 +13,6 @@ const AppTopbar = forwardRef<AppTopbarRef>((props, ref) => {
   const {
     layoutConfig,
     layoutState,
-    setLayoutState,
     onMenuToggle,
     showProfileSidebar,
     alternarTema,
@@ -35,12 +34,6 @@ const AppTopbar = forwardRef<AppTopbarRef>((props, ref) => {
   }));
 
   const menuItems = [
-    {
-      label: "Aparência",
-      icon: "pi pi-palette",
-      command: () => setLayoutState((prev) => ({ ...prev, aparenciaVisivel: true })),
-    },
-    { separator: true },
     {
       label: "Sair",
       icon: "pi pi-sign-out",
