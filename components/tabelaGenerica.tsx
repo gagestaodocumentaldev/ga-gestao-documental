@@ -23,6 +23,7 @@ PrimeReact.locale = "pt-BR";
 export interface ColumnDef<T> {
   field?: string;
   header?: string;
+  /** Padrão: ordenável quando há `field`. O `field` deve apontar o valor bruto (data ISO, número), não o texto formatado do `body`. */
   sortable?: boolean;
   body?: (row: T) => ReactNode;
   filterValue?: (row: T) => string;
@@ -163,7 +164,7 @@ const TabelaGenerica = forwardRef(
               key={col.field ?? col.header ?? i}
               field={col.field}
               header={col.header}
-              sortable={col.sortable}
+              sortable={col.sortable ?? Boolean(col.field)}
               body={col.body}
               exportable={col.exportable}
               style={col.style}

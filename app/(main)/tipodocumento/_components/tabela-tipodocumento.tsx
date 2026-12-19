@@ -76,11 +76,10 @@ export default function TabelaTipoDocumento({
           />
         }
         columns={[
-          { field: "descricao", header: "Descrição", sortable: true },
+          { field: "descricao", header: "Descrição" },
           {
             field: "familias_documentos.descricao",
             header: "Família",
-            sortable: true,
             filterValue: (row: TipoDocumento) =>
               row.familias_documentos?.descricao ?? "",
             body: (rowData: TipoDocumento) =>

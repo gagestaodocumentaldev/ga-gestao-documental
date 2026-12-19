@@ -139,27 +139,27 @@ export default function DialogDocumentosCliente({
           }
           columns={[
             {
+              field: "numero",
               header: "Número do Documento",
-              sortable: true,
               body: (row: Documento) =>
                 row.numero || <span className="text-color-secondary">—</span>,
             },
             {
+              field: "tipo.descricao",
               header: "Tipo do Documento",
-              sortable: false,
               body: (row: Documento) => row.tipo?.descricao ?? "—",
             },
             {
+              field: "data_emissao",
               header: "Data Emissão",
-              sortable: false,
               body: (row: Documento) =>
                 formatDate(row.data_emissao) || (
                   <span className="text-color-secondary">—</span>
                 ),
             },
             {
+              field: "data_validade",
               header: "Data de Validade",
-              sortable: false,
               body: (row: Documento) =>
                 row.data_validade ? (
                   formatDate(row.data_validade)
@@ -172,13 +172,13 @@ export default function DialogDocumentosCliente({
                 ),
             },
             {
+              field: "status.statusLabel",
               header: "Status",
-              sortable: false,
               body: statusBodyTemplate,
             },
             {
+              field: "file_name",
               header: "Arquivo",
-              sortable: false,
               body: colunaArquivo,
             },
             {

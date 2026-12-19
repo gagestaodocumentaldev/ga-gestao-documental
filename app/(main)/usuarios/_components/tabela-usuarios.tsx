@@ -70,12 +70,11 @@ export default function TabelaUsuarios({ titulo }: TabelaUsuariosProps) {
           <Button label="Novo" icon="pi pi-plus" severity="success" onClick={abrirNovo} />
         }
         columns={[
-          { field: "nome", header: "Nome", sortable: true },
-          { field: "email", header: "E-mail", sortable: true },
+          { field: "nome", header: "Nome" },
+          { field: "email", header: "E-mail" },
           {
             field: "perfil",
             header: "Perfil",
-            sortable: true,
             body: (row: UsuarioForm) => labelPerfil(row.perfil),
           },
           {

@@ -63,7 +63,7 @@ export default function TabelaFamilias({ titulo }: TabelaFamiliasProps) {
           />
         }
         columns={[
-          { field: "descricao", header: "Descrição", sortable: true },
+          { field: "descricao", header: "Descrição" },
           {
             header: "Ações",
             body: colunaAcoes,

@@ -139,23 +139,23 @@ export default function TabelaClientes({ titulo }: TabelaClientesProps) {
           />
         }
         columns={[
-          { field: "nome", header: "Nome", sortable: true },
+          { field: "nome", header: "Nome" },
           {
+            field: "categoria.descricao",
             header: "Categoria",
-            sortable: false,
             body: (row: ClienteForm) => row.categoria?.descricao ?? "—",
           },
           {
+            field: "documentos_count",
             header: "Documentos",
-            sortable: false,
             body: (row: ClienteForm) =>
               `${row.documentos_count ?? 0}/${row.tipos_count ?? 0}`,
           },
-          { field: "cpf_cnpj", header: "CPF/CNPJ", sortable: true },
-          { field: "telefone", header: "Telefone", sortable: false },
+          { field: "cpf_cnpj", header: "CPF/CNPJ" },
+          { field: "telefone", header: "Telefone" },
           {
+            field: "created_at",
             header: "Cadastrado em",
-            sortable: true,
             body: (row: ClienteForm) => formatDate(row.created_at) || "—",
           },
           {

@@ -70,18 +70,18 @@ export default function ClientTabelaPecas({ titulo }: ClientTabelaPecasProps) {
           />
         }
         columns={[
-          { field: "codigo", header: "Código", sortable: true },
-          { field: "descricao", header: "Descrição", sortable: true },
-          { field: "marca", header: "Marca", sortable: true },
-          { field: "estoque", header: "Estoque", sortable: true },
+          { field: "codigo", header: "Código" },
+          { field: "descricao", header: "Descrição" },
+          { field: "marca", header: "Marca" },
+          { field: "estoque", header: "Estoque" },
           {
+            field: "preco_custo",
             header: "Preço custo",
-            sortable: true,
             body: (row: Peca) => formatCurrency(row.preco_custo),
           },
           {
+            field: "preco_venda",
             header: "Preço venda",
-            sortable: true,
             body: (row: Peca) => formatCurrency(row.preco_venda),
           },
           {

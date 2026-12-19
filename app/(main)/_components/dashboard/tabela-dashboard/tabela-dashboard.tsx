@@ -31,12 +31,11 @@ export default function TabelaDashboard({
           setClienteSelecionado({ id: doc.client.id, nome: doc.client.nome })
         }
         columns={[
-          { field: "client.nome", header: "Nome Cliente", sortable: true },
-          { field: "client.cpf_cnpj", header: "CPF/CNPJ", sortable: true },
+          { field: "client.nome", header: "Nome Cliente" },
+          { field: "client.cpf_cnpj", header: "CPF/CNPJ" },
           {
             field: "numero",
             header: "Documento",
-            sortable: true,
             body: (documento: Documento) =>
               documento.numero || (
                 <span className="text-color-secondary">—</span>
@@ -45,18 +44,15 @@ export default function TabelaDashboard({
           {
             field: "tipo.descricao",
             header: "Tipo Documento",
-            sortable: true,
           },
           {
             field: "data_validade",
             header: "Data Validade",
-            sortable: true,
             body: (documento: Documento) => formatDate(documento.data_validade),
           },
           {
             field: "status.statusLabel",
             header: "Status",
-            sortable: true,
             body: statusBodyTemplate,
           },
         ]}

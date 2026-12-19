@@ -56,10 +56,10 @@ export default function AcompanhamentoFases({
         value={resumo}
         titulo={titulo}
         columns={[
-          { field: "nome", header: "Nome", sortable: true },
+          { field: "nome", header: "Nome" },
           {
+            field: "categoria.descricao",
             header: "Categoria",
-            sortable: true,
             body: (row: ClienteFaseResumo) =>
               row.categoria?.descricao ?? (
                 <span className="text-color-secondary">—</span>
@@ -68,8 +68,8 @@ export default function AcompanhamentoFases({
               row.categoria?.descricao ?? "",
           },
           {
+            field: "progresso",
             header: "Progresso",
-            sortable: true,
             body: (row: ClienteFaseResumo) => (
               <div className="flex align-items-center gap-2">
                 <ProgressBar

@@ -87,17 +87,15 @@ export default function TabelaFases({ titulo }: TabelaFasesProps) {
           />
         }
         columns={[
-          { field: "descricao", header: "Descrição", sortable: true },
+          { field: "descricao", header: "Descrição" },
           {
             field: "consultoria",
             header: "Consultoria",
-            sortable: true,
             body: (row: Fase) => (row.consultoria ? "Sim" : "Não"),
           },
           {
             field: "treinamento",
             header: "Treinamento",
-            sortable: true,
             body: (row: Fase) => (row.treinamento ? "Sim" : "Não"),
           },
           {
