@@ -118,6 +118,7 @@ export default function DialogDocumentosCliente({
         style={{ width: "90%" }}
         header={`Documentos — ${nomeCliente}`}
         modal
+        blockScroll
         onHide={onHide}
       >
         <PainelCoberturaDocumental
